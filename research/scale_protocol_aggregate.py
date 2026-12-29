@@ -276,12 +276,30 @@ def aggregate_s4(artifacts_root: str | Path, configs: dict[str, dict],
     cfg_s4 = configs[variant]
     cfg_base = configs[baseline_phase]
     problems: list[str] = []
+    expected_from = schema.S4_FROM_PHASE[variant]
+    if cfg_s4["resume"].get("from_phase") != expected_from:
+        problems.append(
+            f"S4 config resume.from_phase={cfg_s4['resume'].get('from_phase')!r} "
+            f"!= frozen {expected_from!r}")
+    if variant == "s4_126m" and cfg_s4["resume"].get("from_phase") != "s2_126m":
+        problems.append("S4 lr002 must resume s2_126m")
+    if variant == "s4_126m_lr001" and cfg_s4["resume"].get("from_phase") != "s2_126m_lr001":
+        problems.append("S4 lr001 must resume s2_126m_lr001")
+    if baseline_phase != expected_from:
+        problems.append(
+            f"S4 baseline_phase={baseline_phase!r} must equal resume.from_phase "
+            f"{expected_from!r} (S2 126M step-19317 checkpoint artifacts required; "
+            "S3 or mismatched lr baseline is not valid)")
     if cfg_s4["model"]["expected_params"] != cfg_base["model"]["expected_params"]:
         problems.append("baseline/candidate model mismatch")
     if schema.EXPECTED_PHASE_MUON_LR[variant] != schema.EXPECTED_PHASE_MUON_LR[baseline_phase]:
         problems.append("baseline/candidate muon_lr mismatch")
+    if not base_root.is_dir():
+        problems.append(f"required prior S2 baseline artifacts root missing: {base_root}")
     art_s4 = _load_phase_artifacts(artifacts_root, variant)
     art_base = _load_phase_artifacts(base_root, baseline_phase)
+    problems.extend(f"s4 artifacts: {p}" for p in art_s4.get("problems", []))
+    problems.extend(f"baseline artifacts: {p}" for p in art_base.get("problems", []))
     if art_s4.get("run") is not None:
         problems.extend(f"s4 run: {p}" for p in
                         schema.validate_run_result(art_s4["run"], cfg_s4))
@@ -298,37 +316,130 @@ def aggregate_s4(artifacts_root: str | Path, configs: dict[str, dict],
     eval_s4 = art_s4.get("eval") or {}
     run_base = art_base.get("run") or {}
     eval_base = art_base.get("eval") or {}
-    resume = run_s4.get("resume_validation") or {}
+    # Bind the S4 resume origin to the S2 step-19317 checkpoint identity.
+    # Require the archived S2 checkpoint_meta.json artifact itself (not only a
+    # copy embedded in run.json) and validate its identity/step/config/
+    # optimizer metadata fail-closed.
+    base_meta_file = base_root / baseline_phase / "checkpoint_meta.json"
+    base_meta_doc = None
+    if baseline_phase == expected_from:
+        if not base_meta_file.is_file():
+            problems.append(
+                f"required prior S2 artifact missing: {baseline_phase}/checkpoint_meta.json")
+        else:
+            obj, err = load_json(base_meta_file)
+            if err:
+                problems.append(f"baseline checkpoint_meta.json: {err}")
+            elif not isinstance(obj, dict):
+                problems.append("baseline checkpoint_meta.json must be an object")
+            else:
+                base_meta_doc = obj
+                if baseline_phase in ("s2_126m", "s2_126m_lr001"):
+                    problems.extend(
+                        f"baseline checkpoint_meta: {p}" for p in
+                        schema.validate_s2_checkpoint_meta(obj, cfg_base))
+    base_ckpt = run_base.get("checkpoint") if isinstance(run_base.get("checkpoint"), dict) else {}
+    base_meta = run_base.get("checkpoint_meta") if isinstance(run_base.get("checkpoint_meta"), dict) else {}
+    base_sha_candidates = []
+    for val in (base_meta.get("sha256"), base_ckpt.get("sha256"),
+                (base_meta_doc or {}).get("sha256")):
+        if schema.is_sha256_hex(val):
+            base_sha_candidates.append(val)
+    if len(set(base_sha_candidates)) > 1:
+        problems.append(
+            "baseline checkpoint sha256 mismatch between checkpoint_meta.json/"
+            "run.checkpoint/run.checkpoint_meta")
+    base_sha = base_sha_candidates[0] if base_sha_candidates else None
+    if base_sha is None:
+        problems.append(
+            f"required prior S2 step-19317 baseline checkpoint sha256 missing from "
+            f"{baseline_phase} run.json/checkpoint_meta.json")
+    base_cm = run_base.get("checkpoint_meta") if isinstance(run_base.get("checkpoint_meta"), dict) else {}
+    if base_cm and base_cm.get("step") is not None and base_cm.get("step") != schema.ISO_TOKEN_STEPS:
+        problems.append(
+            f"baseline checkpoint_meta step {base_cm.get('step')!r} != {schema.ISO_TOKEN_STEPS}")
+    if base_cm and base_cm.get("seen") is not None and base_cm.get("seen") != schema.ISO_TOKEN_TOKENS:
+        problems.append(
+            f"baseline checkpoint_meta seen {base_cm.get('seen')!r} != {schema.ISO_TOKEN_TOKENS}")
+    if isinstance(base_meta_doc, dict) and isinstance(base_meta, dict):
+        for key in ("schema", "phase_key", "step", "seen", "bytes", "sha256",
+                    "params", "config", "optimizer_name", "optimizer_config",
+                    "base_lr", "warmup"):
+            if key in base_meta and base_meta_doc.get(key) != base_meta.get(key):
+                problems.append(
+                    f"baseline checkpoint_meta.json.{key} != run.json.checkpoint_meta.{key}")
+    if isinstance(base_meta_doc, dict) and base_meta_doc.get("phase_key") != baseline_phase:
+        problems.append(
+            f"baseline checkpoint_meta.json phase_key={base_meta_doc.get('phase_key')!r} "
+            f"!= {baseline_phase!r}")
+    resume = run_s4.get("resume_validation") if isinstance(run_s4.get("resume_validation"), dict) else {}
     start_step = resume.get("start_step")
-    start_step_ok = bool(
-        isinstance(start_step, int)
-        and (start_step == schema.ISO_TOKEN_STEPS
-             or (schema.ISO_TOKEN_STEPS < start_step <= schema.FULL_EPOCH_STEPS
-                 and start_step % schema.CHECKPOINT_EVERY_STEPS == 0)))
-    start_seen_ok = (isinstance(start_step, int)
-                     and resume.get("start_seen") == start_step * schema.TOKENS_PER_STEP)
+    start_step_ok = (
+        isinstance(start_step, int) and not isinstance(start_step, bool)
+        and start_step == schema.ISO_TOKEN_STEPS)
+    start_seen_ok = resume.get("start_seen") == schema.ISO_TOKEN_TOKENS
+    from_phase_ok = resume.get("from_phase") == expected_from
+    start_sha = resume.get("start_sha256")
+    start_sha_ok = schema.is_sha256_hex(start_sha)
+    sha_binds_base = bool(start_sha_ok and base_sha is not None and start_sha == base_sha)
+    if not start_sha_ok:
+        problems.append("S4 resume_validation.start_sha256 missing/invalid")
+    elif base_sha is not None and not sha_binds_base:
+        problems.append(
+            f"S4 resume start_sha256 {start_sha} != required S2 step-19317 baseline "
+            f"checkpoint sha256 {base_sha}")
+    final_step_ok = resume.get("final_step") == schema.FULL_EPOCH_STEPS
+    final_seen_ok = resume.get("final_seen") == schema.FULL_EPOCH_TOKEN_POSITIONS
+    final_sha = resume.get("final_sha256")
+    final_ckpt = run_s4.get("checkpoint") if isinstance(run_s4.get("checkpoint"), dict) else {}
+    final_meta = run_s4.get("checkpoint_meta") if isinstance(run_s4.get("checkpoint_meta"), dict) else {}
+    final_shas = {v for v in (final_ckpt.get("sha256"), final_meta.get("sha256"))
+                  if schema.is_sha256_hex(v)}
+    final_sha_ok = schema.is_sha256_hex(final_sha) and (
+        not final_shas or final_sha in final_shas)
+    if not final_sha_ok:
+        problems.append("S4 resume_validation.final_sha256 missing/invalid or != final checkpoint sha256")
     resume_valid = bool(
         resume.get("enabled") is True
+        and from_phase_ok
         and start_step_ok
         and start_seen_ok
-        and resume.get("final_step") == schema.FULL_EPOCH_STEPS
-        and resume.get("final_seen") == schema.FULL_EPOCH_TOKEN_POSITIONS
+        and sha_binds_base
+        and final_step_ok
+        and final_seen_ok
+        and final_sha_ok
         and run_s4.get("steps_completed") == schema.FULL_EPOCH_STEPS
         and run_s4.get("tokens_seen") == schema.FULL_EPOCH_TOKEN_POSITIONS
-        and run_s4.get("seed") == 20270319)
+        and run_s4.get("seed") == 20270319
+        and bool(base_sha))
+    if not from_phase_ok:
+        problems.append(
+            f"S4 resume_validation.from_phase={resume.get('from_phase')!r} != {expected_from!r}")
+    if not start_step_ok:
+        problems.append(
+            f"S4 resume_validation.start_step={start_step!r} != required {schema.ISO_TOKEN_STEPS}")
+    if not start_seen_ok:
+        problems.append(
+            f"S4 resume_validation.start_seen={resume.get('start_seen')!r} != "
+            f"{schema.ISO_TOKEN_TOKENS}")
     slices_valid = (bool(eval_s4) and not schema.validate_eval_result(eval_s4, cfg_s4))
-    base_valid = (bool(art_base.get("run")) and bool(art_base.get("eval"))
-                  and not schema.validate_run_result(art_base["run"], cfg_base)
-                  and not schema.validate_eval_result(art_base["eval"], cfg_base)
-                  and run_base.get("status") == "VALID"
-                  and run_base.get("finite") is True
-                  and eval_base.get("all_finite") is True
-                  and run_base.get("steps_completed") == schema.ISO_TOKEN_STEPS
-                  and run_base.get("tokens_seen") == schema.ISO_TOKEN_TOKENS)
-    final_ok = (bool(art_s4.get("run")) and not schema.validate_run_result(art_s4["run"], cfg_s4)
-                and run_s4.get("status") == "VALID"
-                and run_s4.get("finite") is True
-                and eval_s4.get("all_finite") is True)
+    base_valid = (
+        baseline_phase == expected_from
+        and bool(art_base.get("run")) and bool(art_base.get("eval"))
+        and not schema.validate_run_result(art_base["run"], cfg_base)
+        and not schema.validate_eval_result(art_base["eval"], cfg_base)
+        and run_base.get("status") == "VALID"
+        and run_base.get("finite") is True
+        and eval_base.get("all_finite") is True
+        and run_base.get("steps_completed") == schema.ISO_TOKEN_STEPS
+        and run_base.get("tokens_seen") == schema.ISO_TOKEN_TOKENS
+        and base_sha is not None)
+    final_ok = (
+        bool(art_s4.get("run"))
+        and not schema.validate_run_result(art_s4["run"], cfg_s4)
+        and run_s4.get("status") == "VALID"
+        and run_s4.get("finite") is True
+        and eval_s4.get("all_finite") is True)
     if problems:
         base_valid = False
         final_ok = False
@@ -349,7 +460,9 @@ def aggregate_s4(artifacts_root: str | Path, configs: dict[str, dict],
         tolerance=schema.GATE_TOLERANCE)
     if problems:
         gate["status"] = "NO-DATA"
-        gate["reason"] = "schema/pin/resume/eval validation failed: " + "; ".join(problems)
+        gate["reason"] = ("required prior S2 artifacts missing/invalid or "
+                          "schema/pin/resume/eval validation failed: "
+                          + "; ".join(problems))
     base_e0 = ((eval_base.get("co_primary_metric") or {}) or {}).get("loss")
     final_e0 = ((eval_s4.get("co_primary_metric") or {}) or {}).get("loss")
     e0_delta = (float(final_e0) - float(base_e0)
@@ -360,12 +473,27 @@ def aggregate_s4(artifacts_root: str | Path, configs: dict[str, dict],
         "phase": "s4",
         "variant": variant,
         "baseline_phase": baseline_phase,
+        "required_resume_from_phase": expected_from,
         "seed": 20270319,
         "metric": "fresh_macro_nll",
         "gate": gate,
         "result": gate["status"],
         "problems": problems,
         "resume_valid": bool(resume_valid),
+        "resume_binding": {
+            "required_from_phase": expected_from,
+            "required_start_step": schema.ISO_TOKEN_STEPS,
+            "required_start_seen": schema.ISO_TOKEN_TOKENS,
+            "baseline_checkpoint_sha256": base_sha,
+            "resume_start_sha256": start_sha,
+            "from_phase_ok": from_phase_ok,
+            "start_step_ok": start_step_ok,
+            "start_seen_ok": start_seen_ok,
+            "sha_binds_baseline_checkpoint": sha_binds_base,
+            "final_sha256": final_sha,
+            "final_sha_ok": final_sha_ok,
+            "baseline_artifacts_root": str(base_root),
+        },
         "baseline_126m": {
             "primary_metric": eval_base.get("primary_metric"),
             "co_primary_metric": eval_base.get("co_primary_metric"),

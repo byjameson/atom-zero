@@ -343,16 +343,50 @@ budget, S4 may proceed on S2 PASS.
   `run.json`; final checkpoint ~1.6 GB slim `model.pt` downloaded/verified by
   watcher and optionally uploaded to private HF repo
   `byjameson/atomzero-scale126m-checkpoints` (path `s2_126m/model.pt`,
-  `s3_126m/model.pt`, `s4_126m/model.pt` or `_lr001` variants; requires
-  HF_TOKEN; upload metadata recorded, local checkpoint SHA-256 verified). S4
-  start needs checkpoint at `/workspace/scale126m/checkpoints/resume/model.pt`
-  or private HF download with HF_TOKEN; fail-closed if absent/invalid.
-- Gate: `delta = fresh_macro_nll(final@45,777) - fresh_macro_nll(mid@19,317
-  from S2 126M eval)`; **PASS** iff final finite, all slices/diagnostics valid,
-  resume validation ok and `delta <= -0.08 + 1e-12` nats (final loss ≤ 2.532B
-  loss − 0.08 nats); otherwise NO-GO; any invalid/non-finite/resume/slice/
-  schema mismatch -> NO-DATA. S4 PASS still requires separate SFT/behavior
-  gates; **no capability/ASI/RSI/release claim**.
+  `s3_126m/model.pt`, `s4_126m/model.pt` or `_lr001` variants; the matching
+  `checkpoint_meta.json` is uploaded/downloaded as the sibling
+  `<dir>/checkpoint_meta.json`; requires HF_TOKEN; upload metadata recorded,
+  local checkpoint SHA-256 verified).
+- **Executable S4 checkpoint handoff (fail-closed):** the S2 watcher verifies
+  and archives the final step-19317 checkpoint as
+  `$WATCH\s2\checkpoints\s2_126m\model.pt` + `checkpoint_meta.json` (or
+  `s2_126m_lr001` variant). Before S4 launch,
+  `research/build_scale_protocol_bundle.py --s4-handoff-tar` validates the
+  frozen base bundle tar and the S2 `checkpoint_meta.json` (matched
+  `phase_key`/step 19317/seen 2,531,917,824/126M config/optimizer recipe,
+  file bytes + SHA-256) and builds the dynamic S4 launch tar
+  `$TEMP\opencode\scale_protocol_s4_handoff.tar` containing the exact frozen
+  bundle plus only `checkpoints/resume/model.pt` and
+  `checkpoints/resume/checkpoint_meta.json`. The S4 launcher extracts that
+  tar; `check_env.py --phase s4_*` allowlists only that exact runtime pair
+  (plus launcher `READY`, removed by start scripts) and fails fast on
+  missing/malformed/mismatched pair. The runner's pod preflight validates the
+  full S2 checkpoint (`config`, `optimizer_name=muon`, saved + live
+  optimizer-group metadata, `base_lr=0.0006`, `warmup=16`, step 19317, seen
+  2,531,917,824, optimizer/sampler/scaler/torch-RNG states, `total_steps`
+  19317, and file SHA-256 == S2 `checkpoint_meta.json` sha) **before corpus
+  download**, and fails closed with clear error if absent/invalid. Private-HF
+  fallback requires HF_TOKEN and downloads both `model.pt` and sibling
+  `checkpoint_meta.json`; no unbound resume is accepted. An existing
+  intermediate S4 checkpoint in `checkpoints/s4_*` is accepted only with
+  `resume_origin.json` binding it to the exact S2 origin sha/meta; otherwise
+  fail closed.
+- Gate binding: `delta = fresh_macro_nll(final@45,777) - fresh_macro_nll(mid@19,317
+  from the matched S2 126M eval)`; **PASS** iff final finite, all
+  slices/diagnostics valid, resume validation ok and `delta <= -0.08 + 1e-12`
+  nats (final loss ≤ 2.532B loss − 0.08 nats); otherwise NO-GO; any
+  invalid/non-finite/resume/slice/schema mismatch -> NO-DATA. S4
+  `run.json.resume_validation` records `from_phase` (`s2_126m` or
+  `s2_126m_lr001`), exact `start_step=19317`, `start_seen=2531917824`,
+  `start_sha256` (S2 checkpoint file sha256), `origin_meta_sha256`,
+  `final_step=45777`, `final_seen=6000082944` and final checkpoint sha256; the
+  aggregate gate requires the prior S2 126M artifacts (run/eval) to exist and
+  binds `resume_validation.start_sha256 == S2 run checkpoint sha256` and the
+  baseline step/tokens (`19317`/`2531917824`), matched `from_phase`/lr and
+  model config. Missing prior S2 artifacts or any mismatch/absence fails
+  closed with explicit NO-DATA problems (never silently continues; S3 is not
+  accepted as the resume baseline). S4 PASS still requires separate
+  SFT/behavior gates; **no capability/ASI/RSI/release claim**.
 
 ### 4.5 Watcher / abort / destroy / archive protocol
 
@@ -451,21 +485,50 @@ which runs `bash $StartScript` with no args, cwd `/workspace/scale126m`, and
   `start_scale_protocol_s3_126m.sh`, `start_scale_protocol_s3_126m_lr001.sh`,
   `start_scale_protocol_s4_126m.sh`, `start_scale_protocol_s4_126m_lr001.sh`
   (plus generic `start_scale_protocol.sh <phase>` and per-arm wrappers).
-  Each dedicated script embeds `WS=/workspace/scale126m`, runs
+  Each dedicated script embeds `WS=/workspace/scale126m`, first removes the
+  launcher marker with `rm -f "$WS/READY"`, runs
   `python check_env.py --bundle "$WS" --pins "$WS/pins.json" --phase <key>`,
   then `nohup python research/scale_protocol_runner.py --phase <key>
   --workspace "$WS" > runner_<key>.out 2>&1 &` and prints
-  `STARTED_PID ... PHASE_KEY ... WORKSPACE /workspace/scale126m`.
+  `STARTED_PID ... PHASE_KEY ... WORKSPACE /workspace/scale126m`. The launcher
+  helper (`x_run_combo_pod.ps1`) touches `$RemoteWs/READY` after extraction;
+  `check_env.py` tolerates exact `READY` as a launcher marker and (for
+  `s4_*` phases only) the exact preplaced pair
+  `checkpoints/resume/model.pt` + `checkpoints/resume/checkpoint_meta.json`
+  (metadata/sha validated fail-fast), while still rejecting any other
+  unpinned extra file (e.g. `extra.txt`) with exit 2.
 - Status scripts: `status_scale_protocol.py` and
   `status_scale_protocol_{s1,s2_63m,s2_126m,s2_126m_lr001,s3_63m,s3_126m,
   s3_126m_lr001,s4_126m,s4_126m_lr001}.py`; embed
   `DEFAULT_WORKSPACE='/workspace/scale126m'` and `DEFAULT_PHASE_KEY`, accept
   `--workspace`; print status JSON/runner tails/artifacts/checkpoint inventory.
+- Runner status callback: `state` is authoritative and written last; legacy
+  `extra["state"]` values are ignored and cannot accumulate stale
+  `training`/`evaluating` state, so final status JSON has `state="complete"`
+  (or `"failed"`) with `stage="complete"`/failure stage and the watcher's
+  terminal completion check (`state == "complete"`) triggers correctly for
+  both S2/S4 and grouped S1.
+- Watcher pod-info loading: accepts UTF-8 with or without BOM
+  (`utf-8-sig`; Windows PowerShell 5.1 `Set-Content -Encoding UTF8` writes a
+  BOM) and accepts the launcher `{"pod": {...}}` wrapper, a single-pod list,
+  or a direct pod object; validates name/id/huid/ip/port fail-closed. On
+  `pod_info_error` it best-effort removes an orphan only when exactly one pod
+  in `lium ps --json` has the frozen expected pod name (verifies absence;
+  ambiguous/absent cases only warn and never touch unrelated pods) and records
+  the cleanup outcome/warning in the failed receipt.
 - Runner phases: `s1` (group), and each single phase key; dedicated per-phase
   runner args embedded in each start script; outputs under
   `/workspace/scale126m/artifacts/<phase_key>/{run.json,eval.json,summary.json,
   checkpoint_meta.json,train_log.jsonl}` + `status_<key>.json` /
-  `checkpoints/<phase_key>/model.pt`.
+  `checkpoints/<phase_key>/model.pt`. S4 resume handoff/outputs additionally
+  include `checkpoints/resume/{model.pt,checkpoint_meta.json}` (validated
+  S2 origin), `checkpoints/<phase_key>/resume_origin.json`,
+  `run.json.resume_validation` binding `from_phase`/`start_step=19317`/
+  `start_seen`/`start_sha256` (origin S2 checkpoint sha256)/`origin_meta_sha256`/
+  `final_sha256`, and `checkpoint_meta.json` resume origin fields; the
+  aggregate gate fails closed with clear NO-DATA problems if prior S2
+  run/eval artifacts are absent or the resume sha does not bind to the S2
+  step-19317 checkpoint.
 
 ## 7. Pre-registered launch / watcher command checklist (NOT EXECUTED IN S0)
 
@@ -473,16 +536,58 @@ which runs `bash $StartScript` with no args, cwd `/workspace/scale126m`, and
 launched. Do not launch until architecture lock + main-agent budget
 authorization + Lium availability are confirmed.** One pod at a time; wait for
 watcher receipt `pod_removed_verified=true` before launching the next pod.
+Run the commands from the package worktree root.
 `$LAUNCH = "$env:TEMP\opencode\x_run_combo_pod.ps1"`;
 `$TAR = "$env:TEMP\opencode\scale_protocol_bundle.tar"`;
-`$RS = "/workspace/scale126m"`; `$WATCH = "$env:TEMP\opencode\scale_protocol_watch"`.
+`$TAR_S4 = "$env:TEMP\opencode\scale_protocol_s4_handoff.tar"`;
+`$BUNDLE_SHA = "13b3766342db6407fcd16a6de42b0ee22d0af2718d5cc64756393a2f8a29da55"`;
+`$RS = "/workspace/scale126m"`;
+`$WATCH = "$env:TEMP\opencode\scale_protocol_watch"`.
+
+The launcher helper's `Set-Content -Encoding UTF8` does not create missing
+parent directories and fails non-terminating under
+`$ErrorActionPreference = "Continue"`, and the helper leaves a pod running
+when it exits non-zero (1-5; e.g. start-script `check_env` failure exits 5).
+Every command below therefore creates the `$WATCH\sN` parent **before** calling
+`-InfoPath "$WATCH\sN\..."`, verifies the info JSON exists, and cleans up the
+pod by exact frozen name on helper/start failure. Define once per PowerShell
+session:
+
+```powershell
+function Remove-FailedPod([string]$PodName) {
+  $raw = lium ps --json 2>$null
+  $Pods = @()
+  if ($raw) { $Pods = @($raw | ConvertFrom-Json) }
+  $m = @($Pods | Where-Object { $_.name -eq $PodName })
+  if ($m.Count -eq 1) {
+    $huid = if ($m[0].huid) { $m[0].huid } else { $m[0].id }
+    lium rm --name-only "$huid" -y
+  } elseif ($m.Count -gt 1) {
+    Write-Warning "ambiguous pods named $PodName; manual cleanup required"
+  }
+  $raw2 = lium ps --json 2>$null
+  $left = @()
+  if ($raw2) { $left = @($raw2 | ConvertFrom-Json | Where-Object { $_.name -eq $PodName }) }
+  if ($left.Count -gt 0) { throw "pod $PodName still present after cleanup" }
+}
+```
+
+If any `& $LAUNCH` exits non-zero, `lium_up_*.json` is missing, or the start
+script fails (`START rc=...`/exit 5), run `Remove-FailedPod '<pod-name>'` and
+verify `lium ps --json` has no pod with that frozen name before retrying; the
+watcher is not started until `lium_up_*.json` exists and the start script
+printed `STARTED_PID`.
 
 1. **S1** (cap $1.50, TTL 4h; pod `atomzero-scale126m-s1`; runs lr002 then
    lr001 on non-gate chunks; record `s1_decision.json`):
    ```
+   New-Item -ItemType Directory -Force -Path "$WATCH\s1" | Out-Null
    & $LAUNCH -PodName atomzero-scale126m-s1 -TarPath $TAR -RemoteWs $RS `
      -StartScript start_scale_protocol_s1.sh -StatusScript status_scale_protocol_s1.py `
      -InfoPath "$WATCH\s1\lium_up_s1.json" -Ttl 4h -Budget 1.50
+   if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$WATCH\s1\lium_up_s1.json")) {
+     Remove-FailedPod 'atomzero-scale126m-s1'; throw "launch failed for s1"
+   }
    python research/scale_protocol_watch.py --phase s1 `
      --pod-info "$WATCH\s1\lium_up_s1.json" --out-dir "$WATCH\s1"
    ```
@@ -491,9 +596,13 @@ watcher receipt `pod_removed_verified=true` before launching the next pod.
 2. **S2 control 63M** (cap $3.50, TTL 10h; pod `atomzero-scale126m-s2-63m`;
    must be VALID before S2-126M):
    ```
+   New-Item -ItemType Directory -Force -Path "$WATCH\s2" | Out-Null
    & $LAUNCH -PodName atomzero-scale126m-s2-63m -TarPath $TAR -RemoteWs $RS `
      -StartScript start_scale_protocol_s2_63m.sh -StatusScript status_scale_protocol_s2_63m.py `
      -InfoPath "$WATCH\s2\lium_up_s2_63m.json" -Ttl 10h -Budget 3.50
+   if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$WATCH\s2\lium_up_s2_63m.json")) {
+     Remove-FailedPod 'atomzero-scale126m-s2-63m'; throw "launch failed for s2_63m"
+   }
    python research/scale_protocol_watch.py --phase s2_63m `
      --pod-info "$WATCH\s2\lium_up_s2_63m.json" --out-dir "$WATCH\s2"
    ```
@@ -501,30 +610,46 @@ watcher receipt `pod_removed_verified=true` before launching the next pod.
    use lr002 default or lr001 alternate per S1; save/verify final slim
    checkpoint for S4; paired gate computed by watcher after download):
    ```
+   New-Item -ItemType Directory -Force -Path "$WATCH\s2" | Out-Null
    & $LAUNCH -PodName atomzero-scale126m-s2-126m -TarPath $TAR -RemoteWs $RS `
      -StartScript start_scale_protocol_s2_126m.sh -StatusScript status_scale_protocol_s2_126m.py `
      -InfoPath "$WATCH\s2\lium_up_s2_126m.json" -Ttl 16h -Budget 5.50
+   if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$WATCH\s2\lium_up_s2_126m.json")) {
+     Remove-FailedPod 'atomzero-scale126m-s2-126m'; throw "launch failed for s2_126m"
+   }
    python research/scale_protocol_watch.py --phase s2_126m `
      --pod-info "$WATCH\s2\lium_up_s2_126m.json" --out-dir "$WATCH\s2"
    ```
    (If S1 selected lr0.01, substitute `start_scale_protocol_s2_126m_lr001.sh`,
    `status_scale_protocol_s2_126m_lr001.py`, `--phase s2_126m_lr001`; same pod
-   name/caps.) Gate: both VALID/finite and
+   name/caps/info path.) Gate: both VALID/finite and
    `fresh_macro_nll(126M) <= fresh_macro_nll(63M) - 0.05 + 1e-12` -> PASS;
    FAIL -> NO-GO, do not launch S4. Aggregate CLI:
    `python research/scale_protocol_aggregate.py --phase s2 --workspace <wt> --artifacts-root "$WATCH\s2\archive\artifacts"`.
+   Confirm `result == "PASS"` before any S4 handoff; the S2 watcher archive
+   contains `$WATCH\s2\archive\artifacts\s2_126m\{run,eval,summary,checkpoint_meta}.json`
+   and `$WATCH\s2\checkpoints\s2_126m\{model.pt,checkpoint_meta.json}`
+   (`s2_126m_lr001` variant when lr001 selected).
 4. **S3 optional paired confirmation** (seed 20270318; ONLY if S2 PASS;
    optional depending budget; caps $1.75/8h and $3.25/14h; one pod at a time;
    same gate semantics):
    ```
+   New-Item -ItemType Directory -Force -Path "$WATCH\s3" | Out-Null
    & $LAUNCH -PodName atomzero-scale126m-s3-63m -TarPath $TAR -RemoteWs $RS `
      -StartScript start_scale_protocol_s3_63m.sh -StatusScript status_scale_protocol_s3_63m.py `
      -InfoPath "$WATCH\s3\lium_up_s3_63m.json" -Ttl 8h -Budget 1.75
+   if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$WATCH\s3\lium_up_s3_63m.json")) {
+     Remove-FailedPod 'atomzero-scale126m-s3-63m'; throw "launch failed for s3_63m"
+   }
    python research/scale_protocol_watch.py --phase s3_63m `
      --pod-info "$WATCH\s3\lium_up_s3_63m.json" --out-dir "$WATCH\s3"
+   New-Item -ItemType Directory -Force -Path "$WATCH\s3" | Out-Null
    & $LAUNCH -PodName atomzero-scale126m-s3-126m -TarPath $TAR -RemoteWs $RS `
      -StartScript start_scale_protocol_s3_126m.sh -StatusScript status_scale_protocol_s3_126m.py `
      -InfoPath "$WATCH\s3\lium_up_s3_126m.json" -Ttl 14h -Budget 3.25
+   if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$WATCH\s3\lium_up_s3_126m.json")) {
+     Remove-FailedPod 'atomzero-scale126m-s3-126m'; throw "launch failed for s3_126m"
+   }
    python research/scale_protocol_watch.py --phase s3_126m `
      --pod-info "$WATCH\s3\lium_up_s3_126m.json" --out-dir "$WATCH\s3"
    ```
@@ -532,21 +657,37 @@ watcher receipt `pod_removed_verified=true` before launching the next pod.
    `--phase s3 --artifacts-root "$WATCH\s3\archive\artifacts"`.)
 5. **S4 optional 6B continuation** (seed label 20270319; ONLY after S2 PASS
    and, if S3 executed, S3 PASS; optional depending budget; cap $6.50,
-   TTL 18h; pod `atomzero-scale126m-s4-126m`; requires matched 126M checkpoint
-   at `/workspace/scale126m/checkpoints/resume/model.pt` with
-   `checkpoint_meta.json`, or private HF repo `byjameson/atomzero-scale126m-checkpoints`
-   path `s2_126m/model.pt` with HF_TOKEN; final gate delta <= -0.08 + 1e-12):
+   TTL 18h; pod `atomzero-scale126m-s4-126m`; requires the verified matched S2
+   126M step-19317 checkpoint+meta; final gate delta <= -0.08 + 1e-12):
    ```
-   & $LAUNCH -PodName atomzero-scale126m-s4-126m -TarPath $TAR -RemoteWs $RS `
+   # Build/verify the dynamic S4 handoff tar from the verified S2 checkpoint:
+   # fails closed on S2 meta/config/optimizer/step/seen/file SHA mismatch.
+   New-Item -ItemType Directory -Force -Path "$WATCH\s4" | Out-Null
+   python research/build_scale_protocol_bundle.py --s4-handoff-tar "$TAR_S4" `
+     --bundle-tar $TAR --expected-bundle-sha256 $BUNDLE_SHA `
+     --checkpoint "$WATCH\s2\checkpoints\s2_126m\model.pt" `
+     --checkpoint-meta "$WATCH\s2\checkpoints\s2_126m\checkpoint_meta.json" `
+     --s4-from-phase s2_126m --handoff-meta-out "$WATCH\s4\s4_handoff_meta.json"
+   & $LAUNCH -PodName atomzero-scale126m-s4-126m -TarPath $TAR_S4 -RemoteWs $RS `
      -StartScript start_scale_protocol_s4_126m.sh -StatusScript status_scale_protocol_s4_126m.py `
      -InfoPath "$WATCH\s4\lium_up_s4_126m.json" -Ttl 18h -Budget 6.50
+   if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$WATCH\s4\lium_up_s4_126m.json")) {
+     Remove-FailedPod 'atomzero-scale126m-s4-126m'; throw "launch failed for s4_126m"
+   }
    python research/scale_protocol_watch.py --phase s4_126m `
      --pod-info "$WATCH\s4\lium_up_s4_126m.json" --out-dir "$WATCH\s4" `
      --baseline-phase s2_126m --baseline-artifacts-root "$WATCH\s2\archive\artifacts"
    ```
-   (If S1 selected lr0.01, substitute `start_scale_protocol_s4_126m_lr001.sh`,
+   (If S1 selected lr0.01, substitute `--s4-from-phase s2_126m_lr001`,
+   checkpoint/meta paths under `$WATCH\s2\checkpoints\s2_126m_lr001\`,
+   `start_scale_protocol_s4_126m_lr001.sh`,
    `status_scale_protocol_s4_126m_lr001.py`, `--phase s4_126m_lr001`,
-   `--baseline-phase s2_126m_lr001`; baseline/checkpoint lr must match.)
+   `--baseline-phase s2_126m_lr001`; baseline/checkpoint lr must match. The
+   optional private-HF fallback requires HF_TOKEN and both `s2_126m*/model.pt`
+   and sibling `s2_126m*/checkpoint_meta.json`; absence of the S2 checkpoint
+   meta or baseline run/eval artifacts fails closed (clear NO-DATA gate
+   problems: missing prior S2 baseline artifacts/root or resume sha mismatch),
+   never silently continues.)
    After any run verify `lium ps --json` empty of the pod; watcher does this
    automatically and writes the receipt. No capability/ASI claim until
    separate frozen gates.
@@ -554,39 +695,103 @@ watcher receipt `pod_removed_verified=true` before launching the next pod.
 ## 8. S0 verification evidence (CPU-only; no pods/GPU/corpus download)
 
 - **Frozen branch/HEAD**: `research/scale-protocol-126m`, worktree
-  `%TEMP%/opencode/scale_protocol_wt`, commit
-  `f37e129c648d5688723ae7c1ae7269b08a2c5aff` (contains this prereg; docs are not
-  in the bundle so the bundle tar hash is unchanged by doc-only edits).
-- **Tests (CPU-only, `-p no:cacheprovider`)**: **11 passed in 203.67 s** for
-  `tests/test_scale_protocol.py` on the final committed code (exact params
-  126,603,827 / 63,027,047 and
-  formula/config/from_config; step/token/chunk/cosine/resume arithmetic;
-  eval manifest/slice pins; sampler exclusions real 519 chunks + synthetic
-  boundaries/parity/wrap/restart determinism; CPU tiny eval frozen-slice +
-  dev-tail64 paths + fail-closed manifest/offset/size/hash/tokenizer/checkpoint;
-  gate boundaries -0.05/-0.08 ±1e-12 + S1 lr dev rule + NO-DATA semantics;
-  pre-frozen configs/CLI flags/result validation; aggregate PASS/NO-GO/NO-DATA
-  for S1/S2/S3/S4; deterministic bundle/check_env/preflight/launcher wrappers;
-  seed receipt fail-closed; watcher health/identity/safe-tar checks). No
-  pycache/pytest cache left; worktree clean at final committed HEAD.
-- **Bundle**: `%TEMP%/opencode/scale_protocol_bundle.tar`, **543,808 bytes**,
-  SHA-256 **`1562eeaeafffecc4e1f6b7269dfa61d4d97b2ef8d747077d9876b8e84028ca22`**;
-  67 tar members (66 pinned files + `pins.json`); `pins.json` SHA-256
-  `09e698c368dc01884da01ea1323d0153c4dff342694711aaa933a00b1b438a56`;
-  builder `--verify-tar --sha-record` ok; post-commit deterministic rebuild to
-  separate out-dir/tar produced byte-identical tar with the same SHA-256;
-  no 12GB corpus in bundle (`data/corpus_v6_tokens.bin` absent); pinned
-  closure = 10 configs + umbrella + eval manifest + copied slices manifest +
-  seed receipt + 8 slice bins + 8 harness modules + 10 source files +
-  tokenizer + `check_env.py` + start/status wrappers. Build meta/SHA manifest:
+  `%TEMP%/opencode/scale_protocol_wt`, initial freeze commit
+  `f37e129c648d5688723ae7c1ae7269b08a2c5aff`; this prereg/code includes the
+  post-audit launch-blocker fixes (B1-B4 + S4 handoff/resume binding) committed
+  on the same branch; docs are not in the bundle so doc-only edits do not
+  change the bundle tar hash.
+- **Audit blockers fixed with reproduction + regression tests (CPU-only):**
+  - **B1 (launcher READY vs check_env):** `x_run_combo_pod.ps1` touches
+    `$RemoteWs/READY`; old `check_env.py` failed `unpinned extra files present:
+    ['READY']` before `nohup`. Fixed start scripts remove `$WS/READY` before
+    `check_env.py` and `check_env.py` allows only exact `READY` (+ exact S4
+    preplaced resume pair for `s4_*` phases); unknown extras still exit 2.
+    Launch-flow test extracts the tar, touches `READY`, runs the start-script
+    `check_env` step (pass), checks unknown `extra.txt` rejection, and PREREG
+    §7 now pre-creates `$WATCH\s1..s4` parent dirs (PowerShell `Set-Content`
+    does not create parents / fails non-terminating with
+    `$ErrorActionPreference=Continue`), checks `Test-Path`, and documents
+    `Remove-FailedPod` cleanup by exact frozen pod name when the helper exits
+    non-zero (helper leaves pod running on failure).
+  - **B2 (stale status state):** old `_default_status_cb` merged
+    `extra["state"]="evaluating"` after `state`, so final status JSON showed
+    `state="evaluating"` with `stage="complete"` and the watcher never stopped
+    until TTL (destroying before archive/checkpoint). Fixed state precedence
+    (filter legacy `state` from extra, write authoritative `state` last);
+    lifecycle tests cover preflight -> corpus_verified -> training ->
+    evaluating -> complete/failed for S2 and grouped S1 with watcher
+    `validate_status_doc`/`status_is_complete` and status wrapper
+    `done_marker=true`.
+  - **B3 (BOM pod-info):** Windows PowerShell 5.1 helper writes UTF-8 BOM;
+    `load_pod_info` raised `JSONDecodeError` and returned 1 without pod
+    cleanup. Fixed `utf-8-sig` + wrapper/single-list/direct pod shapes +
+    strict identity validation; BOM/no-BOM tests added; `pod_info_error` now
+    best-effort removes only a unique pod matching the frozen expected pod
+    name (verifies absence; ambiguous/absent warns and never touches unrelated
+    pods) and records cleanup/warning in the failed receipt.
+  - **B4 (missing InfoPath parent dirs):** fixed per-launch
+    `New-Item -ItemType Directory -Force -Path "$WATCH\s1"` .. `"$WATCH\s4"`
+    before `-InfoPath`, with `Test-Path` verification/cleanup; test asserts
+    ordering/paths.
+  - **S4 checkpoint handoff + resume-gate binding:** handoff is now executable:
+    S2 watcher archives verified `model.pt` + `checkpoint_meta.json`; builder
+    `--s4-handoff-tar` validates frozen base bundle + S2 meta/config/optimizer/
+    step-19317/seen/file-SHA and produces the dynamic S4 launch tar containing
+    only `checkpoints/resume/{model.pt,checkpoint_meta.json}`; `check_env`
+    validates preplaced pair fail-fast; runner pod preflight validates full
+    checkpoint (config/optimizer saved+live/step/seen/states/sha) before corpus
+    download and refuses unbound/absent/invalid resume; existing intermediate
+    S4 checkpoint requires `resume_origin.json` provenance. S4 aggregate gate
+    requires prior S2 run/eval/checkpoint_meta artifacts, validates baseline
+    checkpoint_meta.json, and binds `resume_validation.from_phase`,
+    `start_step=19317`, `start_seen=2531917824`, `start_sha256 == S2 checkpoint
+    sha256`, final sha/step/seen; missing artifacts or any mismatch returns
+    explicit NO-DATA problems (never silent pass; S3 baseline rejected).
+    Tests cover handoff tar deterministic build/CLI/extracted check_env,
+    tamper/missing meta/invalid optimizer/live-state fail-closed, staging +
+    intermediate provenance, and aggregate sha/step/missing-baseline NO-DATA.
+- **Tests (CPU-only, `-p no:cacheprovider`)**: **16 passed** for
+  `tests/test_scale_protocol.py` on the final code (11 prior tests retained:
+  exact params 126,603,827 / 63,027,047 and formula/config/from_config;
+  step/token/chunk/cosine/resume arithmetic; eval manifest/slice pins;
+  sampler exclusions real 519 chunks + synthetic boundaries/parity/wrap/restart
+  determinism; CPU tiny eval frozen-slice + dev-tail64 paths + fail-closed
+  manifest/offset/size/hash/tokenizer/checkpoint; gate boundaries
+  -0.05/-0.08 +/-1e-12 + S1 lr dev rule + NO-DATA semantics; pre-frozen
+  configs/CLI flags/result validation; aggregate PASS/NO-GO/NO-DATA for
+  S1/S2/S3/S4; deterministic bundle/check_env/preflight/launcher wrappers;
+  seed receipt fail-closed; watcher health/identity/safe-tar checks; plus 5 new
+  blocker tests for B1/B4 READY launch flow, B2 lifecycle, B3 BOM/cleanup,
+  S4 handoff/resume binding, PREREG dirs/cleanup/S4 docs). No pycache/pytest
+  cache left; worktree clean at final committed HEAD. Exact final package run:
+  **16 passed in 150.79 s** (final code; docs not in bundle).
+- **Relevant existing tests (CPU-only)**: `test_modern_muon_combo.py`,
+  `test_muon_optimizer.py`, `test_modern_block.py`, `test_scale_eval.py`,
+  `test_verify_6b_checkpoint.py`, `test_checkpoint_gate.py` -> **94 passed in
+  25.97 s**.
+- **Bundle**: `%TEMP%/opencode/scale_protocol_bundle.tar`, **556,777 bytes**,
+  SHA-256 **`13b3766342db6407fcd16a6de42b0ee22d0af2718d5cc64756393a2f8a29da55`**
+  (supersedes pre-audit `1562eeae...`); 67 tar members (66 pinned files +
+  `pins.json`); `pins.json` SHA-256
+  `77ff0255be5cfcb36a3d826f18281de41fc0bc9a4d19ee1b5e24d55d7b45fbc5`; builder
+  `--verify-tar --sha-record` ok; independent deterministic rebuild to
+  separate out-dir/tar produced byte-identical tar with the same SHA-256; no
+  12GB corpus in bundle (`data/corpus_v6_tokens.bin` absent); pinned closure =
+  10 configs + umbrella + eval manifest + copied slices manifest + seed
+  receipt + 8 slice bins + 8 harness modules + 10 source files + tokenizer +
+  `check_env.py` + start/status wrappers (frozen config/umbrella/source/slice/
+  tokenizer/seed hashes unchanged). Build meta/SHA manifest:
   `%TEMP%/opencode/next_wave_scan_tmp/scale_protocol_build_tmp/scale_protocol_build_meta.json`
   and `.../scale_protocol_bundle_sha256.txt`.
 - **Extracted check_env outside worktree**:
   `python check_env.py --bundle <extracted> --pins <extracted>/pins.json
   --skip-cuda --skip-torch --phase s1` -> exit 0, `ok=true`, pins 66/66
-  (`pins_sha256=09e698c3...`), corpus remote check required at pod launch,
-  local corpus not downloaded; tampered pinned file / tampered seed receipt /
-  unpinned extra file all -> exit 2 fail-closed.
+  (`pins_sha256=77ff0255...`), corpus remote check required at pod launch,
+  local corpus not downloaded; exact `READY` launcher marker accepted (and
+  start scripts remove it); unknown extra file (`extra.txt`) -> exit 2;
+  tampered pinned file / tampered seed receipt -> exit 2 fail-closed; S4
+  handoff tar extracted check_env -> exit 0 with validated preplaced pair,
+  tampered checkpoint or non-S4 phase with resume pair -> exit 2.
 - **Runner preflight outside worktree** (CPU-only, `--preflight-only
   --require-pins`, extracted bundle, no GPU/no corpus): key phases `s1`
   (both S1 lr002/lr001 configs), `s2_63m`, `s2_126m`, and `s4_126m` all exit 0
@@ -594,7 +799,10 @@ watcher receipt `pod_removed_verified=true` before launching the next pod.
   exact model audit params 126,603,827 (126M) / 63,027,047 (63M) +
   config/from_config ok, trainer CLI flag acceptance + eval `--help` flags ok
   (including S4 `--resume`), tiny CPU forward/backward/Muon step ok, corpus
-  `local_present=false`, `remote_check_required=true`. See build temp
+  `local_present=false`, `remote_check_required=true`; S4 preflight reports
+  `resume_checkpoint.required_at_pod_launch=true` (missing preplaced pair is
+  allowed only for CPU/S0 preflight; pod runner fails closed before corpus),
+  invalid preplaced pair fails preflight closed. See build temp
   `preflight_key_summary.json` and `preflights/preflight_{s1,s2_63m,s2_126m,s4_126m}.json`.
   All 10 frozen configs + umbrella are validated by schema/tests; tampered
   config/seed receipt fails preflight closed.

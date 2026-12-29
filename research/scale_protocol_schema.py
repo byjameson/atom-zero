@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 EXPECTED_HARNESS = "scale_protocol"
@@ -396,6 +397,12 @@ EXPECTED_PHASE_TOKENS = {
         FULL_EPOCH_TOKEN_POSITIONS if k.startswith("s4_") else ISO_TOKEN_TOKENS)
     for k in PHASE_KEYS
 }
+S4_FROM_PHASE = {
+    "s4_126m": "s2_126m",
+    "s4_126m_lr001": "s2_126m_lr001",
+}
+CHECKPOINT_META_SCHEMA = "atomzero.scale_protocol.checkpoint_meta.v1"
+_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -1245,41 +1252,206 @@ def expected_optimizer_metadata(cfg: dict) -> dict:
     }
 
 
+def is_sha256_hex(value: object) -> bool:
+    return isinstance(value, str) and bool(_HEX64_RE.fullmatch(value))
+
+
+def _optimizer_value_ok(key: str, got, value) -> bool:
+    if key == "betas":
+        try:
+            return [float(x) for x in got] == value
+        except Exception:  # noqa: BLE001
+            return False
+    if key == "muon_ns_steps":
+        return (not isinstance(got, bool)) and got == value
+    if key == "muon_nesterov":
+        return got is True
+    if key == "muon_scale":
+        return got == value
+    return is_finite_number(got) and abs(float(got) - float(value)) <= 1e-12
+
+
+def _optimizer_metadata_problems(meta: dict, cfg: dict,
+                                 label: str = "checkpoint") -> list[str]:
+    problems: list[str] = []
+    want = expected_optimizer_metadata(cfg)
+    if meta.get("optimizer_name") != "muon":
+        problems.append(f"{label} optimizer_name={meta.get('optimizer_name')!r} != 'muon'")
+    oc = meta.get("optimizer_config")
+    if not isinstance(oc, dict):
+        problems.append(f"{label} optimizer_config missing")
+    else:
+        for key, value in want["optimizer_config"].items():
+            got = oc.get(key)
+            if not _optimizer_value_ok(key, got, value):
+                problems.append(f"{label} optimizer_config.{key}={got!r} != {value!r}")
+    if not is_finite_number(meta.get("base_lr")) \
+            or abs(float(meta["base_lr"]) - want["base_lr"]) > 1e-12:
+        problems.append(f"{label} base_lr={meta.get('base_lr')!r} != {want['base_lr']!r}")
+    if meta.get("warmup") != want["warmup"]:
+        problems.append(f"{label} warmup={meta.get('warmup')!r} != {want['warmup']!r}")
+    return problems
+
+
 def validate_checkpoint_metadata(info: dict, cfg: dict) -> list[str]:
     """Validate checkpoint metadata dict produced by runner from model.pt."""
     problems: list[str] = []
     if not isinstance(info, dict):
         return ["checkpoint metadata unavailable"]
-    want = expected_optimizer_metadata(cfg)
-    if info.get("optimizer_name") != "muon":
-        problems.append(f"checkpoint optimizer_name={info.get('optimizer_name')!r} != 'muon'")
-    oc = info.get("optimizer_config")
-    if not isinstance(oc, dict):
-        problems.append("checkpoint optimizer_config missing")
-    else:
-        for key, value in want["optimizer_config"].items():
-            got = oc.get(key)
-            if key == "betas":
-                try:
-                    ok = [float(x) for x in got] == value
-                except Exception:  # noqa: BLE001
-                    ok = False
-            elif key == "muon_ns_steps":
-                ok = (not isinstance(got, bool)) and got == value
-            elif key == "muon_nesterov":
-                ok = got is True
-            elif key == "muon_scale":
-                ok = got == value
-            else:
-                ok = is_finite_number(got) and abs(float(got) - float(value)) <= 1e-12
-            if not ok:
-                problems.append(f"checkpoint optimizer_config.{key}={got!r} != {value!r}")
-    if not is_finite_number(info.get("base_lr")) or abs(float(info["base_lr"]) - want["base_lr"]) > 1e-12:
-        problems.append(f"checkpoint base_lr={info.get('base_lr')!r} != {want['base_lr']!r}")
-    if info.get("warmup") != want["warmup"]:
-        problems.append(f"checkpoint warmup={info.get('warmup')!r} != {want['warmup']!r}")
+    problems.extend(_optimizer_metadata_problems(info, cfg))
     if info.get("config") != MODEL_SPECS[EXPECTED_PHASE_VARIANT[cfg["phase_key"]]]["expected_config_subset"]:
         problems.append("checkpoint config != expected model config subset")
+    # If live optimizer group summaries are present (checkpoint_info always
+    # extracts them from real trainer checkpoints), validate them fail-closed.
+    want_oc = expected_optimizer_metadata(cfg)["optimizer_config"]
+    live_muon = info.get("live_muon_params")
+    if live_muon is not None:
+        if not isinstance(live_muon, dict):
+            problems.append("checkpoint live_muon_params malformed")
+        else:
+            for key, want_key in (("muon_momentum", "muon_momentum"),
+                                  ("muon_ns_steps", "muon_ns_steps"),
+                                  ("muon_nesterov", "muon_nesterov"),
+                                  ("muon_scale", "muon_scale"),
+                                  ("weight_decay", "muon_wd")):
+                got = live_muon.get(key)
+                if not _optimizer_value_ok(want_key, got, want_oc[want_key]):
+                    problems.append(
+                        f"checkpoint live_muon_params.{key}={got!r} != {want_oc[want_key]!r}")
+    live_adam = info.get("live_adamw_params")
+    if live_adam is not None:
+        if not isinstance(live_adam, dict):
+            problems.append("checkpoint live_adamw_params malformed")
+        else:
+            for key in ("betas", "eps", "weight_decay"):
+                got = live_adam.get(key)
+                if not _optimizer_value_ok(key, got, want_oc[key]):
+                    problems.append(
+                        f"checkpoint live_adamw_params.{key}={got!r} != {want_oc[key]!r}")
+    return problems
+
+
+def validate_s2_checkpoint_meta(meta: object, cfg_from: dict,
+                                checkpoint_bytes: int | None = None,
+                                checkpoint_sha256: str | None = None) -> list[str]:
+    """Fail-closed validation of the S2 126M checkpoint_meta.json handoff record."""
+    problems: list[str] = []
+    if not isinstance(meta, dict):
+        return ["checkpoint_meta must be a JSON object"]
+    if cfg_from.get("phase_key") not in ("s2_126m", "s2_126m_lr001"):
+        problems.append(
+            f"checkpoint_meta source phase {cfg_from.get('phase_key')!r} is not S2 126M")
+    if meta.get("schema") != CHECKPOINT_META_SCHEMA:
+        problems.append(f"checkpoint_meta schema={meta.get('schema')!r} != {CHECKPOINT_META_SCHEMA!r}")
+    if meta.get("phase_key") != cfg_from.get("phase_key"):
+        problems.append(
+            f"checkpoint_meta phase_key={meta.get('phase_key')!r} != {cfg_from.get('phase_key')!r}")
+    if meta.get("step") != ISO_TOKEN_STEPS:
+        problems.append(f"checkpoint_meta step={meta.get('step')!r} != {ISO_TOKEN_STEPS}")
+    if meta.get("seen") != ISO_TOKEN_TOKENS:
+        problems.append(f"checkpoint_meta seen={meta.get('seen')!r} != {ISO_TOKEN_TOKENS}")
+    if meta.get("params") != EXPECTED_PARAMS_126M:
+        problems.append(f"checkpoint_meta params={meta.get('params')!r} != {EXPECTED_PARAMS_126M}")
+    if meta.get("config") != MODEL_126M_CONFIG_SUBSET:
+        problems.append("checkpoint_meta config != expected 126M config subset")
+    problems.extend(_optimizer_metadata_problems(meta, cfg_from, "checkpoint_meta"))
+    if checkpoint_bytes is not None:
+        if meta.get("bytes") != checkpoint_bytes:
+            problems.append(
+                f"checkpoint_meta bytes={meta.get('bytes')!r} != file bytes {checkpoint_bytes}")
+    else:
+        if not isinstance(meta.get("bytes"), int) or isinstance(meta.get("bytes"), bool) \
+                or meta.get("bytes") <= 0:
+            problems.append("checkpoint_meta bytes missing/invalid")
+    if not is_sha256_hex(meta.get("sha256")):
+        problems.append("checkpoint_meta sha256 missing/invalid")
+    elif checkpoint_sha256 is not None and meta.get("sha256") != checkpoint_sha256:
+        problems.append("checkpoint_meta sha256 != checkpoint file sha256")
+    if meta.get("batch_path_used") is not None and meta.get("batch_path_used") not in (
+            "batch32xaccum8_nocheckpoint", "batch16xaccum16_nocheckpoint"):
+        problems.append("checkpoint_meta batch_path_used invalid")
+    return problems
+
+
+def validate_s4_resume_checkpoint(info: dict, cfg: dict,
+                                  meta: object) -> list[str]:
+    """Strict S4 resume origin validation: checkpoint contents + S2 meta + sha binding."""
+    problems: list[str] = []
+    if not isinstance(info, dict):
+        return ["resume checkpoint metadata unavailable"]
+    pk = cfg["phase_key"]
+    res = cfg.get("resume") or {}
+    if pk not in S4_FROM_PHASE:
+        return [f"{pk!r} is not an S4 resume phase"]
+    from_phase = S4_FROM_PHASE[pk]
+    if res.get("enabled") is not True:
+        problems.append("S4 config resume.enabled is not true")
+    if res.get("from_phase") != from_phase:
+        problems.append(f"S4 resume.from_phase={res.get('from_phase')!r} != {from_phase!r}")
+    if cfg.get("baseline_phase_key") != from_phase:
+        problems.append(
+            f"S4 baseline_phase_key={cfg.get('baseline_phase_key')!r} != {from_phase!r}")
+    problems.extend(validate_checkpoint_metadata(info, cfg))
+    if info.get("step") != ISO_TOKEN_STEPS:
+        problems.append(f"resume checkpoint step {info.get('step')!r} != {ISO_TOKEN_STEPS}")
+    if info.get("seen") != ISO_TOKEN_TOKENS:
+        problems.append(f"resume checkpoint seen {info.get('seen')!r} != {ISO_TOKEN_TOKENS}")
+    if info.get("total_steps") != ISO_TOKEN_STEPS:
+        problems.append(
+            f"resume checkpoint total_steps {info.get('total_steps')!r} != {ISO_TOKEN_STEPS}")
+    for key in ("has_optimizer_state", "has_sampler_state",
+                "has_scaler_state", "has_torch_rng"):
+        if info.get(key) is not True:
+            problems.append(f"resume checkpoint missing {key}")
+    if not isinstance(info.get("live_muon_params"), dict):
+        problems.append("resume checkpoint live muon optimizer state missing")
+    if not isinstance(info.get("live_adamw_params"), dict):
+        problems.append("resume checkpoint live adamw optimizer state missing")
+    if not is_sha256_hex(info.get("sha256")):
+        problems.append("resume checkpoint file sha256 missing/invalid")
+    if not isinstance(meta, dict):
+        problems.append(
+            "S2 checkpoint_meta.json missing/invalid (checkpoint identity/sha binding required)")
+        return problems
+    # The matched S4 config shares the frozen 126M geometry and lr recipe with
+    # its S2 source phase; validate the S2 meta against that source phase key.
+    cfg_from = {**cfg, "phase_key": from_phase}
+    meta_probs = validate_s2_checkpoint_meta(
+        meta, cfg_from, checkpoint_bytes=info.get("bytes"),
+        checkpoint_sha256=info.get("sha256"))
+    problems.extend("resume: " + p for p in meta_probs)
+    return list(dict.fromkeys(problems))
+
+
+def validate_s4_continuation_checkpoint(info: dict, cfg: dict) -> list[str]:
+    """Validate an intermediate S4 checkpoint (after the S2 19317 origin)."""
+    problems: list[str] = []
+    if not isinstance(info, dict):
+        return ["S4 continuation checkpoint metadata unavailable"]
+    if cfg["phase_key"] not in S4_FROM_PHASE:
+        return [f"{cfg['phase_key']!r} is not an S4 phase"]
+    problems.extend(validate_checkpoint_metadata(info, cfg))
+    step = info.get("step")
+    if isinstance(step, bool) or not isinstance(step, int) \
+            or not (ISO_TOKEN_STEPS < step <= FULL_EPOCH_STEPS) \
+            or step % CHECKPOINT_EVERY_STEPS != 0:
+        problems.append(
+            f"S4 intermediate checkpoint step {step!r} not a valid continuation step "
+            f"(> {ISO_TOKEN_STEPS}, <= {FULL_EPOCH_STEPS}, multiple of {CHECKPOINT_EVERY_STEPS})")
+    elif info.get("seen") != step * TOKENS_PER_STEP:
+        problems.append(
+            f"S4 intermediate checkpoint seen {info.get('seen')!r} != {step * TOKENS_PER_STEP}")
+    if info.get("total_steps") != FULL_EPOCH_STEPS:
+        problems.append(
+            f"S4 intermediate checkpoint total_steps {info.get('total_steps')!r} != {FULL_EPOCH_STEPS}")
+    for key in ("has_optimizer_state", "has_sampler_state",
+                "has_scaler_state", "has_torch_rng"):
+        if info.get(key) is not True:
+            problems.append(f"S4 intermediate checkpoint missing {key}")
+    if not isinstance(info.get("live_muon_params"), dict):
+        problems.append("S4 intermediate checkpoint live muon optimizer state missing")
+    if not isinstance(info.get("live_adamw_params"), dict):
+        problems.append("S4 intermediate checkpoint live adamw optimizer state missing")
     return problems
 
 
@@ -1316,6 +1488,39 @@ def validate_run_result(result: object, cfg: dict) -> list[str]:
     problems.extend(f"run: {p}" for p in opt_probs)
     if result.get("finite") is not True:
         problems.append("run finite flag is not true")
+    if pk in S4_FROM_PHASE:
+        rv = result.get("resume_validation")
+        if not isinstance(rv, dict):
+            problems.append("run.resume_validation missing")
+        else:
+            if rv.get("enabled") is not True:
+                problems.append("run.resume_validation.enabled is not true")
+            if rv.get("from_phase") != S4_FROM_PHASE[pk]:
+                problems.append(
+                    f"run.resume_validation.from_phase={rv.get('from_phase')!r} != "
+                    f"{S4_FROM_PHASE[pk]!r}")
+            if rv.get("start_step") != ISO_TOKEN_STEPS:
+                problems.append(
+                    f"run.resume_validation.start_step={rv.get('start_step')!r} != {ISO_TOKEN_STEPS}")
+            if rv.get("start_seen") != ISO_TOKEN_TOKENS:
+                problems.append(
+                    f"run.resume_validation.start_seen={rv.get('start_seen')!r} != {ISO_TOKEN_TOKENS}")
+            if not is_sha256_hex(rv.get("start_sha256")):
+                problems.append("run.resume_validation.start_sha256 missing/invalid")
+            if rv.get("final_step") != FULL_EPOCH_STEPS:
+                problems.append(
+                    f"run.resume_validation.final_step={rv.get('final_step')!r} != {FULL_EPOCH_STEPS}")
+            if rv.get("final_seen") != FULL_EPOCH_TOKEN_POSITIONS:
+                problems.append(
+                    f"run.resume_validation.final_seen={rv.get('final_seen')!r} != "
+                    f"{FULL_EPOCH_TOKEN_POSITIONS}")
+            if not is_sha256_hex(rv.get("final_sha256")):
+                problems.append("run.resume_validation.final_sha256 missing/invalid")
+            ck = result.get("checkpoint") if isinstance(result.get("checkpoint"), dict) else {}
+            cm = result.get("checkpoint_meta") if isinstance(result.get("checkpoint_meta"), dict) else {}
+            final_shas = {v for v in (ck.get("sha256"), cm.get("sha256")) if isinstance(v, str)}
+            if final_shas and rv.get("final_sha256") not in final_shas:
+                problems.append("run.resume_validation.final_sha256 != final checkpoint sha256")
     return problems
 
 

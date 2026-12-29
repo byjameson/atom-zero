@@ -77,6 +77,69 @@ def _write_synthetic_corpus(path: Path, n_tokens: int = 33_000):
     path.write_bytes(data.astype("<u2").tobytes())
 
 
+def _optimizer_cfg(muon_lr: float = 0.02) -> dict:
+    return {
+        "muon_lr": muon_lr, "muon_momentum": 0.95, "muon_ns_steps": 5,
+        "muon_nesterov": True, "muon_wd": 0.1, "muon_scale": "standard",
+        "betas": [0.9, 0.95], "eps": 1e-8, "weight_decay": 0.1,
+    }
+
+
+def _write_s2_handoff(base: Path, *, phase: str = "s2_126m",
+                      step: int = 19317, total_steps: int | None = None,
+                      seen: int | None = None, muon_lr: float = 0.02,
+                      with_live_optimizer: bool = True) -> dict:
+    """Write a small valid-structure S2 step-19317 checkpoint + meta pair."""
+    base.mkdir(parents=True, exist_ok=True)
+    model_p = base / "model.pt"
+    meta_p = base / "checkpoint_meta.json"
+    seen = seen if seen is not None else step * schema.TOKENS_PER_STEP
+    total_steps = total_steps if total_steps is not None else step
+    opt_cfg = _optimizer_cfg(muon_lr)
+    optim = {}
+    if with_live_optimizer:
+        optim = {"param_groups": [
+            {"use_muon": True, "muon_momentum": 0.95, "muon_ns_steps": 5,
+             "muon_nesterov": True, "muon_scale": "standard", "weight_decay": 0.1},
+            {"use_muon": False, "betas": [0.9, 0.95], "eps": 1e-8,
+             "weight_decay": 0.1},
+        ]}
+    ckpt = {
+        "config": schema.MODEL_SPECS["126m"]["expected_config_subset"],
+        "state": {"dummy": torch.zeros(2)},
+        "step": step, "total_steps": total_steps, "seen": seen,
+        "base_lr": 0.0006, "warmup": 16,
+        "optimizer_name": "muon", "optimizer_config": opt_cfg,
+        "optimizer": optim,
+        "scaler": {"scale": 1024.0},
+        "sampler": {"epoch": 0, "index": 0},
+        "torch_rng": torch.zeros(16, dtype=torch.uint8),
+    }
+    torch.save(ckpt, model_p)
+    sha = _sha256(model_p)
+    meta = {
+        "schema": schema.CHECKPOINT_META_SCHEMA,
+        "phase_key": phase,
+        "checkpoint_path": str(model_p),
+        "bytes": model_p.stat().st_size,
+        "sha256": sha,
+        "step": step, "seen": seen,
+        "params": schema.MODEL_SPECS["126m"]["expected_params"],
+        "config": schema.MODEL_SPECS["126m"]["expected_config_subset"],
+        "optimizer_name": "muon", "optimizer_config": opt_cfg,
+        "base_lr": 0.0006, "warmup": 16,
+        "resume_from_phase": None, "resume_start_step": None,
+        "resume_start_sha256": None, "resume_origin_sha256": None,
+        "resume_origin_meta_sha256": None, "resume_source": None,
+        "batch_path_used": "batch32xaccum8_nocheckpoint",
+        "fallback_trigger": None,
+    }
+    meta_p.write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n",
+                      encoding="utf-8")
+    return {"model": model_p, "meta_path": meta_p, "meta": meta,
+            "sha256": sha, "bytes": model_p.stat().st_size}
+
+
 def _make_run(cfg: dict, *, finite: bool = True, status: str = "VALID",
               resume_validation: dict | None = None,
               override: dict | None = None) -> dict:
@@ -106,8 +169,24 @@ def _make_run(cfg: dict, *, finite: bool = True, status: str = "VALID",
             "base_lr": opt["base_lr"], "warmup": opt["warmup"],
             "step": schema.EXPECTED_PHASE_STEPS[pk],
             "seen": schema.EXPECTED_PHASE_TOKENS[pk],
+            "sha256": "a" * 64,
         },
-        "checkpoint_meta": {"sha256": "a" * 64, "step": schema.EXPECTED_PHASE_STEPS[pk]},
+        "checkpoint_meta": {
+            "schema": schema.CHECKPOINT_META_SCHEMA,
+            "phase_key": pk,
+            "checkpoint_path": f"checkpoints/{pk}/model.pt",
+            "bytes": 1_600_000_000,
+            "sha256": "a" * 64,
+            "step": schema.EXPECTED_PHASE_STEPS[pk],
+            "seen": schema.EXPECTED_PHASE_TOKENS[pk],
+            "params": spec["expected_params"],
+            "config": spec["expected_config_subset"],
+            "optimizer_name": opt["optimizer_name"],
+            "optimizer_config": opt["optimizer_config"],
+            "base_lr": opt["base_lr"], "warmup": opt["warmup"],
+            "batch_path_used": "batch32xaccum8_nocheckpoint",
+            "fallback_trigger": None,
+        },
         "resume_validation": resume_validation or {"enabled": False},
     }
     # harness in validate_run_result expects literal EXPECTED_HARNESS
@@ -187,6 +266,10 @@ def _write_artifacts(root: Path, pk: str, run: dict, ev: dict):
                                  encoding="utf-8")
     (d / "summary.json").write_text(json.dumps({"phase_key": pk}) + "\n",
                                    encoding="utf-8")
+    if isinstance(run.get("checkpoint_meta"), dict):
+        (d / "checkpoint_meta.json").write_text(
+            json.dumps(run["checkpoint_meta"], indent=2, sort_keys=True) + "\n",
+            encoding="utf-8")
 
 
 @pytest.fixture(scope="module")
@@ -817,9 +900,11 @@ def test_result_validation_and_aggregate_gates(tmp_path, configs):
     cfg_base = configs["s2_126m"]
     cfg_s4 = configs["s4_126m"]
     _write_artifacts(base_s2, "s2_126m", _make_run(cfg_base), _make_eval(cfg_base, 5.0))
-    good_resume = {"enabled": True, "start_step": 19317,
-                   "start_seen": 2531917824, "start_sha256": "b" * 64,
-                   "final_step": 45777, "final_seen": 6000082944}
+    good_resume = {"enabled": True, "from_phase": "s2_126m",
+                   "start_step": 19317, "start_seen": 2531917824,
+                   "start_sha256": "a" * 64,
+                   "final_step": 45777, "final_seen": 6000082944,
+                   "final_sha256": "a" * 64}
     _write_artifacts(r4, "s4_126m",
                      _make_run(cfg_s4, resume_validation=good_resume),
                      _make_eval(cfg_s4, 4.92))
@@ -828,6 +913,10 @@ def test_result_validation_and_aggregate_gates(tmp_path, configs):
                                 baseline_artifacts_root=base_s2)
     assert a4["result"] == "PASS" and a4["resume_valid"] is True
     assert a4["gate"]["delta"] == pytest.approx(-0.08)
+    assert a4["resume_binding"]["sha_binds_baseline_checkpoint"] is True
+    assert a4["resume_binding"]["baseline_checkpoint_sha256"] == "a" * 64
+    assert a4["resume_binding"]["resume_start_sha256"] == "a" * 64
+    assert a4["problems"] == []
     _write_artifacts(r4, "s4_126m",
                      _make_run(cfg_s4, resume_validation=good_resume),
                      _make_eval(cfg_s4, 4.92000001))
@@ -836,6 +925,20 @@ def test_result_validation_and_aggregate_gates(tmp_path, configs):
                      _make_run(cfg_s4, resume_validation={**good_resume, "start_step": 19318}),
                      _make_eval(cfg_s4, 4.5))
     assert aggregate.aggregate_s4(r4, configs, baseline_artifacts_root=base_s2)["result"] == "NO-DATA"
+    # S4 must start exactly at S2 step 19317, not a later checkpoint step.
+    _write_artifacts(r4, "s4_126m",
+                     _make_run(cfg_s4, resume_validation={**good_resume, "start_step": 19817}),
+                     _make_eval(cfg_s4, 4.5))
+    a_late = aggregate.aggregate_s4(r4, configs, baseline_artifacts_root=base_s2)
+    assert a_late["result"] == "NO-DATA" and a_late["resume_valid"] is False
+    assert any("start_step" in p for p in a_late["problems"])
+    # Resume start sha must bind to the S2 step-19317 checkpoint sha256.
+    _write_artifacts(r4, "s4_126m",
+                     _make_run(cfg_s4, resume_validation={**good_resume, "start_sha256": "b" * 64}),
+                     _make_eval(cfg_s4, 4.5))
+    a_sha = aggregate.aggregate_s4(r4, configs, baseline_artifacts_root=base_s2)
+    assert a_sha["result"] == "NO-DATA" and a_sha["resume_valid"] is False
+    assert any("start_sha256" in p and "baseline" in p for p in a_sha["problems"])
     _write_artifacts(r4, "s4_126m",
                      _make_run(cfg_s4, resume_validation=good_resume),
                      _make_eval(cfg_s4, float("nan")))
@@ -851,6 +954,47 @@ def test_result_validation_and_aggregate_gates(tmp_path, configs):
     a_bad = aggregate.aggregate_s4(r4, configs, baseline_phase="s2_126m_lr001",
                                    baseline_artifacts_root=bad_base)
     assert a_bad["result"] == "NO-DATA"
+    # S3 is not the S4 resume origin (must bind to S2 step-19317 baseline).
+    s3_base = tmp_path / "s3_base"
+    _write_artifacts(s3_base, "s3_126m",
+                     _make_run(configs["s3_126m"]),
+                     _make_eval(configs["s3_126m"], 5.0))
+    a_s3 = aggregate.aggregate_s4(r4, configs, baseline_phase="s3_126m",
+                                  baseline_artifacts_root=s3_base)
+    assert a_s3["result"] == "NO-DATA" and a_s3["problems"]
+    # Missing prior S2 artifacts -> clear NO-DATA (never silently continue).
+    a_missing = aggregate.aggregate_s4(r4, configs, variant="s4_126m",
+                                       baseline_phase="s2_126m",
+                                       baseline_artifacts_root=tmp_path / "no_such_base")
+    assert a_missing["result"] == "NO-DATA" and a_missing["resume_valid"] is False
+    assert any("baseline" in p for p in a_missing["problems"])
+    assert a_missing["gate"]["reason"].startswith("required prior S2 artifacts")
+    # Missing baseline checkpoint_meta.json artifact -> clear NO-DATA.
+    base_nometa = tmp_path / "base_nometa"
+    shutil.copytree(base_s2, base_nometa)
+    (base_nometa / "s2_126m" / "checkpoint_meta.json").unlink()
+    a_nm = aggregate.aggregate_s4(r4, configs, variant="s4_126m",
+                                  baseline_phase="s2_126m",
+                                  baseline_artifacts_root=base_nometa)
+    assert a_nm["result"] == "NO-DATA" and a_nm["resume_valid"] is False
+    assert any("checkpoint_meta.json" in p for p in a_nm["problems"])
+    # Tampered baseline checkpoint_meta optimizer metadata -> NO-DATA.
+    base_badmeta = tmp_path / "base_badmeta"
+    shutil.copytree(base_s2, base_badmeta)
+    bm_path = base_badmeta / "s2_126m" / "checkpoint_meta.json"
+    bm = json.loads(bm_path.read_text(encoding="utf-8"))
+    bm["optimizer_config"]["muon_lr"] = 0.01
+    bm_path.write_text(json.dumps(bm, indent=2, sort_keys=True) + "\n",
+                       encoding="utf-8")
+    a_bm = aggregate.aggregate_s4(r4, configs, variant="s4_126m",
+                                  baseline_phase="s2_126m",
+                                  baseline_artifacts_root=base_badmeta)
+    assert a_bm["result"] == "NO-DATA"
+    assert any("baseline checkpoint_meta" in p for p in a_bm["problems"])
+    # S4 run missing bound resume_validation fails run validation too.
+    bad_run = _make_run(cfg_s4, resume_validation=good_resume)
+    bad_run["resume_validation"].pop("start_sha256")
+    assert schema.validate_run_result(bad_run, cfg_s4)
 
 
 # ---------------------------------------------------------------------------
@@ -1078,3 +1222,518 @@ def test_watcher_helpers_fail_closed(tmp_path):
         tf.addfile(ti, __import__("io").BytesIO(b"x"))
     with pytest.raises(ValueError):
         watch._safe_extract(bad_tar, tmp_path / "extract")
+
+
+# ---------------------------------------------------------------------------
+# 12. launch flow: READY marker allowlist + extracted start-script check_env
+# ---------------------------------------------------------------------------
+def _extract_tar_safe(tar_path: Path, dest: Path) -> None:
+    import tarfile
+    dest.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(tar_path, "r:*") as tf:
+        for member in tf.getmembers():
+            if not member.isreg():
+                continue
+            parts = [p for p in member.name.split("/") if p not in ("", ".")]
+            if not parts or member.name.startswith(("/", "\\")) \
+                    or any(p == ".." or ":" in p for p in parts):
+                raise ValueError(f"unsafe tar member {member.name!r}")
+            target = dest.joinpath(*parts)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            fh = tf.extractfile(member)
+            target.write_bytes(fh.read())
+
+
+def _run_check_env(bundle: Path, phase: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, str(bundle / "check_env.py"), "--bundle", str(bundle),
+         "--pins", str(bundle / "pins.json"), "--skip-cuda", "--skip-torch",
+         "--phase", phase],
+        cwd=str(bundle), capture_output=True, text=True, encoding="utf-8",
+        timeout=180)
+
+
+def test_launch_flow_ready_marker_and_start_script_check_env(tmp_path):
+    import build_scale_protocol_bundle as builder
+    out = tmp_path / "bundle"
+    tar = tmp_path / "bundle.tar"
+    builder.build_bundle(ROOT, out, tar)
+    ex = tmp_path / "extracted"
+    _extract_tar_safe(tar, ex)
+    # Every generated start script removes the launcher READY marker before
+    # running check_env, and targets its frozen phase.
+    for key in ("s1", "s1_lr002", "s1_lr001", "s2_63m", "s2_126m",
+                "s2_126m_lr001", "s3_63m", "s3_126m", "s3_126m_lr001",
+                "s4_126m", "s4_126m_lr001"):
+        text = (ex / f"start_scale_protocol_{key}.sh").read_text(encoding="utf-8")
+        assert 'rm -f "$WS/READY"' in text
+        assert text.index('rm -f "$WS/READY"') < text.index("python check_env.py")
+        assert f"--phase {key}" in text
+        assert "nohup python research/scale_protocol_runner.py" in text
+    # Simulate launcher extraction: READY exists in extracted workspace.
+    (ex / "READY").write_text("", encoding="utf-8")
+    res = _run_check_env(ex, "s1")
+    assert res.returncode == 0, res.stdout[-3000:] + res.stderr[-2000:]
+    rep = json.loads(res.stdout)
+    assert rep["ok"] is True
+    assert "READY" in rep["runtime_allowlist"]
+    # Start-script check_env step: remove READY then check_env (phase s1).
+    (ex / "READY").unlink()
+    res_step = _run_check_env(ex, "s1")
+    assert res_step.returncode == 0, res_step.stdout[-3000:]
+    # Unknown extra file is still rejected fail-closed (allowlist is exact).
+    (ex / "extra.txt").write_text("x", encoding="utf-8")
+    bad = _run_check_env(ex, "s1")
+    assert bad.returncode == 2
+    bad_rep = json.loads(bad.stdout)
+    assert bad_rep["ok"] is False
+    assert any("unpinned extra files present" in e and "extra.txt" in e
+               for e in bad_rep["errors"])
+
+
+# ---------------------------------------------------------------------------
+# 13. status callback lifecycle + watcher completion detection (S2 and S1)
+# ---------------------------------------------------------------------------
+def test_status_lifecycle_authoritative_state_and_watcher_completion(tmp_path):
+    import build_scale_protocol_bundle as builder
+    import scale_protocol_runner as runner
+    import scale_protocol_watch as watch
+    configs = aggregate.load_all_configs(ROOT)
+    cfg_s2 = configs["s2_126m"]
+    cfg_s1 = configs["s1_lr002"]
+    status_s2 = tmp_path / "status_s2_126m.json"
+    base_s2 = {
+        "phase_key": "s2_126m", "phase_keys": ["s2_126m"],
+        "name": cfg_s2["name"], "seed": cfg_s2["seed"],
+        "pod_launched_by_runner": False,
+    }
+    cb = runner._default_status_cb(status_s2, base_s2)
+    cb("preflight", {"stage": "preflight"})
+    assert json.loads(status_s2.read_text(encoding="utf-8"))["state"] == "preflight"
+    cb("preflight", {
+        "stage": "corpus_verified", "corpus_verified": True,
+        "corpus_sha256": schema.EXPECTED_CORPUS_SHA256,
+        "corpus_bytes": schema.EXPECTED_CORPUS_BYTES,
+        "corpus_tokens": schema.EXPECTED_CORPUS_TOKENS,
+        "corpus_token_min_id": 0, "corpus_token_max_id": 8191,
+        "free_disk_gb": 50.0,
+    })
+    assert json.loads(status_s2.read_text())["state"] == "preflight"
+    # Runner call sites pass legacy explicit state in extra; must not win.
+    cb("training", {"state": "training",
+                    "current_batch_path": "batch32xaccum8_nocheckpoint",
+                    "step": 100})
+    doc = json.loads(status_s2.read_text(encoding="utf-8"))
+    assert doc["state"] == "training" and doc["stage"] == "corpus_verified"
+    cb("evaluating", {"state": "evaluating"})
+    doc = json.loads(status_s2.read_text(encoding="utf-8"))
+    assert doc["state"] == "evaluating"
+    cb("complete", {"stage": "complete",
+                    "summary_path": "artifacts/s2_126m/summary.json",
+                    "completed_runs": 1})
+    doc = json.loads(status_s2.read_text(encoding="utf-8"))
+    assert doc["state"] == "complete" and doc["stage"] == "complete"
+    probs, state = watch.validate_status_doc(doc, "s2_126m", cfg_s2)
+    assert probs == [] and state == "complete"
+    assert watch.status_is_complete(doc) is True
+    # Status wrapper detects the completed state (done_marker=true).
+    wrapper = tmp_path / "status_scale_protocol_s2_126m.py"
+    wrapper.write_text(builder.STATUS_TEMPLATE.format(
+        name="status_scale_protocol_s2_126m.py", phase_arg="s2_126m",
+        workspace="/workspace/scale126m"), encoding="utf-8")
+    ws = tmp_path / "fake_ws"
+    ws.mkdir()
+    (ws / "status_s2_126m.json").write_text(
+        json.dumps(doc), encoding="utf-8")
+    st = subprocess.run(
+        [sys.executable, str(wrapper), "--workspace", str(ws)],
+        capture_output=True, text=True, encoding="utf-8", timeout=60)
+    assert st.returncode == 0
+    stdoc = json.loads(st.stdout)
+    assert stdoc["done_marker"] is True and stdoc["failed_marker"] is False
+    # Failed transition is authoritative over stale evaluating/training extra.
+    cb("failed", {"stage": "run", "error": "boom"})
+    docf = json.loads(status_s2.read_text(encoding="utf-8"))
+    assert docf["state"] == "failed"
+    assert watch.status_is_complete(docf) is False
+    probs_f, state_f = watch.validate_status_doc(docf, "s2_126m", cfg_s2)
+    assert probs_f == [] and state_f == "failed"
+
+    # S1 grouped lifecycle (lr002 then lr001 -> x -> complete).
+    status_s1 = tmp_path / "status_s1.json"
+    base_s1 = {
+        "phase_key": "s1", "phase_keys": ["s1_lr002", "s1_lr001"],
+        "name": cfg_s1["name"], "seed": cfg_s1["seed"],
+        "pod_launched_by_runner": False,
+    }
+    cb1 = runner._default_status_cb(status_s1, base_s1)
+    cb1("preflight", {"stage": "preflight"})
+    cb1("preflight", {"stage": "corpus_verified", "corpus_verified": True,
+                      "free_disk_gb": 50.0})
+    for arm in ("s1_lr002", "s1_lr001"):
+        cb1("training", {"state": "training", "current_arm": arm,
+                         "arms_completed": ["s1_lr002"] if arm == "s1_lr001" else []})
+        assert json.loads(status_s1.read_text())["state"] == "training"
+        cb1("evaluating", {"state": "evaluating"})
+        assert json.loads(status_s1.read_text())["state"] == "evaluating"
+    cb1("complete", {"stage": "complete", "completed_runs": 2,
+                     "summary_path": "artifacts/s1/summary.json",
+                     "decision": {"status": "SELECT_LR002", "selected_muon_lr": 0.02}})
+    doc1 = json.loads(status_s1.read_text(encoding="utf-8"))
+    assert doc1["state"] == "complete" and doc1["stage"] == "complete"
+    probs1, state1 = watch.validate_status_doc(doc1, "s1", cfg_s1)
+    assert probs1 == [] and state1 == "complete"
+    assert watch.status_is_complete(doc1) is True
+
+
+# ---------------------------------------------------------------------------
+# 14. watcher pod-info BOM/direct/list, pod_info_error cleanup fail-closed
+# ---------------------------------------------------------------------------
+def test_pod_info_bom_shapes_and_pod_info_error_cleanup(tmp_path, monkeypatch):
+    import scale_protocol_watch as watch
+    pod = {"name": "atomzero-scale126m-s1", "id": 123, "huid": "h123",
+           "ip": "1.2.3.4", "ports": {"22": {"host": 2222}},
+           "price_per_hour": 0.3}
+    payloads = {
+        "bom_wrapper": b"\xef\xbb\xbf" + json.dumps({"pod": pod}).encode("utf-8"),
+        "bom_direct": b"\xef\xbb\xbf" + json.dumps(pod).encode("utf-8"),
+        "plain_wrapper": json.dumps({"pod": pod}).encode("utf-8"),
+        "plain_direct": json.dumps(pod).encode("utf-8"),
+        "single_list": json.dumps([pod]).encode("utf-8"),
+    }
+    for label, raw in payloads.items():
+        p = tmp_path / f"{label}.json"
+        p.write_bytes(raw)
+        info = watch.load_pod_info(p)
+        assert info["name"] == pod["name"]
+        assert info["pod_id"] == "123" and info["huid"] == "h123"
+        assert info["ip"] == "1.2.3.4" and info["port"] == 2222
+        assert info["price_per_hour"] == 0.3
+    # Fail closed on malformed/ambiguous shapes.
+    for label, raw in {
+        "bad_json": b"{not json",
+        "wrapper_non_dict": json.dumps({"pod": [1, 2]}).encode(),
+        "multi_list": json.dumps([pod, pod]).encode(),
+        "no_ssh": json.dumps({"name": "x", "id": 1, "ip": "1.2.3.4",
+                              "ports": {}}).encode(),
+    }.items():
+        p = tmp_path / f"bad_{label}.json"
+        p.write_bytes(raw)
+        with pytest.raises(ValueError):
+            watch.load_pod_info(p)
+    with pytest.raises(ValueError):
+        watch.load_pod_info(tmp_path / "missing.json")
+
+    # pod_info_error cleanup: unique frozen-name pod is removed + verified.
+    calls = {"rm": []}
+    state = {"pods": [{"id": "p1", "huid": "h1", "name": "atomzero-scale126m-s2-63m"}]}
+
+    class _R:
+        def __init__(self, rc=0, out="removed"):
+            self.returncode = rc
+            self.stdout = out
+            self.stderr = ""
+
+    def fake_ps(lium_bin, timeout=40):
+        return list(state["pods"]), "fake_ps"
+
+    def fake_run(cmd, timeout=120):
+        calls["rm"].append(cmd)
+        if "rm" in cmd:
+            state["pods"] = []
+            return _R(0, "removed")
+        return _R(0, "")
+
+    monkeypatch.setattr(watch, "pod_status", fake_ps)
+    monkeypatch.setattr(watch, "run_cmd", fake_run)
+    res = watch.best_effort_pod_info_cleanup("lium", "atomzero-scale126m-s2-63m")
+    assert res["matched_unique_pod"] is True
+    assert res["attempted"] is True and res["removed_verified"] is True
+    assert any(c[0] == "lium" and "rm" in c and "h1" in c for c in calls["rm"])
+    # Absent pod: no rm, warning.
+    state["pods"] = []
+    calls["rm"].clear()
+    res_abs = watch.best_effort_pod_info_cleanup("lium", "atomzero-scale126m-s2-63m")
+    assert res_abs["attempted"] is False and calls["rm"] == []
+    assert "no unique pod" in res_abs["warning"]
+    assert res_abs["pod_state"]["lium_ps_absent"] is True
+    # Ambiguous duplicate name: do not touch any pod.
+    state["pods"] = [
+        {"id": "p1", "huid": "h1", "name": "atomzero-scale126m-s2-126m"},
+        {"id": "p2", "huid": "h2", "name": "atomzero-scale126m-s2-126m"},
+    ]
+    calls["rm"].clear()
+    res_amb = watch.best_effort_pod_info_cleanup("lium", "atomzero-scale126m-s2-126m")
+    assert res_amb["attempted"] is False and calls["rm"] == []
+    assert "ambiguous" in res_amb["warning"]
+
+    # Watcher main on unreadable pod-info: writes failed receipt and cleans
+    # up the unique frozen-name orphan pod fail-closed.
+    state["pods"] = [{"id": "p9", "huid": "h9", "name": "atomzero-scale126m-s2-63m"}]
+    calls["rm"].clear()
+    out_dir = tmp_path / "watch_pod_info_error"
+    rc = watch.main(["--phase", "s2_63m",
+                     "--pod-info", str(tmp_path / "does_not_exist.json"),
+                     "--out-dir", str(out_dir), "--lium-bin", "lium"])
+    assert rc == 1
+    receipt = json.loads((out_dir / "receipts" / "s2_63m_receipt.json").read_text())
+    assert receipt["status"] == "failed"
+    assert receipt["reason"] == "pod_info_error"
+    assert receipt["pod_info_cleanup"]["matched_unique_pod"] is True
+    assert receipt["pod_info_cleanup"]["removed_verified"] is True
+    assert receipt["pod_removed_verified"] is True
+    assert any("h9" in c for c in calls["rm"])
+
+
+# ---------------------------------------------------------------------------
+# 15. S4 checkpoint handoff tar + runner staging + fail-closed binding
+# ---------------------------------------------------------------------------
+def test_s4_handoff_tar_launch_flow_and_resume_binding(tmp_path):
+    import build_scale_protocol_bundle as builder
+    import scale_protocol_runner as runner
+    configs = aggregate.load_all_configs(ROOT)
+    cfg_s4 = configs["s4_126m"]
+    out = tmp_path / "bundle"
+    base_tar = tmp_path / "bundle.tar"
+    bundle_res = builder.build_bundle(ROOT, out, base_tar)
+    s2 = _write_s2_handoff(tmp_path / "s2_artifacts", phase="s2_126m", muon_lr=0.02)
+    handoff_tar = tmp_path / "s4_handoff.tar"
+    handoff = builder.build_s4_handoff_tar(
+        bundle_tar=base_tar, checkpoint=s2["model"],
+        checkpoint_meta=s2["meta_path"], out_tar=handoff_tar,
+        expected_from_phase="s2_126m",
+        expected_bundle_sha256=bundle_res["tar_sha256"])
+    assert handoff["from_phase"] == "s2_126m"
+    assert handoff["checkpoint_step"] == 19317
+    assert handoff["checkpoint_sha256"] == s2["sha256"]
+    assert handoff["base_bundle_sha256"] == bundle_res["tar_sha256"]
+    assert _sha256(handoff_tar) == handoff["handoff_tar_sha256"]
+    assert handoff_tar.stat().st_size == handoff["handoff_tar_bytes"]
+    # Deterministic rebuild of the handoff tar.
+    handoff2 = tmp_path / "s4_handoff2.tar"
+    h2 = builder.build_s4_handoff_tar(
+        bundle_tar=base_tar, checkpoint=s2["model"],
+        checkpoint_meta=s2["meta_path"], out_tar=handoff2,
+        expected_from_phase="s2_126m",
+        expected_bundle_sha256=bundle_res["tar_sha256"])
+    assert h2["handoff_tar_sha256"] == handoff["handoff_tar_sha256"]
+    assert handoff_tar.read_bytes() == handoff2.read_bytes()
+    # CLI handoff builder executable (same command as PREREG §7 step 5).
+    cli_tar = tmp_path / "s4_handoff_cli.tar"
+    cli_meta = tmp_path / "s4_handoff_cli_meta.json"
+    cli = subprocess.run(
+        [sys.executable, str(ROOT / "research" / "build_scale_protocol_bundle.py"),
+         "--s4-handoff-tar", str(cli_tar), "--bundle-tar", str(base_tar),
+         "--expected-bundle-sha256", bundle_res["tar_sha256"],
+         "--checkpoint", str(s2["model"]),
+         "--checkpoint-meta", str(s2["meta_path"]),
+         "--s4-from-phase", "s2_126m", "--handoff-meta-out", str(cli_meta)],
+        cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
+        timeout=120)
+    assert cli.returncode == 0, cli.stdout + cli.stderr
+    cli_res = json.loads(cli_meta.read_text(encoding="utf-8"))
+    assert cli_tar.is_file() and cli_res["from_phase"] == "s2_126m"
+    assert cli_res["checkpoint_sha256"] == s2["sha256"]
+    cli_bad = subprocess.run(
+        [sys.executable, str(ROOT / "research" / "build_scale_protocol_bundle.py"),
+         "--s4-handoff-tar", str(tmp_path / "bad_cli.tar"),
+         "--bundle-tar", str(base_tar), "--checkpoint", str(s2["model"]),
+         "--checkpoint-meta", str(s2["meta_path"]),
+         "--s4-from-phase", "s2_126m_lr001"],
+        cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
+        timeout=120)
+    assert cli_bad.returncode == 2
+    assert json.loads(cli_bad.stdout)["ok"] is False
+    # Extract handoff tar; launch extraction leaves READY; check_env passes.
+    ex = tmp_path / "s4_extracted"
+    _extract_tar_safe(handoff_tar, ex)
+    assert (ex / "checkpoints" / "resume" / "model.pt").is_file()
+    assert (ex / "checkpoints" / "resume" / "checkpoint_meta.json").is_file()
+    (ex / "READY").write_text("", encoding="utf-8")
+    res = _run_check_env(ex, "s4_126m")
+    assert res.returncode == 0, res.stdout[-4000:] + res.stderr[-2000:]
+    rep = json.loads(res.stdout)
+    assert rep["ok"] is True
+    assert rep["resume_checkpoint"]["present"] is True
+    assert rep["resume_checkpoint"]["ok"] is True
+    assert rep["resume_checkpoint"]["checkpoint_step"] == 19317
+    # Non-S4 phase does not allow the resume pair as extras.
+    res_s1 = _run_check_env(ex, "s1")
+    assert res_s1.returncode == 2
+    # Tampered preplaced checkpoint fails check_env fast (sha mismatch).
+    ex_bad = tmp_path / "s4_extracted_bad"
+    _extract_tar_safe(handoff_tar, ex_bad)
+    p = ex_bad / "checkpoints" / "resume" / "model.pt"
+    p.write_bytes(p.read_bytes() + b"\x00")
+    bad_res = _run_check_env(ex_bad, "s4_126m")
+    assert bad_res.returncode == 2
+    assert any("resume checkpoint" in e for e in json.loads(bad_res.stdout)["errors"])
+    # Unknown extra remains rejected in S4 launch.
+    ex_extra = tmp_path / "s4_extra"
+    _extract_tar_safe(handoff_tar, ex_extra)
+    (ex_extra / "extra.txt").write_text("x", encoding="utf-8")
+    extra_res = _run_check_env(ex_extra, "s4_126m")
+    assert extra_res.returncode == 2
+    # Handoff builder fail-closed cases.
+    bad_cases = []
+    # wrong source phase
+    s3 = _write_s2_handoff(tmp_path / "s3_meta", phase="s3_126m", muon_lr=0.02)
+    bad_cases.append(dict(checkpoint=s3["model"],
+                          checkpoint_meta=s3["meta_path"], out_tar=tmp_path / "x1.tar"))
+    # wrong meta step
+    s2_badstep = _write_s2_handoff(tmp_path / "s2_badstep", phase="s2_126m",
+                                   step=19817, total_steps=19317, muon_lr=0.02)
+    bad_cases.append(dict(checkpoint=s2_badstep["model"],
+                          checkpoint_meta=s2_badstep["meta_path"],
+                          out_tar=tmp_path / "x2.tar"))
+    # missing meta path
+    bad_cases.append(dict(checkpoint=s2["model"],
+                          checkpoint_meta=tmp_path / "missing_meta.json",
+                          out_tar=tmp_path / "x3.tar"))
+    # expected_from_phase mismatch
+    bad_cases.append(dict(checkpoint=s2["model"], checkpoint_meta=s2["meta_path"],
+                          out_tar=tmp_path / "x4.tar",
+                          expected_from_phase="s2_126m_lr001"))
+    # expected bundle sha mismatch
+    bad_cases.append(dict(checkpoint=s2["model"], checkpoint_meta=s2["meta_path"],
+                          out_tar=tmp_path / "x5.tar",
+                          expected_bundle_sha256="0" * 64))
+    # tampered checkpoint bytes vs meta sha
+    bad_ckpt = tmp_path / "s2_tampered_model.pt"
+    bad_ckpt.write_bytes(s2["model"].read_bytes() + b"\x00")
+    bad_cases.append(dict(checkpoint=bad_ckpt, checkpoint_meta=s2["meta_path"],
+                          out_tar=tmp_path / "x6.tar"))
+    for kwargs in bad_cases:
+        with pytest.raises(RuntimeError):
+            builder.build_s4_handoff_tar(bundle_tar=base_tar, **kwargs)
+    # S4 lr001 handoff path validates against s2_126m_lr001 meta/recipe.
+    s2_lr001 = _write_s2_handoff(tmp_path / "s2_lr001", phase="s2_126m_lr001",
+                                 muon_lr=0.01)
+    h_lr001 = builder.build_s4_handoff_tar(
+        bundle_tar=base_tar, checkpoint=s2_lr001["model"],
+        checkpoint_meta=s2_lr001["meta_path"],
+        out_tar=tmp_path / "s4_lr001_handoff.tar",
+        expected_from_phase="s2_126m_lr001")
+    assert h_lr001["from_phase"] == "s2_126m_lr001"
+    with pytest.raises(RuntimeError):
+        builder.build_s4_handoff_tar(
+            bundle_tar=base_tar, checkpoint=s2_lr001["model"],
+            checkpoint_meta=s2_lr001["meta_path"],
+            out_tar=tmp_path / "x7.tar", expected_from_phase="s2_126m")
+
+    # Runner staging: valid origin + meta copied and provenance recorded.
+    ws = tmp_path / "s4_ws"
+    origin_dir = ws / "checkpoints" / "resume"
+    origin_dir.mkdir(parents=True)
+    (origin_dir / "model.pt").write_bytes(s2["model"].read_bytes())
+    (origin_dir / "checkpoint_meta.json").write_bytes(s2["meta_path"].read_bytes())
+    out_dir = ws / "checkpoints" / "s4_126m"
+    info = runner._stage_resume_checkpoint(cfg_s4, ws, out_dir, None)
+    assert info["resume_source"] == "s2_origin"
+    assert info["origin_sha256"] == s2["sha256"] == info["sha256"]
+    assert (out_dir / "model.pt").is_file()
+    assert (out_dir / "resume_origin.json").is_file()
+    # Idempotent re-validation of the staged copy.
+    info2 = runner._stage_resume_checkpoint(cfg_s4, ws, out_dir, None)
+    assert info2["resume_source"] == "s2_origin"
+    assert info2["origin_sha256"] == s2["sha256"]
+    # _inspect_preplaced_resume_checkpoint mirrors strict validation.
+    insp = runner._inspect_preplaced_resume_checkpoint(cfg_s4, ws)
+    assert insp["present"] is True and insp["ok"] is True
+    empty_ws = tmp_path / "s4_ws_empty"
+    assert runner._inspect_preplaced_resume_checkpoint(cfg_s4, empty_ws)["ok"] is None
+    # Missing meta -> fail closed.
+    ws_nometa = tmp_path / "s4_nometa"
+    (ws_nometa / "checkpoints" / "resume").mkdir(parents=True)
+    (ws_nometa / "checkpoints" / "resume" / "model.pt").write_bytes(
+        s2["model"].read_bytes())
+    with pytest.raises(RuntimeError, match="checkpoint_meta"):
+        runner._stage_resume_checkpoint(cfg_s4, ws_nometa,
+                                        ws_nometa / "checkpoints" / "s4_126m", None)
+    # Meta sha mismatch -> fail closed.
+    ws_badsha = tmp_path / "s4_badsha"
+    (ws_badsha / "checkpoints" / "resume").mkdir(parents=True)
+    (ws_badsha / "checkpoints" / "resume" / "model.pt").write_bytes(
+        s2["model"].read_bytes())
+    bad_meta = dict(s2["meta"])
+    bad_meta["sha256"] = "0" * 64
+    (ws_badsha / "checkpoints" / "resume" / "checkpoint_meta.json").write_text(
+        json.dumps(bad_meta), encoding="utf-8")
+    with pytest.raises(RuntimeError):
+        runner._stage_resume_checkpoint(cfg_s4, ws_badsha,
+                                        ws_badsha / "checkpoints" / "s4_126m", None)
+    # Wrong optimizer recipe in meta (lr001 meta against lr002 config).
+    ws_badopt = tmp_path / "s4_badopt"
+    (ws_badopt / "checkpoints" / "resume").mkdir(parents=True)
+    (ws_badopt / "checkpoints" / "resume" / "model.pt").write_bytes(
+        s2_lr001["model"].read_bytes())
+    (ws_badopt / "checkpoints" / "resume" / "checkpoint_meta.json").write_bytes(
+        s2_lr001["meta_path"].read_bytes())
+    with pytest.raises(RuntimeError):
+        runner._stage_resume_checkpoint(cfg_s4, ws_badopt,
+                                        ws_badopt / "checkpoints" / "s4_126m", None)
+    # Missing live optimizer state in actual checkpoint -> fail closed.
+    ws_nolive = tmp_path / "s4_nolive"
+    (ws_nolive / "checkpoints" / "resume").mkdir(parents=True)
+    s2_nolive = _write_s2_handoff(tmp_path / "s2_nolive", phase="s2_126m",
+                                  muon_lr=0.02, with_live_optimizer=False)
+    (ws_nolive / "checkpoints" / "resume" / "model.pt").write_bytes(
+        s2_nolive["model"].read_bytes())
+    (ws_nolive / "checkpoints" / "resume" / "checkpoint_meta.json").write_bytes(
+        s2_nolive["meta_path"].read_bytes())
+    with pytest.raises(RuntimeError, match="live"):
+        runner._stage_resume_checkpoint(cfg_s4, ws_nolive,
+                                        ws_nolive / "checkpoints" / "s4_126m", None)
+    # Existing S4 intermediate checkpoint: accepted only with matching provenance.
+    ws_int = tmp_path / "s4_intermediate"
+    origin_int = ws_int / "checkpoints" / "resume"
+    origin_int.mkdir(parents=True)
+    (origin_int / "model.pt").write_bytes(s2["model"].read_bytes())
+    (origin_int / "checkpoint_meta.json").write_bytes(s2["meta_path"].read_bytes())
+    out_int = ws_int / "checkpoints" / "s4_126m"
+    runner._stage_resume_checkpoint(cfg_s4, ws_int, out_int, None)
+    mid = _write_s2_handoff(tmp_path / "s4_mid", phase="s4_126m",
+                            step=20000, total_steps=45777,
+                            seen=20000 * schema.TOKENS_PER_STEP,
+                            muon_lr=0.02)
+    (out_int / "model.pt").write_bytes(mid["model"].read_bytes())
+    info_int = runner._stage_resume_checkpoint(cfg_s4, ws_int, out_int, None)
+    assert info_int["resume_source"] == "s4_intermediate"
+    assert info_int["step"] == 20000
+    assert info_int["origin_sha256"] == s2["sha256"]
+    # Unbound existing S4 checkpoint without resume_origin.json -> fail closed.
+    (out_int / "resume_origin.json").unlink()
+    with pytest.raises(RuntimeError, match="resume_origin"):
+        runner._stage_resume_checkpoint(cfg_s4, ws_int, out_int, None)
+
+
+# ---------------------------------------------------------------------------
+# 16. PREREG launch checklist dirs/cleanup/S4 handoff docs consistent
+# ---------------------------------------------------------------------------
+def test_prereg_launch_checklist_dirs_cleanup_and_s4_handoff():
+    text = (ROOT / "docs" / "SCALE_PROTOCOL_PREREG.md").read_text(encoding="utf-8")
+    assert "Remove-FailedPod" in text
+    assert "lium rm --name-only" in text
+    for watch_name, info in (
+        ("s1", "lium_up_s1.json"),
+        ("s2", "lium_up_s2_63m.json"),
+        ("s2", "lium_up_s2_126m.json"),
+        ("s3", "lium_up_s3_63m.json"),
+        ("s3", "lium_up_s3_126m.json"),
+        ("s4", "lium_up_s4_126m.json"),
+    ):
+        watchdog_dir = f"$WATCH\\{watch_name}"
+        mkdir_cmd = f'New-Item -ItemType Directory -Force -Path "{watchdog_dir}"'
+        assert mkdir_cmd in text
+        first_mkdir = text.index(mkdir_cmd)
+        first_info = text.index(f'-InfoPath "{watchdog_dir}\\{info}"')
+        assert first_mkdir < first_info
+        assert f'Test-Path "{watchdog_dir}\\{info}"' in text
+    assert "--s4-handoff-tar" in text
+    assert "-TarPath $TAR_S4" in text
+    assert 'checkpoints\\s2_126m\\model.pt' in text
+    assert 'checkpoints\\s2_126m\\checkpoint_meta.json' in text
+    assert "rm -f" in text and "READY" in text
+    assert "s4_baseline_artifacts_missing" in text or "NO-DATA" in text
+    # §7 S4 watcher still points at S2 baseline artifacts root.
+    assert '--baseline-phase s2_126m --baseline-artifacts-root "$WATCH\\s2\\archive\\artifacts"' in text

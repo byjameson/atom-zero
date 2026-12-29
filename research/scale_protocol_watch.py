@@ -81,28 +81,62 @@ def run_cmd(cmd: list[str], timeout: int = 120) -> subprocess.CompletedProcess:
 
 
 def load_pod_info(path: Path) -> dict:
+    """Load launcher pod-info JSON tolerating UTF-8 BOM.
+
+    Windows PowerShell 5.1 ``Set-Content -Encoding UTF8`` writes a UTF-8 BOM;
+    accepted shapes are the ``{"pod": {...}}`` wrapper written by the launcher
+    helper, a single-pod JSON list, or a direct pod object.
+    """
     if not path.is_file():
         raise ValueError(f"pod info missing: {path}")
-    obj = json.loads(path.read_text(encoding="utf-8"))
-    pod = obj.get("pod") if isinstance(obj, dict) else None
-    if pod is None and isinstance(obj, dict):
+    try:
+        obj = json.loads(path.read_text(encoding="utf-8-sig"))
+    except Exception as exc:  # noqa: BLE001
+        raise ValueError(f"pod info unreadable JSON in {path}: {exc!r}") from exc
+    pod = None
+    if isinstance(obj, dict) and "pod" in obj:
+        pod = obj.get("pod")
+        if not isinstance(pod, dict):
+            raise ValueError(f"pod info wrapper 'pod' must be a JSON object in {path}")
+    elif isinstance(obj, list):
+        if len(obj) != 1:
+            raise ValueError(
+                f"pod info JSON list must contain exactly 1 pod, got {len(obj)} in {path}")
+        pod = obj[0]
+        if not isinstance(pod, dict):
+            raise ValueError(f"pod info list entry must be a JSON object in {path}")
+    elif isinstance(obj, dict):
         pod = obj
-    if not isinstance(pod, dict):
-        raise ValueError("pod info has no pod object")
-    port = pod.get("ports", {}).get("22") if isinstance(pod.get("ports"), dict) else None
+    else:
+        raise ValueError(f"unrecognized pod info JSON in {path}")
+    ports = pod.get("ports") if isinstance(pod.get("ports"), dict) else {}
+    port = ports.get("22", ports.get(22))
+    if port is None and pod.get("port") is not None:
+        port = pod.get("port")
     if isinstance(port, dict):
         port = port.get("host") or port.get("port")
+    try:
+        port_int = int(port) if port is not None else None
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"pod info invalid ssh port {port!r} in {path}") from exc
+    name = pod.get("name")
+    if isinstance(name, str):
+        name = name.strip()
+    ip = pod.get("ip")
+    pod_id = str(pod.get("id")) if pod.get("id") is not None else None
+    huid = pod.get("huid") or pod.get("id")
     info = {
-        "name": pod.get("name"),
-        "pod_id": str(pod.get("id")) if pod.get("id") is not None else None,
-        "huid": pod.get("huid") or pod.get("id"),
-        "ip": pod.get("ip"),
-        "port": int(port) if port is not None else None,
+        "name": name,
+        "pod_id": pod_id,
+        "huid": str(huid) if huid is not None else None,
+        "ip": ip,
+        "port": port_int,
         "price_per_hour": pod.get("price_per_hour"),
         "raw": pod,
     }
     if not all(isinstance(info[k], str) and info[k].strip()
-               for k in ("name", "pod_id", "ip")) or info["port"] is None:
+               for k in ("name", "pod_id", "huid", "ip")) \
+            or not info["port"] or info["port"] <= 0:
         raise ValueError(f"pod info incomplete identity/ssh fields: {info}")
     return info
 
@@ -152,6 +186,132 @@ def pod_absent_from_ps(pods: list | None, name: str, pod_id: str,
         if isinstance(pod, dict) and pod_matches(pod, name, pod_id, huid):
             return False
     return True
+
+
+def validate_status_doc(status: object, status_key: str,
+                        cfg: dict) -> tuple[list[str], str | None]:
+    """Validate identity/schema of a status JSON document; returns (problems, state)."""
+    probs: list[str] = []
+    if not isinstance(status, dict):
+        return ["status not object"], None
+    if status.get("schema") != "atomzero.scale_protocol.status.v1":
+        probs.append("status schema mismatch")
+    if status.get("phase_key") != status_key:
+        probs.append(
+            f"status phase_key={status.get('phase_key')!r} != {status_key!r}")
+    if status.get("seed") != cfg["seed"]:
+        probs.append(f"status seed={status.get('seed')!r} != {cfg['seed']!r}")
+    if status_key != "s1" and status.get("name") != cfg["name"]:
+        probs.append("status name mismatch")
+    state = status.get("state")
+    if not isinstance(state, str) or not state:
+        probs.append("status state missing/invalid")
+    return probs, state if isinstance(state, str) else None
+
+
+def status_is_complete(status: object) -> bool:
+    """Watcher terminal completion check: authoritative state == complete."""
+    return isinstance(status, dict) and status.get("state") == "complete"
+
+
+def find_unique_pod_by_name(pods: list | None, name: str) -> tuple[dict | None, str]:
+    """Return (pod, status) for exact-name matching pods from lium ps --json."""
+    if pods is None:
+        return None, "ps_unavailable"
+    matches = [p for p in pods
+               if isinstance(p, dict) and str(p.get("name") or "").strip() == str(name)]
+    if len(matches) == 1:
+        return matches[0], "unique"
+    if not matches:
+        return None, "absent"
+    return None, f"ambiguous: {len(matches)} pods named {name!r}"
+
+
+def best_effort_pod_info_cleanup(lium_bin: str, expected_name: str,
+                                 log=None) -> dict:
+    """Cleanup orphan pod when pod-info JSON is missing/unreadable.
+
+    Only touches a pod when exactly one pod in ``lium ps --json`` has the
+    frozen expected pod name (no identity ambiguity).  Verifies absence after
+    ``lium rm --name-only <huid> -y``.
+    """
+    out = {
+        "attempted": False,
+        "removed_verified": False,
+        "matched_unique_pod": False,
+        "warning": "",
+        "identity": {},
+        "pod_state": {
+            "removed_attempted": False,
+            "removed_verified": False,
+            "rm_attempts": [],
+            "ps_diag": "",
+            "lium_ps_absent": None,
+        },
+    }
+    pods, diag = pod_status(lium_bin)
+    out["pod_state"]["ps_diag"] = diag
+    pod, why = find_unique_pod_by_name(pods, expected_name)
+    if pod is None:
+        out["warning"] = (
+            f"pod_info_error cleanup: no unique pod named {expected_name!r} "
+            f"in lium ps ({why}); no pod touched")
+        if log:
+            log("WARNING " + out["warning"])
+        if why == "absent":
+            out["pod_state"]["lium_ps_absent"] = True
+        return out
+    name = str(pod.get("name") or expected_name)
+    pod_id = str(pod.get("id")) if pod.get("id") is not None else ""
+    huid = str(pod.get("huid") or pod.get("id") or "")
+    if not pod_id or not huid:
+        out["warning"] = (
+            f"pod_info_error cleanup: matched pod {name!r} lacks id/huid in lium ps; "
+            "no pod touched (manual cleanup required)")
+        if log:
+            log("WARNING " + out["warning"])
+        return out
+    out["matched_unique_pod"] = True
+    out["identity"] = {
+        "name": name, "pod_id": pod_id, "huid": huid,
+        "ip": pod.get("ip"),
+        "port": None,
+        "price_per_hour": pod.get("price_per_hour"),
+    }
+    out["attempted"] = True
+    out["pod_state"]["removed_attempted"] = True
+    for attempt in range(1, 5):
+        r = run_cmd([lium_bin, "rm", "--name-only", huid, "-y"], timeout=60)
+        text = ((r.stdout or "") + (r.stderr or "")).strip()
+        out["pod_state"]["rm_attempts"].append({
+            "reason": "pod_info_error_cleanup", "attempt": attempt,
+            "target": huid, "returncode": r.returncode, "output": text[:300]})
+        if log:
+            log(f"pod_info_error cleanup lium rm attempt={attempt} target={huid} "
+                f"rc={r.returncode} out={text[:160]}")
+        if r.returncode == 0 or "removed" in text.lower():
+            break
+        time.sleep(0.5 * attempt)
+    for attempt in range(1, 6):
+        pods2, diag2 = pod_status(lium_bin)
+        out["pod_state"]["ps_diag"] = diag2
+        absent = pod_absent_from_ps(pods2, name, pod_id, huid)
+        if log:
+            log(f"pod_info_error cleanup lium ps attempt={attempt} absent={absent} "
+                f"diag={diag2[:160]}")
+        if absent:
+            out["pod_state"]["removed_verified"] = True
+            out["pod_state"]["lium_ps_absent"] = True
+            out["removed_verified"] = True
+            return out
+        time.sleep(0.5 * attempt)
+    out["pod_state"]["lium_ps_absent"] = False
+    out["warning"] = (
+        f"pod_info_error cleanup: removal of unique pod {name!r} ({huid}) "
+        "could NOT be verified in lium ps --json; manual cleanup required")
+    if log:
+        log("WARNING " + out["warning"])
+    return out
 
 
 def parse_probe_output(text: str) -> dict:
@@ -546,7 +706,22 @@ def main(argv=None) -> int:
             info = load_pod_info(Path(args.pod_info))
         except Exception as exc:  # noqa: BLE001
             log(f"cannot load pod info: {exc!r}")
-            write_receipt("failed", reason="pod_info_error", detail=str(exc))
+            cleanup = best_effort_pod_info_cleanup(
+                args.lium_bin, cfg0["budget"]["pod_name"], log)
+            if cleanup.get("identity"):
+                identity.update(cleanup["identity"])
+            for key in ("removed_attempted", "removed_verified", "rm_attempts",
+                        "ps_diag", "lium_ps_absent"):
+                pod_state[key] = cleanup["pod_state"][key]
+            write_receipt(
+                "failed", reason="pod_info_error", detail=str(exc),
+                pod_info_cleanup={
+                    "attempted": cleanup["attempted"],
+                    "matched_unique_pod": cleanup["matched_unique_pod"],
+                    "removed_verified": cleanup["removed_verified"],
+                    "warning": cleanup["warning"],
+                },
+                finished_utc=now_utc())
             return 1
         identity.update({k: info[k] for k in ("name", "pod_id", "huid", "ip",
                                               "port", "price_per_hour")})
@@ -638,16 +813,7 @@ def main(argv=None) -> int:
                 time.sleep(args.poll_seconds)
                 continue
             # Validate status identity/schema
-            probs = []
-            if status.get("schema") != "atomzero.scale_protocol.status.v1":
-                probs.append("status schema mismatch")
-            if status.get("phase_key") != status_key:
-                probs.append(f"status phase_key={status.get('phase_key')!r} != {status_key!r}")
-            if status.get("seed") != cfg0["seed"]:
-                probs.append(f"status seed={status.get('seed')!r} != {cfg0['seed']!r}")
-            if status_key != "s1" and status.get("name") != cfg0["name"]:
-                probs.append("status name mismatch")
-            state_name = status.get("state")
+            probs, state_name = validate_status_doc(status, status_key, cfg0)
             if state_name not in monitor["states_seen"]:
                 monitor["states_seen"].append(state_name)
             if probs:
@@ -699,7 +865,7 @@ def main(argv=None) -> int:
             if state_name == "failed":
                 return fail_flow("runner_failed",
                                  str(status.get("error") or status.get("stage")))
-            if state_name == "complete":
+            if state_name == "complete" and status_is_complete(status):
                 log(f"runner complete status={status_key} step={status.get('step')} "
                     f"elapsed_hours={hours:.3f}")
                 break
@@ -898,8 +1064,10 @@ def main(argv=None) -> int:
         checkpoint=result.get("checkpoint"),
         aggregate_path=str(agg_out) if agg_result is not None else None,
         aggregate_result=(agg_result or {}).get("result") if agg_result else None,
+        aggregate_problems=(agg_result or {}).get("problems") if agg_result else None,
         aggregate_error=agg_error,
         aggregate_gate=(agg_result or {}).get("gate") if agg_result else None,
+        aggregate_resume_binding=(agg_result or {}).get("resume_binding") if agg_result else None,
         finished_utc=now_utc())
     log(f"WATCH_COMPLETE phase={args.phase} result={receipt.get('aggregate_result')} "
         f"removed_verified={pod_state['removed_verified']} "

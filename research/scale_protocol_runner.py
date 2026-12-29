@@ -424,6 +424,7 @@ def preflight_cpu(workspace: Path, phase_keys: list[str],
         "cli": {},
         "cpu_smoke": {},
         "corpus": {},
+        "resume_checkpoint": {},
         "errors": [],
         "warnings": [],
         "pod_launched": False,
@@ -474,6 +475,22 @@ def preflight_cpu(workspace: Path, phase_keys: list[str],
         report["cpu_smoke"] = cpu_tiny_smoke()
         if not report["cpu_smoke"].get("ok"):
             errors.extend(f"cpu_smoke: {p}" for p in report["cpu_smoke"].get("problems", []))
+        # S4 resume handoff: a preplaced S2 checkpoint+meta pair is validated
+        # fail-closed here.  A missing pair is allowed in CPU/S0 preflight
+        # (marked required at pod launch); the pod runner validates/stages it
+        # before corpus download and fails closed if still absent/invalid.
+        for pk, cfg in configs.items():
+            if not pk.startswith("s4_"):
+                continue
+            rep = _inspect_preplaced_resume_checkpoint(cfg, workspace)
+            report["resume_checkpoint"][pk] = rep
+            if rep.get("present") and not rep.get("ok"):
+                errors.extend(f"{pk} resume_checkpoint: {p}" for p in rep["problems"])
+            elif not rep.get("present"):
+                report["warnings"].append(
+                    f"{pk}: S2 step-19317 resume checkpoint not preplaced in "
+                    "checkpoints/resume/; required (with checkpoint_meta.json) at pod "
+                    "launch or via private HF_TOKEN")
         corpus = workspace / schema.EXPECTED_CORPUS_RELPATH
         local_present = corpus.is_file()
         report["corpus"] = {
@@ -901,77 +918,249 @@ def evaluate_final_checkpoint(cfg: dict, workspace: Path, out_dir: Path,
     return obj
 
 
+def _load_checkpoint_meta_file(path: Path) -> dict:
+    if not path.is_file():
+        raise RuntimeError(
+            f"S2 checkpoint_meta.json missing at {path} (checkpoint identity/sha "
+            "binding required; no unbound resume allowed)")
+    try:
+        obj = schema.strict_json_loads(path.read_bytes(), "checkpoint_meta")
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(f"cannot parse S2 checkpoint_meta.json {path}: {exc!r}") from exc
+    if not isinstance(obj, dict):
+        raise RuntimeError(f"S2 checkpoint_meta.json {path} must be a JSON object")
+    return obj
+
+
+def _copy_file_verified(src: Path, dst: Path, expected_sha: str,
+                        logfile: Path | None) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(dst.name + ".tmp")
+    shutil.copyfile(src, tmp)
+    got = schema.sha256_file(tmp)
+    if got != expected_sha:
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(
+            f"resume checkpoint copy sha256 {got} != expected {expected_sha}")
+    os.replace(tmp, dst)
+    _append_log(logfile, f"resume checkpoint copied {src} -> {dst} sha256={expected_sha}")
+
+
+def _inspect_preplaced_resume_checkpoint(cfg: dict, workspace: Path) -> dict:
+    """Read-only validation of preplaced S2 checkpoint + meta (preflight)."""
+    pk = cfg["phase_key"]
+    res = cfg.get("resume") or {}
+    origin_dir = workspace / "checkpoints" / "resume"
+    pt = origin_dir / "model.pt"
+    meta_path = origin_dir / "checkpoint_meta.json"
+    report = {
+        "phase_key": pk,
+        "from_phase": res.get("from_phase"),
+        "expected_start_step": schema.ISO_TOKEN_STEPS,
+        "expected_start_seen": schema.ISO_TOKEN_TOKENS,
+        "required_at_pod_launch": True,
+        "model_present": pt.is_file(),
+        "meta_present": meta_path.is_file(),
+        "present": pt.is_file() or meta_path.is_file(),
+        "ok": None,
+        "problems": [],
+        "checkpoint_sha256": None,
+        "checkpoint_step": None,
+        "checkpoint_seen": None,
+        "meta_sha256": None,
+    }
+    if not report["present"]:
+        report["status"] = "not_preplaced_required_at_pod_launch"
+        return report
+    probs = report["problems"]
+    if not pt.is_file():
+        probs.append("checkpoints/resume/model.pt missing while checkpoint_meta.json present")
+    if not meta_path.is_file():
+        probs.append("checkpoints/resume/checkpoint_meta.json missing (sha binding required)")
+    if probs:
+        report["ok"] = False
+        return report
+    try:
+        meta = _load_checkpoint_meta_file(meta_path)
+        report["meta_sha256"] = schema.sha256_file(meta_path)
+    except Exception as exc:  # noqa: BLE001
+        probs.append(str(exc))
+        report["ok"] = False
+        return report
+    info = eval_mod.checkpoint_info(pt)
+    if not info.get("ok"):
+        probs.append(f"S4 resume checkpoint unreadable: {info.get('error')}")
+        report["ok"] = False
+        return report
+    report["checkpoint_sha256"] = info.get("sha256")
+    report["checkpoint_step"] = info.get("step")
+    report["checkpoint_seen"] = info.get("seen")
+    probs.extend(schema.validate_s4_resume_checkpoint(info, cfg, meta))
+    report["ok"] = not probs
+    return report
+
+
 def _stage_resume_checkpoint(cfg: dict, workspace: Path, out_dir: Path,
                              logfile: Path | None) -> dict:
-    """Fail-closed S4 resume checkpoint resolution + metadata validation."""
+    """Fail-closed S4 resume checkpoint handoff + metadata/sha binding.
+
+    The resume origin must be the matched S2 126M step-19317 checkpoint with
+    its ``checkpoint_meta.json`` (preplaced at ``checkpoints/resume/`` or
+    downloaded together from the private HF repo).  The origin checkpoint's
+    config/optimizer metadata, step/seen, state presence and file SHA-256 are
+    validated against the S2 metadata before any copy/resume.  An existing
+    ``out_dir/model.pt`` is accepted only when it is either the byte-identical
+    origin or a continuation checkpoint previously bound by
+    ``out_dir/resume_origin.json``.
+    """
     pk = cfg["phase_key"]
-    res = cfg["resume"]
+    res = cfg.get("resume") or {}
+    if pk not in schema.S4_FROM_PHASE or res.get("enabled") is not True:
+        raise RuntimeError(f"{pk} is not an enabled S4 resume phase")
     out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "model.pt"
-    preplaced = workspace / "checkpoints" / "resume" / "model.pt"
-    if not target.is_file() and preplaced.is_file():
-        shutil.copyfile(preplaced, target)
-        _append_log(logfile, f"resume checkpoint copied from {preplaced}")
-    if not target.is_file():
-        # Optional private HF repo download (pre-registered, private only)
+    origin_dir = workspace / "checkpoints" / "resume"
+    origin_pt = origin_dir / "model.pt"
+    origin_meta_path = origin_dir / "checkpoint_meta.json"
+    # 1) Optional private HF download (pre-registered, private only):
+    #    both model.pt and sibling checkpoint_meta.json are required so the
+    #    handoff is SHA/config/optimizer-bound exactly like the preplaced path.
+    if not origin_pt.is_file() or not origin_meta_path.is_file():
         repo = (res.get("checkpoint_transfer") or {}).get("optional_private_hf_repo")
         rel = (res.get("checkpoint_transfer") or {}).get("private_hf_path")
         token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
-        if repo and rel and token:
+        if repo and rel and token and not origin_pt.is_file():
             try:
                 from huggingface_hub import hf_hub_download
-                _append_log(logfile, f"resume checkpoint HF download {repo}/{rel}")
-                local = hf_hub_download(repo_id=repo, filename=rel,
-                                        repo_type="model",
-                                        local_dir=str(out_dir))
-                p = Path(local)
-                if p.resolve() != target.resolve():
-                    shutil.copyfile(p, target)
-                _append_log(logfile, f"resume checkpoint downloaded -> {target}")
+                from pathlib import PurePosixPath
+                meta_rel = str(PurePosixPath(rel).parent / "checkpoint_meta.json")
+                origin_dir.mkdir(parents=True, exist_ok=True)
+                _append_log(
+                    logfile,
+                    f"S4 resume HF download {repo}/{rel} + {meta_rel}")
+                p_model = Path(hf_hub_download(
+                    repo_id=repo, filename=rel, repo_type="model",
+                    local_dir=str(origin_dir)))
+                p_meta = Path(hf_hub_download(
+                    repo_id=repo, filename=meta_rel, repo_type="model",
+                    local_dir=str(origin_dir)))
+                if p_model.resolve() != origin_pt.resolve():
+                    shutil.copyfile(p_model, origin_pt)
+                if p_meta.resolve() != origin_meta_path.resolve():
+                    shutil.copyfile(p_meta, origin_meta_path)
+                _append_log(
+                    logfile,
+                    f"S4 resume HF downloaded model+meta -> {origin_dir}")
             except Exception as exc:  # noqa: BLE001
-                raise RuntimeError(f"S4 resume HF download failed: {exc!r}") from exc
-        else:
-            raise RuntimeError(
-                "S4 resume checkpoint missing: place at checkpoints/resume/model.pt "
-                "or provide HF_TOKEN for private repo "
-                f"{repo}/{rel}")
-    info = eval_mod.checkpoint_info(target)
+                raise RuntimeError(
+                    f"S4 resume HF download failed (need {repo}/{rel} and "
+                    f"{meta_rel}): {exc!r}") from exc
+    if not origin_pt.is_file():
+        repo = (res.get("checkpoint_transfer") or {}).get("optional_private_hf_repo")
+        rel = (res.get("checkpoint_transfer") or {}).get("private_hf_path")
+        raise RuntimeError(
+            "S4 resume checkpoint missing: place verified S2 step-19317 checkpoint "
+            "at checkpoints/resume/model.pt with checkpoints/resume/checkpoint_meta.json "
+            "(or provide HF_TOKEN for private repo "
+            f"{repo}/{rel} plus sibling checkpoint_meta.json); S2 artifacts/checkpoint "
+            "are required")
+    meta = _load_checkpoint_meta_file(origin_meta_path)
+    # If S2 artifacts are staged alongside, require identical checkpoint meta.
+    art_meta_path = workspace / "artifacts" / res["from_phase"] / "checkpoint_meta.json"
+    if art_meta_path.is_file():
+        art_meta = _load_checkpoint_meta_file(art_meta_path)
+        for key in ("schema", "phase_key", "step", "seen", "bytes", "sha256",
+                    "params", "config", "optimizer_name", "optimizer_config",
+                    "base_lr", "warmup"):
+            if art_meta.get(key) != meta.get(key):
+                raise RuntimeError(
+                    f"preplaced S2 checkpoint_meta.{key} != archived "
+                    f"artifacts/{res['from_phase']}/checkpoint_meta.json")
+    # 2) Validate origin checkpoint contents + strict S2 meta/sha binding.
+    info = eval_mod.checkpoint_info(origin_pt)
     if not info.get("ok"):
-        raise RuntimeError(f"S4 resume checkpoint unreadable: {info.get('error')}")
-    probs = schema.validate_checkpoint_metadata(info, cfg)
-    if info.get("step") != int(res["expected_resume_checkpoint_step"]):
-        probs.append(f"resume checkpoint step {info.get('step')} != "
-                     f"{res['expected_resume_checkpoint_step']}")
-    if info.get("seen") != int(res["expected_start_tokens"]):
-        probs.append(f"resume checkpoint seen {info.get('seen')} != "
-                     f"{res['expected_start_tokens']}")
-    for key in ("has_optimizer_state", "has_sampler_state",
-                "has_scaler_state", "has_torch_rng"):
-        if not info.get(key):
-            probs.append(f"resume checkpoint missing {key}")
-    # Verify optional recorded sha from S2 artifacts/checkpoint_meta if present.
-    expected_sha = None
-    for cand in (workspace / "checkpoints" / "resume" / "checkpoint_meta.json",
-                 workspace / "artifacts" / res["from_phase"] / "checkpoint_meta.json"):
-        if cand.is_file():
-            try:
-                meta_obj = schema.strict_json_loads(cand.read_bytes(), "checkpoint_meta")
-                if isinstance(meta_obj, dict) and meta_obj.get("sha256"):
-                    expected_sha = meta_obj["sha256"]
-                    break
-            except Exception:  # noqa: BLE001
-                probs.append(f"cannot parse {cand}")
-    if expected_sha and info.get("sha256") != expected_sha:
-        probs.append("resume checkpoint sha256 != recorded S2 checkpoint_meta sha256")
+        raise RuntimeError(
+            f"S4 resume checkpoint unreadable: {info.get('error')}")
+    probs = schema.validate_s4_resume_checkpoint(info, cfg, meta)
     if probs:
-        raise RuntimeError("S4 resume checkpoint validation failed: " + "; ".join(probs))
-    _append_log(logfile, f"resume checkpoint validated step={info['step']} "
-                         f"sha256={info.get('sha256')}")
-    return info
+        raise RuntimeError(
+            "S4 resume checkpoint validation failed: " + "; ".join(probs))
+    origin_sha = info["sha256"]
+    meta_bytes = origin_meta_path.read_bytes()
+    origin_record_path = out_dir / "resume_origin.json"
+    origin_record = {
+        "schema": "atomzero.scale_protocol.resume_origin.v1",
+        "phase_key": pk,
+        "from_phase": res["from_phase"],
+        "origin_checkpoint_sha256": origin_sha,
+        "origin_checkpoint_meta_sha256": schema.sha256_bytes(meta_bytes),
+        "origin_step": info.get("step"),
+        "origin_seen": info.get("seen"),
+        "origin_meta_path": "checkpoints/resume/checkpoint_meta.json",
+    }
+    target = out_dir / "model.pt"
+    # 3) Fresh staging: copy origin -> out_dir/model.pt and record provenance.
+    if not target.is_file():
+        _copy_file_verified(origin_pt, target, origin_sha, logfile)
+        _atomic_write_json(origin_record_path, origin_record)
+        out_info = dict(info)
+        out_info.update({
+            "origin_sha256": origin_sha,
+            "origin_meta_sha256": origin_record["origin_checkpoint_meta_sha256"],
+            "resume_source": "s2_origin",
+        })
+        _append_log(
+            logfile,
+            f"S4 resume origin validated step={info['step']} "
+            f"sha256={origin_sha} from_phase={res['from_phase']} "
+            f"meta_sha256={origin_record['origin_checkpoint_meta_sha256']}")
+        return out_info
+    # 4) Existing out_dir/model.pt: must be bound to this exact S2 origin.
+    if not origin_record_path.is_file():
+        raise RuntimeError(
+            "existing S4 checkpoint present without resume_origin.json; "
+            "refusing unbound resume (clear checkpoints/s4_* and restage)")
+    try:
+        prior = schema.strict_json_loads(
+            origin_record_path.read_bytes(), "resume_origin")
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(f"cannot parse resume_origin.json: {exc!r}") from exc
+    if not isinstance(prior, dict):
+        raise RuntimeError("resume_origin.json must be an object")
+    for key in ("phase_key", "from_phase", "origin_checkpoint_sha256",
+                "origin_checkpoint_meta_sha256", "origin_step", "origin_seen"):
+        if prior.get(key) != origin_record.get(key):
+            raise RuntimeError(
+                f"existing S4 resume provenance mismatch: {key} "
+                f"{prior.get(key)!r} != {origin_record.get(key)!r}")
+    tinfo = eval_mod.checkpoint_info(target)
+    if not tinfo.get("ok"):
+        raise RuntimeError(
+            f"existing S4 checkpoint unreadable: {tinfo.get('error')}")
+    if tinfo.get("sha256") == origin_sha:
+        probs = schema.validate_s4_resume_checkpoint(tinfo, cfg, meta)
+        source = "s2_origin"
+    else:
+        probs = schema.validate_s4_continuation_checkpoint(tinfo, cfg)
+        source = "s4_intermediate"
+    if probs:
+        raise RuntimeError(
+            "existing S4 checkpoint validation failed: " + "; ".join(probs))
+    out_info = dict(tinfo)
+    out_info.update({
+        "origin_sha256": origin_sha,
+        "origin_meta_sha256": origin_record["origin_checkpoint_meta_sha256"],
+        "resume_source": source,
+    })
+    _append_log(
+        logfile,
+        f"existing S4 checkpoint validated source={source} step={tinfo.get('step')} "
+        f"sha256={tinfo.get('sha256')} origin_sha256={origin_sha}")
+    return out_info
 
 
 def _try_upload_checkpoint(cfg: dict, checkpoint: Path, meta: dict,
-                           logfile: Path | None) -> dict:
+                           logfile: Path | None,
+                           meta_path: Path | None = None) -> dict:
     cp = cfg.get("checkpoint_preserve") or {}
     repo = cp.get("optional_private_hf_repo")
     rel = cp.get("private_hf_path")
@@ -981,15 +1170,37 @@ def _try_upload_checkpoint(cfg: dict, checkpoint: Path, meta: dict,
                 "reason": "HF_TOKEN absent or repo/path not configured (optional)"}
     try:
         from huggingface_hub import HfApi
+        from pathlib import PurePosixPath
         api = HfApi(token=token)
         api.create_repo(repo_id=repo, repo_type="model", private=True, exist_ok=True)
-        info = api.upload_file(path_or_fileobj=str(checkpoint),
-                               path_in_repo=rel, repo_id=repo, repo_type="model",
-                               commit_message=f"scale protocol checkpoint {cfg['phase_key']} step {meta.get('step')}")
-        _append_log(logfile, f"checkpoint uploaded private HF {repo}/{rel} sha256={meta.get('sha256')} rev={info}")
-        return {"attempted": True, "ok": True, "repo": repo, "path": rel,
-                "private": True, "sha256": meta.get("sha256"),
-                "revision": getattr(info, "oid", None) or str(info)}
+        info = api.upload_file(
+            path_or_fileobj=str(checkpoint), path_in_repo=rel, repo_id=repo,
+            repo_type="model",
+            commit_message=f"scale protocol checkpoint {cfg['phase_key']} step {meta.get('step')}")
+        result = {"attempted": True, "ok": True, "repo": repo, "path": rel,
+                  "private": True, "sha256": meta.get("sha256"),
+                  "revision": getattr(info, "oid", None) or str(info)}
+        # Upload the matching checkpoint_meta.json sibling so a later S4 pod
+        # can SHA/config/optimizer-bind a private-HF resume download.
+        if meta_path is not None and meta_path.is_file():
+            meta_rel = str(PurePosixPath(rel).parent / "checkpoint_meta.json")
+            if meta_rel.startswith("./"):
+                meta_rel = meta_rel[2:]
+            meta_info = api.upload_file(
+                path_or_fileobj=str(meta_path), path_in_repo=meta_rel,
+                repo_id=repo, repo_type="model",
+                commit_message=f"scale protocol checkpoint meta {cfg['phase_key']} step {meta.get('step')}")
+            result["meta_path"] = meta_rel
+            result["meta_sha256"] = schema.sha256_file(meta_path)
+            result["meta_revision"] = getattr(meta_info, "oid", None) or str(meta_info)
+        else:
+            result["meta_path"] = None
+            result["meta_upload_skipped"] = "checkpoint_meta.json local path missing"
+        _append_log(
+            logfile,
+            f"checkpoint uploaded private HF {repo}/{rel} sha256={meta.get('sha256')} "
+            f"meta={result.get('meta_path')} rev={info}")
+        return result
     except Exception as exc:  # noqa: BLE001
         _append_log(logfile, f"checkpoint HF upload optional failed: {exc!r}")
         return {"attempted": True, "ok": False, "repo": repo, "path": rel,
@@ -1008,41 +1219,14 @@ def run_single_phase(cfg: dict, workspace: Path, status_path: Path,
     resume_info = None
     resume_stage_cb = None
     if resuming:
-        # Stage once before attempt 0; re-stage if primary fallback retries.
-        resume_src = workspace / "checkpoints" / "resume" / "model.pt"
-        if not (out_dir / "model.pt").is_file():
-            resume_info = _stage_resume_checkpoint(cfg, workspace, out_dir, logfile)
-            if not resume_src.is_file():
-                resume_src.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(out_dir / "model.pt", resume_src)
-        else:
-            resume_info = eval_mod.checkpoint_info(out_dir / "model.pt")
-            rprobs = schema.validate_checkpoint_metadata(resume_info, cfg)
-            if not resume_info.get("ok"):
-                rprobs.append("resume checkpoint unreadable")
-            step0 = resume_info.get("step")
-            valid_step = isinstance(step0, int) and (
-                step0 == schema.ISO_TOKEN_STEPS
-                or (schema.ISO_TOKEN_STEPS < step0 <= schema.FULL_EPOCH_STEPS
-                    and step0 % schema.CHECKPOINT_EVERY_STEPS == 0))
-            if not valid_step:
-                rprobs.append(f"resume checkpoint step {step0!r} not valid continuation step")
-            if resume_info.get("seen") != (step0 or 0) * schema.TOKENS_PER_STEP:
-                rprobs.append("resume checkpoint seen/token arithmetic mismatch")
-            if not resume_src.is_file():
-                resume_src.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(out_dir / "model.pt", resume_src)
-            if rprobs:
-                raise RuntimeError("existing resume checkpoint validation failed: "
-                                   + "; ".join(rprobs))
+        # Stage/validate once before attempt 0; re-stage from the verified S2
+        # origin if primary fallback retries (always bound to step 19317).
+        resume_info = _stage_resume_checkpoint(cfg, workspace, out_dir, logfile)
 
         def _restage():
-            if (workspace / "checkpoints" / "resume" / "model.pt").is_file():
-                out_dir.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(workspace / "checkpoints" / "resume" / "model.pt",
-                                out_dir / "model.pt")
-            else:
-                raise RuntimeError("cannot re-stage resume checkpoint for fallback")
+            if out_dir.exists():
+                shutil.rmtree(out_dir)
+            _stage_resume_checkpoint(cfg, workspace, out_dir, logfile)
         resume_stage_cb = _restage
     else:
         # fresh run: if a previous complete valid checkpoint exists, reuse? no:
@@ -1066,11 +1250,8 @@ def run_single_phase(cfg: dict, workspace: Path, status_path: Path,
         if attempt_idx > 0:
             if out_dir.exists():
                 shutil.rmtree(out_dir)
-            if artifacts_dir.exists():
-                # preserve attempt reports; only remove old train logs
-                pass
-            if resuming:
-                resume_stage_cb()
+            # resume_stage_cb() is invoked by run_training_attempt for
+            # attempt_idx > 0 before launching the fallback trainer.
         bp = dict(bpath)
         bp["_attempt"] = attempt_idx
         status_cb("training", {"state": "training", "current_batch_path": bp["name"],
@@ -1158,8 +1339,12 @@ def run_single_phase(cfg: dict, workspace: Path, status_path: Path,
         "optimizer_config": info.get("optimizer_config"),
         "base_lr": info.get("base_lr"),
         "warmup": info.get("warmup"),
+        "resume_from_phase": cfg["resume"]["from_phase"] if resuming else None,
         "resume_start_step": (resume_info or {}).get("step") if resuming else None,
         "resume_start_sha256": (resume_info or {}).get("sha256") if resuming else None,
+        "resume_origin_sha256": (resume_info or {}).get("origin_sha256") if resuming else None,
+        "resume_origin_meta_sha256": (resume_info or {}).get("origin_meta_sha256") if resuming else None,
+        "resume_source": (resume_info or {}).get("resume_source") if resuming else None,
         "batch_path_used": batch_used,
         "fallback_trigger": trigger_used,
     }
@@ -1169,7 +1354,27 @@ def run_single_phase(cfg: dict, workspace: Path, status_path: Path,
         if src.is_file():
             shutil.copyfile(src, artifacts_dir / dst_name)
 
-    upload_rep = _try_upload_checkpoint(cfg, model_pt, ckpt_meta, logfile)
+    upload_rep = _try_upload_checkpoint(
+        cfg, model_pt, ckpt_meta, logfile,
+        meta_path=artifacts_dir / "checkpoint_meta.json")
+    if resuming:
+        resume_validation = {
+            "enabled": True,
+            "from_phase": cfg["resume"]["from_phase"],
+            "start_step": schema.ISO_TOKEN_STEPS,
+            "start_seen": schema.ISO_TOKEN_TOKENS,
+            "start_sha256": resume_info.get("origin_sha256"),
+            "origin_meta_sha256": resume_info.get("origin_meta_sha256"),
+            "resume_source": resume_info.get("resume_source"),
+            "resumed_from_step": (resume_info or {}).get("step"),
+            "resumed_from_sha256": (resume_info or {}).get("sha256"),
+            "resume_source_path": "checkpoints/resume/model.pt",
+            "final_step": info.get("step"),
+            "final_seen": info.get("seen"),
+            "final_sha256": info.get("sha256"),
+        }
+    else:
+        resume_validation = {"enabled": False}
     run_result = {
         "schema": RUN_SCHEMA,
         "harness": schema.EXPECTED_HARNESS,
@@ -1211,12 +1416,7 @@ def run_single_phase(cfg: dict, workspace: Path, status_path: Path,
         "peak_gpu_mib": max([a.get("peak_gpu_mib") or 0 for a in attempts] or [0]) or None,
         "elapsed_s": round(sum(a.get("elapsed_s", 0) for a in attempts), 2),
         "sampler": want_sampler,
-        "resume_validation": ({"enabled": True, "start_step": resume_info.get("step"),
-                               "start_seen": resume_info.get("seen"),
-                               "start_sha256": resume_info.get("sha256"),
-                               "final_step": info.get("step"),
-                               "final_seen": info.get("seen")}
-                              if resuming else {"enabled": False}),
+        "resume_validation": resume_validation,
         "hf_checkpoint_upload": upload_rep,
         "claims": "none: screen/protocol only; no capability/ASI/release claim",
         "created_utc": now_utc(),
@@ -1355,14 +1555,19 @@ def _default_status_cb(status_path: Path, base: dict):
     state = {"extra": {}}
 
     def cb(state_name: str, extra: dict | None = None):
+        # ``state`` is authoritative and always written last.  Callers pass
+        # legacy extras such as {"state": "training"}; those must never
+        # override the lifecycle state (e.g. final "complete"/"failed") or
+        # accumulate as stale state in later status documents.
         if extra:
-            state["extra"].update(extra)
+            state["extra"].update(
+                {k: v for k, v in extra.items() if k not in ("state", "status_cb")})
         doc = {
             "schema": STATUS_SCHEMA,
             "harness": schema.EXPECTED_HARNESS,
             **base,
-            "state": state_name,
             **state["extra"],
+            "state": state_name,
             "updated_utc": now_utc(),
         }
         doc.pop("status_cb", None)
@@ -1414,6 +1619,27 @@ def run_pod_phase(workspace: Path, phase_keys: list[str], status_key: str,
         cb("failed", {"stage": "pod_preflight", "error": str(exc)})
         _append_log(logfile, f"pod preflight failed: {exc}")
         return 2
+    # S4 resume handoff fail-closed before the expensive corpus download:
+    # require/validate the S2 step-19317 checkpoint + checkpoint_meta binding.
+    for pk in phase_keys:
+        if not pk.startswith("s4_"):
+            continue
+        try:
+            resume_check = _stage_resume_checkpoint(
+                configs[pk], workspace, workspace / "checkpoints" / pk, logfile)
+            cb("preflight", {
+                "stage": "resume_checkpoint_validated",
+                "resume_from_phase": configs[pk]["resume"]["from_phase"],
+                "resume_step": resume_check.get("step"),
+                "resume_sha256": resume_check.get("origin_sha256"),
+                "resume_meta_sha256": resume_check.get("origin_meta_sha256"),
+                "resume_source": resume_check.get("resume_source"),
+            })
+        except Exception as exc:  # noqa: BLE001
+            cb("failed", {"stage": "resume_checkpoint",
+                          "error": f"S4 resume checkpoint invalid/missing: {exc}"})
+            _append_log(logfile, f"S4 resume checkpoint failed: {exc}")
+            return 2
     # Corpus ensure: verify existing or download; fail-closed.
     try:
         def dl_cb(state_name, extra):

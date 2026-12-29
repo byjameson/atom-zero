@@ -19,6 +19,7 @@ import hashlib
 import io
 import json
 import os
+import pprint
 import shutil
 import subprocess
 import sys
@@ -87,6 +88,9 @@ export PYTHONDONTWRITEBYTECODE=1
 export PYTHONIOENCODING=utf-8
 WS={schema.WORKSPACE}
 cd "$WS"
+# Launcher helper touches $WS/READY after extracting the bundle; remove the
+# launcher marker before check_env's fail-closed pin/extra-file check.
+rm -f "$WS/READY"
 python check_env.py --bundle "$WS" --pins "$WS/pins.json" --phase {key}
 nohup python research/scale_protocol_runner.py --phase {key} --workspace "$WS" > "runner_{key}.out" 2>&1 &
 PID=$!
@@ -131,7 +135,7 @@ def main() -> int:
     status = None
     if status_path.is_file():
         try:
-            status = json.loads(status_path.read_text(encoding="utf-8"))
+            status = json.loads(status_path.read_text(encoding="utf-8-sig"))
         except Exception as exc:  # noqa: BLE001
             status = {{"_error": repr(exc)}}
     art_root = ws / "artifacts"
@@ -216,6 +220,11 @@ CORPUS_BYTES = __CORPUS_BYTES__
 CORPUS_TOKENS = __CORPUS_TOKENS__
 CORPUS_SHA = __CORPUS_SHA__
 PHASE_MIN_FREE = __PHASE_MIN_FREE__
+S4_RESUME_FROM = __S4_RESUME_FROM__
+S4_RESUME_STEP = __S4_RESUME_STEP__
+S4_RESUME_SEEN = __S4_RESUME_SEEN__
+S4_EXPECTED_CONFIG = __S4_EXPECTED_CONFIG__
+S4_EXPECTED_OPTIMIZER_CONFIG = __S4_EXPECTED_OPT__
 
 
 def sha256_file(path: Path) -> str:
@@ -238,6 +247,100 @@ def canonical_sha(obj) -> str:
 def param_formula(vocab, dim, layers, heads, ff):
     per = 4 * dim * dim + 4 * dim + 2 * (dim // heads) + dim * heads + heads + 2 * dim + 3 * dim * ff
     return vocab * dim + layers * per + (layers - 1) + dim
+
+
+def _approx_equal(got, want, tol=1e-12):
+    if isinstance(want, bool) or isinstance(want, str) or want is None:
+        return got == want
+    if isinstance(want, list):
+        try:
+            return len(got) == len(want) and all(
+                _approx_equal(a, b, tol) for a, b in zip(got, want))
+        except Exception:  # noqa: BLE001
+            return False
+    if isinstance(want, dict):
+        return isinstance(got, dict) and all(
+            k in got and _approx_equal(got.get(k), v, tol) for k, v in want.items())
+    try:
+        return abs(float(got) - float(want)) <= tol
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _validate_s4_preplaced_checkpoint(bundle: Path, phase: str) -> dict:
+    """Lightweight S4 resume origin validation for check_env (no torch.load).
+
+    Full checkpoint content/optimizer-state validation happens in the runner's
+    pod preflight before corpus download; here we fail fast on missing/malformed
+    pair, phase/step/config/optimizer metadata and file sha/size binding.
+    """
+    out = {"phase": phase, "present": False, "ok": None, "problems": []}
+    expected_from = S4_RESUME_FROM.get(phase)
+    if expected_from is None:
+        return out
+    ckpt_p = bundle / "checkpoints" / "resume" / "model.pt"
+    meta_p = bundle / "checkpoints" / "resume" / "checkpoint_meta.json"
+    out["present"] = ckpt_p.is_file() or meta_p.is_file()
+    out["from_phase"] = expected_from
+    out["required_at_pod_launch"] = True
+    if not out["present"]:
+        out["ok"] = None
+        out["status"] = "not_preplaced_required_at_pod_launch"
+        return out
+    probs = out["problems"]
+    if not ckpt_p.is_file():
+        probs.append("checkpoints/resume/model.pt missing")
+    if not meta_p.is_file():
+        probs.append("checkpoints/resume/checkpoint_meta.json missing")
+    if probs:
+        out["ok"] = False
+        return out
+    try:
+        meta = json.loads(meta_p.read_text(encoding="utf-8-sig"))
+    except Exception as exc:  # noqa: BLE001
+        probs.append(f"checkpoint_meta.json invalid JSON: {exc!r}")
+        out["ok"] = False
+        return out
+    if not isinstance(meta, dict):
+        probs.append("checkpoint_meta.json must be an object")
+        out["ok"] = False
+        return out
+    out["checkpoint_step"] = meta.get("step")
+    out["checkpoint_seen"] = meta.get("seen")
+    out["checkpoint_meta_sha256"] = sha256_file(meta_p)
+    if meta.get("schema") != "atomzero.scale_protocol.checkpoint_meta.v1":
+        probs.append(f"checkpoint_meta schema mismatch: {meta.get('schema')!r}")
+    if meta.get("phase_key") != expected_from:
+        probs.append(
+            f"checkpoint_meta phase_key={meta.get('phase_key')!r} != {expected_from!r}")
+    if meta.get("step") != S4_RESUME_STEP:
+        probs.append(f"checkpoint_meta step={meta.get('step')!r} != {S4_RESUME_STEP}")
+    if meta.get("seen") != S4_RESUME_SEEN:
+        probs.append(f"checkpoint_meta seen={meta.get('seen')!r} != {S4_RESUME_SEEN}")
+    if meta.get("params") != EXPECTED_PARAMS.get("126m"):
+        probs.append(f"checkpoint_meta params={meta.get('params')!r} != {EXPECTED_PARAMS.get('126m')}")
+    if meta.get("config") != S4_EXPECTED_CONFIG:
+        probs.append("checkpoint_meta config != expected 126M config")
+    if meta.get("optimizer_name") != "muon":
+        probs.append(f"checkpoint_meta optimizer_name={meta.get('optimizer_name')!r} != 'muon'")
+    if not _approx_equal(meta.get("optimizer_config"),
+                         S4_EXPECTED_OPTIMIZER_CONFIG.get(expected_from)):
+        probs.append("checkpoint_meta optimizer_config != frozen matched S2 recipe")
+    if not _approx_equal(meta.get("base_lr"), 0.0006):
+        probs.append(f"checkpoint_meta base_lr={meta.get('base_lr')!r} != 0.0006")
+    if meta.get("warmup") != 16:
+        probs.append(f"checkpoint_meta warmup={meta.get('warmup')!r} != 16")
+    size = ckpt_p.stat().st_size
+    if meta.get("bytes") != size:
+        probs.append(f"checkpoint_meta bytes={meta.get('bytes')!r} != file bytes {size}")
+    sha = sha256_file(ckpt_p)
+    if not isinstance(meta.get("sha256"), str) or len(meta["sha256"]) != 64 \
+            or meta.get("sha256") != sha:
+        probs.append("checkpoint_meta sha256 != checkpoint file sha256")
+    out["ok"] = not probs
+    out["checkpoint_sha256"] = sha
+    out["checkpoint_bytes"] = size
+    return out
 
 
 def main() -> int:
@@ -311,9 +414,18 @@ def main() -> int:
             if rel == "pins.json" or "__pycache__" in p.parts or rel.endswith(".pyc"):
                 continue
             on_disk.add(rel)
-    extra = sorted(on_disk - pinned_paths)
+    # Exact runtime allowlist only: launcher READY marker (removed by start
+    # scripts before check_env, tolerated here too) and the S4 preplaced S2
+    # resume pair (validated below fail-closed).  Any other extra file is
+    # rejected.
+    allowed_extra = {"READY"}
+    if (args.phase or "").startswith("s4_"):
+        allowed_extra |= {"checkpoints/resume/model.pt",
+                          "checkpoints/resume/checkpoint_meta.json"}
+    extra = sorted(on_disk - pinned_paths - allowed_extra)
     if extra:
         err(f"unpinned extra files present: {extra[:10]}")
+    report["runtime_allowlist"] = sorted(allowed_extra)
 
     # 2) configs raw/LF/canonical hashes + umbrella
     for pk, fname in CONFIG_FILES.items():
@@ -423,6 +535,20 @@ def main() -> int:
     if canonical_sha(SOURCE_MANIFEST) != SOURCE_MANIFEST_SHA:
         err("source manifest canonical sha mismatch")
 
+    # 4b) S4 preplaced resume checkpoint pair (if present): fail fast on
+    # missing/malformed pair or metadata/sha mismatch; full checkpoint content
+    # validation happens in runner pod preflight.
+    if (args.phase or "").startswith("s4_"):
+        rrep = _validate_s4_preplaced_checkpoint(bundle, args.phase)
+        report["resume_checkpoint"] = rrep
+        for p in rrep.get("problems", []):
+            err(f"S4 resume checkpoint: {p}")
+        if not rrep.get("present"):
+            report["warnings"].append(
+                "S4 resume checkpoint not preplaced (checkpoints/resume/model.pt + "
+                "checkpoint_meta.json); runner needs the verified S2 step-19317 "
+                "checkpoint at pod launch")
+
     # 5) disk free (skip for fast manifest-only local preflight unless requested)
     min_free = float(args.min_free_gb or 0.0)
     if args.phase:
@@ -475,6 +601,20 @@ if __name__ == "__main__":
 '''
 
 
+def _expected_optimizer_config(muon_lr: float) -> dict:
+    return {
+        "muon_lr": float(muon_lr),
+        "muon_momentum": schema.MUON_MOMENTUM,
+        "muon_ns_steps": schema.MUON_NS_STEPS,
+        "muon_nesterov": True,
+        "muon_wd": schema.MUON_WD,
+        "muon_scale": schema.MUON_SCALE,
+        "betas": list(schema.ADAMW_BETAS),
+        "eps": schema.ADAMW_EPS,
+        "weight_decay": schema.ADAMW_WD,
+    }
+
+
 def _render_check_env() -> str:
     subs = {
         "__HARNESS__": json.dumps(schema.EXPECTED_HARNESS),
@@ -512,6 +652,17 @@ def _render_check_env() -> str:
             "s2_126m": 18.0, "s2_126m_lr001": 18.0,
             "s3_126m": 18.0, "s3_126m_lr001": 18.0,
             "s4_126m": 20.0, "s4_126m_lr001": 20.0}),
+        "__S4_RESUME_FROM__": pprint.pformat(
+            schema.S4_FROM_PHASE, sort_dicts=True, width=1_000_000),
+        "__S4_RESUME_STEP__": json.dumps(schema.ISO_TOKEN_STEPS),
+        "__S4_RESUME_SEEN__": json.dumps(schema.ISO_TOKEN_TOKENS),
+        "__S4_EXPECTED_CONFIG__": pprint.pformat(
+            schema.MODEL_SPECS["126m"]["expected_config_subset"],
+            sort_dicts=True, width=1_000_000),
+        "__S4_EXPECTED_OPT__": pprint.pformat({
+            "s2_126m": _expected_optimizer_config(0.02),
+            "s2_126m_lr001": _expected_optimizer_config(0.01),
+        }, sort_dicts=True, width=1_000_000),
     }
     text = CHECK_ENV_TEMPLATE
     for k, v in subs.items():
@@ -754,6 +905,136 @@ def build_bundle(worktree: Path, out_dir: Path, tar_path: Path) -> dict:
     }
 
 
+def build_s4_handoff_tar(*, bundle_tar: str | Path, checkpoint: str | Path,
+                         checkpoint_meta: str | Path, out_tar: str | Path,
+                         expected_from_phase: str | None = None,
+                         expected_bundle_sha256: str | None = None) -> dict:
+    """Build the executable S4 launch tar: frozen bundle + verified S2 handoff.
+
+    Fails closed unless the base tar is the exact frozen bundle (verify_tar),
+    the S2 checkpoint_meta.json passes frozen S2 126M metadata/config/optimizer
+    validation with its step-19317/seen arithmetic, and the checkpoint file
+    size+SHA-256 match the metadata record.  The output tar is a separate
+    dynamic handoff artifact (not the frozen launch bundle) consumed by the
+    same launcher helper; check_env/runner accept only the exact two runtime
+    ``checkpoints/resume/*`` files on top of the pinned bundle.
+    """
+    bundle_tar = Path(bundle_tar)
+    checkpoint = Path(checkpoint)
+    checkpoint_meta = Path(checkpoint_meta)
+    out_tar = Path(out_tar)
+    if not bundle_tar.is_file():
+        raise RuntimeError(f"base bundle tar missing: {bundle_tar}")
+    base_sha = schema.sha256_file(bundle_tar)
+    if expected_bundle_sha256 and base_sha != expected_bundle_sha256:
+        raise RuntimeError(
+            f"base bundle tar sha256 {base_sha} != expected {expected_bundle_sha256}")
+    ver = verify_tar(bundle_tar)
+    if not ver.get("ok"):
+        raise RuntimeError(
+            "base bundle tar verification failed: " + "; ".join(ver.get("problems", [])))
+    if not checkpoint.is_file():
+        raise RuntimeError(f"S2 checkpoint file missing: {checkpoint}")
+    if not checkpoint_meta.is_file():
+        raise RuntimeError(
+            f"S2 checkpoint_meta.json missing: {checkpoint_meta} (required for "
+            "checkpoint identity/sha binding)")
+    meta_raw = checkpoint_meta.read_bytes()
+    meta = schema.strict_json_loads(meta_raw, "checkpoint_meta")
+    if not isinstance(meta, dict):
+        raise RuntimeError("S2 checkpoint_meta.json must be a JSON object")
+    from_phase = meta.get("phase_key")
+    if from_phase not in ("s2_126m", "s2_126m_lr001"):
+        raise RuntimeError(
+            f"S4 handoff requires an S2 126M checkpoint meta (s2_126m or "
+            f"s2_126m_lr001), got phase_key={from_phase!r}")
+    if expected_from_phase and from_phase != expected_from_phase:
+        raise RuntimeError(
+            f"checkpoint_meta phase_key={from_phase!r} != expected_from_phase "
+            f"{expected_from_phase!r}")
+    members: dict[str, bytes] = {}
+    try:
+        with tarfile.open(bundle_tar, "r:gz") as tf:
+            for m in tf.getmembers():
+                if not m.isreg():
+                    continue
+                fh = tf.extractfile(m)
+                if fh is None:
+                    raise RuntimeError(f"cannot read base tar member {m.name!r}")
+                members[m.name] = fh.read()
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(f"cannot read base bundle tar: {exc!r}") from exc
+    if "checkpoints/resume/model.pt" in members \
+            or "checkpoints/resume/checkpoint_meta.json" in members:
+        raise RuntimeError("base bundle tar unexpectedly already contains resume files")
+    cfg_rel = f"research/{schema.EXPECTED_CONFIG_FILE[from_phase]}"
+    cfg_raw = members.get(cfg_rel)
+    if cfg_raw is None:
+        raise RuntimeError(f"source S2 config missing from base tar: {cfg_rel}")
+    cfg_from = schema.strict_json_loads(cfg_raw, cfg_rel)
+    cfg_probs = schema.validate_config(cfg_from, from_phase, raw=cfg_raw)
+    if cfg_probs:
+        raise RuntimeError(
+            f"source S2 config invalid in base tar: " + "; ".join(cfg_probs))
+    ckpt_bytes = checkpoint.stat().st_size
+    ckpt_sha = schema.sha256_file(checkpoint)
+    meta_probs = schema.validate_s2_checkpoint_meta(
+        meta, cfg_from, checkpoint_bytes=ckpt_bytes, checkpoint_sha256=ckpt_sha)
+    if meta_probs:
+        raise RuntimeError(
+            "S2 checkpoint handoff validation failed: " + "; ".join(meta_probs))
+    norm_meta = (json.dumps(meta, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    new_members: dict[str, bytes | Path] = dict(members)
+    new_members["checkpoints/resume/checkpoint_meta.json"] = norm_meta
+    new_members["checkpoints/resume/model.pt"] = checkpoint
+    out_tar.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_tar.with_name(out_tar.name + ".tmp")
+    try:
+        with tmp.open("wb") as fh_out:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=fh_out,
+                               mtime=0, compresslevel=1) as gz:
+                with tarfile.open(fileobj=gz, mode="w") as tf:
+                    for name in sorted(new_members):
+                        val = new_members[name]
+                        ti = tarfile.TarInfo(name=name)
+                        ti.mtime = 0
+                        ti.mode = 0o644
+                        ti.uid = 0
+                        ti.gid = 0
+                        ti.uname = ""
+                        ti.gname = ""
+                        ti.type = tarfile.REGTYPE
+                        if isinstance(val, Path):
+                            ti.size = val.stat().st_size
+                            with val.open("rb") as src:
+                                tf.addfile(ti, src)
+                        else:
+                            ti.size = len(val)
+                            tf.addfile(ti, io.BytesIO(val))
+        os.replace(tmp, out_tar)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
+    return {
+        "schema": "atomzero.scale_protocol.s4_handoff.v1",
+        "base_bundle_tar": str(bundle_tar),
+        "base_bundle_sha256": base_sha,
+        "from_phase": from_phase,
+        "checkpoint_meta_path": str(checkpoint_meta),
+        "checkpoint_meta_sha256": schema.sha256_bytes(meta_raw),
+        "checkpoint_meta_normalized_sha256": schema.sha256_bytes(norm_meta),
+        "checkpoint_step": meta.get("step"),
+        "checkpoint_seen": meta.get("seen"),
+        "checkpoint_bytes": ckpt_bytes,
+        "checkpoint_sha256": ckpt_sha,
+        "handoff_tar": str(out_tar),
+        "handoff_tar_bytes": out_tar.stat().st_size,
+        "handoff_tar_sha256": schema.sha256_file(out_tar),
+        "member_count": len(new_members),
+        "base_member_count": len(members),
+    }
+
+
 def verify_tar(tar_path: Path, sha_record: Path | None = None) -> dict:
     problems: list[str] = []
     tar_path = Path(tar_path)
@@ -892,12 +1173,45 @@ def main(argv=None) -> int:
     ap.add_argument("--sha-out", default="")
     ap.add_argument("--verify-tar", default="")
     ap.add_argument("--sha-record", default="")
+    ap.add_argument("--s4-handoff-tar", default="",
+                    help="build S4 launch tar = frozen bundle + verified S2 checkpoint/meta")
+    ap.add_argument("--bundle-tar", default="")
+    ap.add_argument("--checkpoint", default="")
+    ap.add_argument("--checkpoint-meta", default="")
+    ap.add_argument("--s4-from-phase", default="")
+    ap.add_argument("--expected-bundle-sha256", default="")
+    ap.add_argument("--handoff-meta-out", default="")
     args = ap.parse_args(argv)
     if args.verify_tar:
         res = verify_tar(Path(args.verify_tar),
                          Path(args.sha_record) if args.sha_record else None)
         print(json.dumps(res, indent=2, sort_keys=True))
         return 0 if res["ok"] else 2
+    if args.s4_handoff_tar:
+        tmp_root = Path(os.environ.get("TEMP", os.environ.get("TMP", "."))) / "opencode"
+        bundle_tar = Path(args.bundle_tar) if args.bundle_tar \
+            else tmp_root / "scale_protocol_bundle.tar"
+        try:
+            if not args.checkpoint or not args.checkpoint_meta:
+                raise RuntimeError("--checkpoint and --checkpoint-meta are required")
+            res = build_s4_handoff_tar(
+                bundle_tar=bundle_tar,
+                checkpoint=Path(args.checkpoint),
+                checkpoint_meta=Path(args.checkpoint_meta),
+                out_tar=Path(args.s4_handoff_tar),
+                expected_from_phase=(args.s4_from_phase or None),
+                expected_bundle_sha256=(args.expected_bundle_sha256 or None))
+        except Exception as exc:  # noqa: BLE001
+            out = {"ok": False, "error": str(exc)}
+            print(json.dumps(out, indent=2, sort_keys=True))
+            return 2
+        if args.handoff_meta_out:
+            mp = Path(args.handoff_meta_out)
+            mp.parent.mkdir(parents=True, exist_ok=True)
+            mp.write_text(json.dumps(res, indent=2, sort_keys=True) + "\n",
+                          encoding="utf-8")
+        print(json.dumps(res, indent=2, sort_keys=True))
+        return 0
     tmp_root = Path(os.environ.get("TEMP", os.environ.get("TMP", "."))) / "opencode"
     default_bt = tmp_root / "next_wave_scan_tmp" / "scale_protocol_build_tmp"
     out_dir = Path(args.out_dir) if args.out_dir else default_bt / "scale_protocol_bundle"
