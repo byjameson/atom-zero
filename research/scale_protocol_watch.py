@@ -12,9 +12,11 @@ monitors non-finite loss / loss divergence / tok-s collapse, enforces the
 frozen TTL and spend caps, downloads only result JSONs/logs and (when needed)
 the final slim checkpoint (~1.6 GB, verified by SHA-256), destroys the pod
 immediately with ``lium rm --name-only <huid> -y`` and verifies absence from
-``lium ps --json`` before writing an archive receipt.  Any pin/schema/status/
-download failure aborts and still destroys the pod; it never claims success
-without verified pod absence.  No tuning on frozen eval.
+``lium ps --json`` before writing an archive receipt.  Pre-completion failures
+abort and destroy the pod; post-completion download/verification failures
+preserve the pod (and any remote checkpoint) for recovery unless
+``--destroy-on-failed`` is passed.  It never claims success without verified
+pod absence.  No tuning on frozen eval.
 """
 from __future__ import annotations
 
@@ -506,6 +508,13 @@ def _console_safe(line: str, encoding: str | None) -> str:
         enc, errors="replace")
 
 
+def _resolve_remote_path(remote_root: str, remote: str) -> str:
+    """Resolve a remote path against remote_root unless it is absolute."""
+    if remote.startswith("/"):
+        return remote
+    return remote_root.rstrip("/") + "/" + remote.lstrip("/")
+
+
 def main(argv=None) -> int:
     args = parse_args(argv)
     out_dir = Path(args.out_dir)
@@ -621,6 +630,7 @@ def main(argv=None) -> int:
 
     def scp_download(remote: str, local: Path, timeout: int = 3600) -> bool:
         local.parent.mkdir(parents=True, exist_ok=True)
+        remote = _resolve_remote_path(args.remote_root, remote)
         kh = str(Path(args.known_hosts_dir) / str(identity["pod_id"]))
         base = scp_base(args.ssh_key, identity["ip"], int(identity["port"]), kh)
         r = run_cmd(base + [f"root@{identity['ip']}:{remote}", str(local)],
@@ -694,17 +704,35 @@ def main(argv=None) -> int:
             log(f"diagnostics extract failed: {exc!r}")
             return []
 
-    def fail_flow(reason: str, detail: str = "", tag: str = "failed") -> int:
-        kill_remote(reason)
+    def fail_flow(reason: str, detail: str = "", tag: str = "failed",
+                  preserve_pod: bool = False) -> int:
+        preserve = bool(preserve_pod and not args.destroy_on_failed)
+        if not preserve:
+            kill_remote(reason)
         diag_files = download_diagnostics(tag)
-        if identity.get("huid") or identity.get("pod_id"):
+        if not preserve and (identity.get("huid") or identity.get("pod_id")):
             remove_pod(reason)
+        extra = {}
+        if preserve:
+            extra = {
+                "pod_preserved_for_recovery": True,
+                "pod_preserved_reason": reason,
+                "remote_root": args.remote_root,
+                "recovery_hint": (
+                    "Remote pod was intentionally left running to avoid data "
+                    "loss after a post-completion download/verification failure; "
+                    "retry download or clean up explicitly with lium rm."
+                ),
+            }
+            log(f"pod PRESERVED for recovery reason={reason} "
+                f"huid={identity.get('huid')} remote_root={args.remote_root}")
         receipt = write_receipt(
             "failed", reason=reason, detail=detail,
             diagnostics_files=diag_files,
+            **extra,
             finished_utc=now_utc())
         log(f"WATCH_FAILED reason={reason} detail={detail[:300]} "
-            f"removed_verified={pod_state['removed_verified']}")
+            f"preserved={preserve} removed_verified={pod_state['removed_verified']}")
         return 1
 
     # Phase/config setup
@@ -920,7 +948,8 @@ def main(argv=None) -> int:
         rc, out = ssh_exec(check_cmd, timeout=60)
         if rc != 0 or "REQUIRED_OK" not in out:
             return fail_flow("remote_required_files_missing",
-                             f"rc={rc} out={out[-300:]}")
+                             f"rc={rc} out={out[-300:]}",
+                             preserve_pod=True)
         # Remote artifacts tar (JSONs/logs only; checkpoints excluded)
         if status_key == "s1":
             paths = ("paths='artifacts/s1 status_s1.json runner.log'; "
@@ -936,15 +965,18 @@ def main(argv=None) -> int:
         rc, out = ssh_exec(f"cd {shlex.quote(args.remote_root)} && {paths}",
                            timeout=120)
         if rc != 0 or "TAR_OK" not in out:
-            return fail_flow("remote_artifacts_tar_failed", f"rc={rc} out={out[-300:]}")
+            return fail_flow("remote_artifacts_tar_failed",
+                             f"rc={rc} out={out[-300:]}", preserve_pod=True)
         local_tar = out_dir / f"{prefix}_results.tar.gz"
         if not scp_download(args.remote_tar, local_tar, timeout=600):
-            return fail_flow("artifacts_download_failed", "scp result tar failed")
+            return fail_flow("artifacts_download_failed", "scp result tar failed",
+                             preserve_pod=True)
         archive_dir.mkdir(parents=True, exist_ok=True)
         try:
             files = _safe_extract(local_tar, archive_dir)
         except Exception as exc:  # noqa: BLE001
-            return fail_flow("artifacts_extract_failed", str(exc))
+            return fail_flow("artifacts_extract_failed", str(exc),
+                             preserve_pod=True)
         downloaded = _file_manifest(out_dir, [local_tar] + files)
         # Verify local artifacts via schema/aggregate
         try:
@@ -974,7 +1006,7 @@ def main(argv=None) -> int:
                                            schema.validate_eval_result(art["eval"], args._configs[pk]))
             if local_probs:
                 return fail_flow("local_artifact_validation_failed",
-                                 "; ".join(local_probs))
+                                 "; ".join(local_probs), preserve_pod=True)
             # Checkpoint download if needed
             if checkpoint_needed:
                 pk = status_key
@@ -993,7 +1025,8 @@ def main(argv=None) -> int:
                         local_ckpt.unlink(missing_ok=True)
                 if not ok:
                     return fail_flow("checkpoint_download_verify_failed",
-                                     "final slim checkpoint missing/sha mismatch")
+                                     "final slim checkpoint missing/sha mismatch",
+                                     preserve_pod=True)
                 cp_meta_dir = out_dir / "checkpoints" / pk
                 (cp_meta_dir / "checkpoint_meta.json").write_text(
                     json.dumps(meta, indent=2, sort_keys=True) + "\n",
@@ -1006,7 +1039,8 @@ def main(argv=None) -> int:
                 downloaded = _file_manifest(out_dir, [local_tar, local_ckpt,
                                                       cp_meta_dir / "checkpoint_meta.json"] + files)
         except Exception as exc:  # noqa: BLE001
-            return fail_flow("local_validation_exception", repr(exc))
+            return fail_flow("local_validation_exception", repr(exc),
+                             preserve_pod=True)
         result["downloaded_files"] = downloaded
         # Destroy pod immediately now that artifacts (+checkpoint) are verified.
         if not remove_pod("download_verified"):
