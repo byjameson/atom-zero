@@ -74,6 +74,22 @@ JEPA_HEAD_LR = 6e-4
 JEPA_HEAD_GRAD_CLIP = 1.0
 JEPA_SCHEMA = "atomzero.jepa_lm.config.v1"
 
+# Exponential moving average (EMA) of trainable model weights (default off).
+# shadow = decay * shadow + (1 - decay) * param, no bias correction, shadow
+# initialized from the initial trainable weights (fp32) and updated after
+# every optimizer step. Only trainable parameters are tracked; buffers are
+# not tracked. Disabled (--ema-decay 0.0, the default) is an exact no-op: no
+# shadow allocation, no extra RNG, no checkpoint/log changes.
+EMA_CONFIG = {
+    "formula": "shadow = decay * shadow + (1 - decay) * param",
+    "bias_correction": False,
+    "initialized_from": "initial_weights",
+    "update": "after_each_optimizer_step",
+    "shadow_dtype": "float32",
+    "tracks": "trainable_parameters_only",
+    "buffers_tracked": False,
+}
+
 
 def lr_at(step: int, total: int, base: float, warmup: int) -> float:
     if step < warmup:
@@ -88,6 +104,99 @@ def _finite_float_arg(value, name: str) -> float:
             or not math.isfinite(float(value))):
         raise ValueError(f"{name} must be a finite number")
     return float(value)
+
+
+def _ema_trainable_params(model):
+    return [(name, param) for name, param in model.named_parameters()
+            if param.requires_grad]
+
+
+def init_ema_shadow(model) -> dict:
+    """Initialize the fp32 EMA shadow from the current trainable weights."""
+    shadow = {}
+    for name, param in _ema_trainable_params(model):
+        shadow[name] = param.detach().to(
+            device=param.device, dtype=torch.float32).clone()
+    return shadow
+
+
+def update_ema_shadow(shadow: dict, model, decay: float) -> None:
+    """shadow = decay * shadow + (1 - decay) * param (in place, no grad)."""
+    if not (isinstance(decay, float) and math.isfinite(decay)
+            and 0.0 < decay < 1.0):
+        raise ValueError(f"EMA decay must be in (0, 1), got {decay!r}")
+    with torch.no_grad():
+        for name, param in _ema_trainable_params(model):
+            if name not in shadow:
+                raise KeyError(f"EMA shadow missing parameter {name!r}")
+            target = shadow[name]
+            target.mul_(decay).add_(
+                param.detach().to(device=target.device,
+                                  dtype=torch.float32),
+                alpha=1.0 - decay)
+
+
+def ema_shadow_problems(shadow, model) -> list[str]:
+    """Fail-closed structural/finiteness validation of an EMA shadow dict."""
+    problems: list[str] = []
+    if not isinstance(shadow, dict):
+        return ["EMA shadow is not a dict"]
+    expected = _ema_trainable_params(model)
+    expected_names = [name for name, _ in expected]
+    missing = [name for name in expected_names if name not in shadow]
+    extra = sorted(set(shadow) - set(expected_names))
+    if missing:
+        problems.append(f"EMA shadow missing parameters: {missing[:5]}")
+    if extra:
+        problems.append(f"EMA shadow has unexpected keys: {extra[:5]}")
+    for name, param in expected:
+        if name not in shadow:
+            continue
+        value = shadow[name]
+        if not isinstance(value, torch.Tensor):
+            problems.append(f"EMA shadow {name} is not a tensor")
+            continue
+        if tuple(value.shape) != tuple(param.shape):
+            problems.append(
+                f"EMA shadow {name} shape {tuple(value.shape)} != "
+                f"{tuple(param.shape)}")
+            continue
+        if value.dtype != torch.float32:
+            problems.append(
+                f"EMA shadow {name} dtype {value.dtype} != torch.float32")
+            continue
+        if not bool(torch.isfinite(value).all()):
+            problems.append(f"EMA shadow {name} has non-finite values")
+    return problems
+
+
+def restore_ema_shadow(saved, model, decay: float) -> dict:
+    """Fail-closed shadow restore for --resume (exact keys/shapes/dtype)."""
+    if not isinstance(saved, dict):
+        raise SystemExit("resume checkpoint ema_state is not a dict")
+    problems = ema_shadow_problems(saved, model)
+    if problems:
+        raise SystemExit("resume checkpoint EMA shadow invalid: "
+                         + "; ".join(problems))
+    shadow = {}
+    for name, param in _ema_trainable_params(model):
+        shadow[name] = saved[name].detach().to(
+            device=param.device, dtype=torch.float32).clone()
+    return shadow
+
+
+def validate_ema_decay_arg(value) -> float:
+    """Return validated --ema-decay (0.0 = disabled)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise SystemExit("--ema-decay must be a finite number")
+    decay = float(value)
+    if not math.isfinite(decay):
+        raise SystemExit("--ema-decay must be finite")
+    if decay != 0.0 and not (0.0 < decay < 1.0):
+        raise SystemExit(
+            "--ema-decay must be 0.0 (disabled) or in (0, 1), "
+            f"got {decay!r}")
+    return decay
 
 
 def resolve_jepa_config(args) -> dict:
@@ -1140,6 +1249,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--jepa-sigreg-weight", type=float, default=0.1,
                         help="SIGReg beta for nextlat_sigreg/sigreg_only "
                              "(default and frozen allowed value 0.1)")
+    parser.add_argument("--ema-decay", type=float, default=0.0,
+                        help="exponential moving average decay for trainable "
+                             "model weights; 0.0 disables EMA (default 0.0, "
+                             "exact no-op when disabled)")
     return parser
 
 
@@ -1189,6 +1302,11 @@ def main() -> int:
             raise SystemExit("--qk-conv requires --modern-block")
         if not args.causal_sdpa:
             raise SystemExit("--qk-conv requires --causal-sdpa")
+    ema_decay = validate_ema_decay_arg(getattr(args, "ema_decay", 0.0))
+    ema_enabled = ema_decay > 0.0
+    if ema_enabled and jepa_mode != "none":
+        raise SystemExit(
+            "--ema-decay is only supported with --jepa-mode none")
 
     corpus = ROOT / args.corpus
     data = np.memmap(corpus, dtype=np.uint16, mode="r")
@@ -1442,6 +1560,56 @@ def main() -> int:
         total_steps = int(args.total_steps)
     if total_steps <= start_step:
         raise SystemExit("total_steps must exceed the resumed step")
+    ema_shadow = None
+    if ema_enabled:
+        if resume_checkpoint is not None:
+            if ("ema_decay" not in resume_checkpoint
+                    or "ema_state" not in resume_checkpoint
+                    or "ema_config" not in resume_checkpoint):
+                raise SystemExit(
+                    "cannot resume with --ema-decay: checkpoint has no EMA "
+                    "state (non-EMA checkpoint)")
+            saved_decay_raw = resume_checkpoint.get("ema_decay")
+            if (isinstance(saved_decay_raw, bool)
+                    or not isinstance(saved_decay_raw, (int, float))
+                    or not math.isfinite(float(saved_decay_raw))):
+                raise SystemExit(
+                    "resume checkpoint ema_decay is not a finite number")
+            saved_decay = float(saved_decay_raw)
+            if abs(saved_decay - ema_decay) > 1e-12:
+                raise SystemExit(
+                    "resume EMA decay mismatch: checkpoint="
+                    f"{saved_decay!r} requested={ema_decay!r}")
+            if resume_checkpoint.get("ema_config") != EMA_CONFIG:
+                raise SystemExit(
+                    "resume checkpoint ema_config mismatch (refusing to "
+                    "restore EMA with different semantics)")
+            ema_shadow = restore_ema_shadow(
+                resume_checkpoint.get("ema_state"), model, ema_decay)
+            if rank == 0:
+                print(json.dumps({
+                    "ema_restored": True, "ema_decay": ema_decay,
+                    "ema_tensors": len(ema_shadow),
+                    "ema_params": sum(int(t.numel())
+                                      for t in ema_shadow.values())}),
+                    flush=True)
+        else:
+            ema_shadow = init_ema_shadow(model)
+            if rank == 0:
+                print(json.dumps({
+                    "ema_initialized": True, "ema_decay": ema_decay,
+                    "ema_tensors": len(ema_shadow),
+                    "ema_params": sum(int(t.numel())
+                                      for t in ema_shadow.values())}),
+                    flush=True)
+    elif resume_checkpoint is not None:
+        saved_ema_keys = [key for key in ("ema_decay", "ema_state",
+                                          "ema_config")
+                          if key in resume_checkpoint]
+        if saved_ema_keys:
+            raise SystemExit(
+                "cannot resume EMA checkpoint without a matching "
+                f"--ema-decay (checkpoint has {saved_ema_keys})")
     log = None
     if rank == 0:
         log = (out / "train_log.jsonl").open(
@@ -1467,6 +1635,11 @@ def main() -> int:
                 "head_params": head_params,
                 "total_trainable_params": total_trainable_params,
                 "head_optimizer": jepa_cfg["head_optimizer"],
+            })
+        if ema_shadow is not None:
+            run_config.update({
+                "ema_decay": ema_decay,
+                "ema_config": dict(EMA_CONFIG),
             })
         print(json.dumps(run_config), flush=True)
 
@@ -1570,6 +1743,17 @@ def main() -> int:
             qk_meta = qk_conv_checkpoint_metadata(model)
             if qk_meta is not None:
                 payload["qk_conv"] = qk_meta
+            if ema_shadow is not None:
+                shadow_problems = ema_shadow_problems(ema_shadow, model)
+                if shadow_problems:
+                    raise SystemExit(
+                        "non-finite or invalid EMA shadow at save: "
+                        + "; ".join(shadow_problems[:5]))
+                payload.update({
+                    "ema_decay": ema_decay,
+                    "ema_state": ema_shadow,
+                    "ema_config": dict(EMA_CONFIG),
+                })
             atomic_save(out / "model.pt", payload)
             if args.hf_ckpt_repo:
                 try:
@@ -1695,6 +1879,8 @@ def main() -> int:
         if head_optimizer is not None:
             scaler.step(head_optimizer)
         scaler.update()
+        if ema_shadow is not None:
+            update_ema_shadow(ema_shadow, model, ema_decay)
         do_val = bool(args.val_every) and (step + 1) % args.val_every == 0
         value = None
         if do_val:
