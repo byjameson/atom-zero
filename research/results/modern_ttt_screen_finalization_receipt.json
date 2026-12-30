@@ -1,0 +1,726 @@
+{
+  "active_pods_after_finalization": [
+    "atomzero-scale126m-s2-126m"
+  ],
+  "archive": {
+    "local_deletion": false,
+    "receipt_upload_note": "this receipt JSON is also uploaded to the result_meta root after commit; its bytes/sha256 are recorded in docs/STORAGE_2026-12-29.md",
+    "remote_base": "/atomzero-archive/2026-12-29",
+    "roots": [
+      {
+        "bytes": 810878,
+        "entries": [
+          {
+            "bytes": 31117,
+            "path": "MODERN_TTT_SCREEN_PREREG.md",
+            "sha256": "2259f8b3e1b561cdb4386d001db05ac563be41b685d088768a17bc517224b8c8"
+          },
+          {
+            "bytes": 8816,
+            "path": "MODERN_TTT_SCREEN_RESULTS.md",
+            "sha256": "1c6373840fc371e2ab4e5185e3c6c378467b06ac9d422acb8e662a3b0e812d12"
+          },
+          {
+            "bytes": 42926,
+            "path": "modern_ttt_build_meta.json",
+            "sha256": "292ecec5e67fefd44876a6a53d8bc2e950d4250626b0326d25673ce86923f2d5"
+          },
+          {
+            "bytes": 12495,
+            "path": "modern_ttt_build_report.md",
+            "sha256": "15ba349e4eae395b97df0ed6d1ff6e8b08b4a7ab4b5dbdf1d7d41e289b758eee"
+          },
+          {
+            "bytes": 418043,
+            "path": "modern_ttt_bundle.tar",
+            "sha256": "55f1aae9322a33d48689ec892569662123f4af3e54fc551e45ea51b93b130fb0"
+          },
+          {
+            "bytes": 184,
+            "path": "modern_ttt_bundle_sha256.txt",
+            "sha256": "36704493e026777f1e1cad75697d313fb0c7924cac677afc1f0e10c4d78b6ea5"
+          },
+          {
+            "bytes": 12399,
+            "path": "modern_ttt_config.json",
+            "sha256": "a53d95c79376abad5ade93d7b9ab2c99ef79f34a03132aff7ff8d53b6e02d309"
+          },
+          {
+            "bytes": 30146,
+            "path": "modern_ttt_confirm_ttt_2l_config.json",
+            "sha256": "f6f8642a81978ef0a366603f9d24767282382da4114277d263186f1d279a0a18"
+          },
+          {
+            "bytes": 30302,
+            "path": "modern_ttt_confirm_ttt_4l_config.json",
+            "sha256": "05159fdd71f862995ac98ec96c7d655297d8c2515bd3344fe60aab143034c4a2"
+          },
+          {
+            "bytes": 2287,
+            "path": "modern_ttt_screen_aggregate.log",
+            "sha256": "7ce2c5d30dae88cc87f064d0d9dbeef20e269283fa171308a78bc5f6e6fc7305"
+          },
+          {
+            "bytes": 9637,
+            "path": "modern_ttt_screen_artifacts_manifest.json",
+            "sha256": "3d728cb16c4abe7c2d0cfb3fd30c56f9ac155ec1da22d1c752a99b281674e0ba"
+          },
+          {
+            "bytes": 37828,
+            "path": "modern_ttt_screen_config.json",
+            "sha256": "f01e175cdbb2dd085ad073115a3f4642a3b528a4648597ab96a12ae74848f1fc"
+          },
+          {
+            "bytes": 65668,
+            "path": "modern_ttt_screen_summary.json",
+            "sha256": "85a94d0f0a7e9773599e27290c8fca35fb30b758b86741da58227e0b5fa9d312"
+          },
+          {
+            "bytes": 43525,
+            "path": "modern_ttt_screen_watch.log",
+            "sha256": "27268c88ec107520a326123fbb0327191d7577d2d119f5716b81eca59c25be2a"
+          },
+          {
+            "bytes": 10558,
+            "path": "modern_ttt_screen_watch_done.json",
+            "sha256": "04a46b62508d980ba40eeb15e863f15d33cc2b8fe0dddd4c7f309c11a21e22e3"
+          },
+          {
+            "bytes": 0,
+            "path": "modern_ttt_screen_watch_stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 43515,
+            "path": "modern_ttt_screen_watch_stdout.log",
+            "sha256": "c045b8aca2d165f4a7637073a1f03c9d0c45af6e8cb2f1083c2c60d612323d71"
+          },
+          {
+            "bytes": 11432,
+            "path": "verify_local.json",
+            "sha256": "f8ab42410b57733b9cfa59d314864f7db8ad67f0cafe26e47a8cc7831a20b928"
+          }
+        ],
+        "files": 18,
+        "remote_root": "/atomzero-archive/2026-12-29/modernttt_screen_result_meta"
+      },
+      {
+        "bytes": 1590495831,
+        "entries": [
+          {
+            "bytes": 225,
+            "path": "artifacts/screen/corpus_meta.json",
+            "sha256": "a5b3ffb1a21508e7fee8cca7076db695414a5746f98974f0afaf58fa832981c1"
+          },
+          {
+            "bytes": 529642208,
+            "path": "artifacts/screen/modern_muon_control_s20270401/ckpt/model.pt",
+            "sha256": "cc3840ba60b1a76cac042502f3fba3aaeb8bbd7c681205554b28f7be5edb21ec"
+          },
+          {
+            "bytes": 17732,
+            "path": "artifacts/screen/modern_muon_control_s20270401/ckpt/train_log.jsonl",
+            "sha256": "644701abb550f30db71ce18bb2de615c55a534bc69806c69f19763551ed957c8"
+          },
+          {
+            "bytes": 1285,
+            "path": "artifacts/screen/modern_muon_control_s20270401/eval.json",
+            "sha256": "bf2c4610b97fe4f8f2c5541f51298269a9ac7979aeb3470419023f415aa4fd03"
+          },
+          {
+            "bytes": 1171,
+            "path": "artifacts/screen/modern_muon_control_s20270401/eval_console.log",
+            "sha256": "c1ab73f121f660fb734d362b9fe05fed807340a1cb95808152a20d20509af0b9"
+          },
+          {
+            "bytes": 255,
+            "path": "artifacts/screen/modern_muon_control_s20270401/resume_meta.json",
+            "sha256": "951853d25d4bb0325c83f120991997814102a8fc6f5154593083eb5170033d97"
+          },
+          {
+            "bytes": 9793,
+            "path": "artifacts/screen/modern_muon_control_s20270401/run.json",
+            "sha256": "622ebba3a5053dec94cee20138b3d5dfacb53f66d46c2710c55e62a3d0da6336"
+          },
+          {
+            "bytes": 18941,
+            "path": "artifacts/screen/modern_muon_control_s20270401/train_console.log",
+            "sha256": "657e894807bdf2cb498125fde1dfe9b803993c7ca32efd9e79b4ce9c4bd5fd7a"
+          },
+          {
+            "bytes": 65,
+            "path": "artifacts/screen/modern_muon_control_s20270401/train_spent_seconds.json",
+            "sha256": "c362d472cb2095aa83d36a2d3115a788abc137df0846bcfcf8dcd199134f73f8"
+          },
+          {
+            "bytes": 9113,
+            "path": "artifacts/screen/pod_summary.json",
+            "sha256": "bfd4e64dd5d31ff0fd2e390fa2d27a38d79b29859194dca1635492ca67e348ca"
+          },
+          {
+            "bytes": 8697,
+            "path": "artifacts/screen/runner.log",
+            "sha256": "7d4c07d4f037d0544abd8dcd45d3cb9d6bc3d768ff826eca6c0d87c00cda95d4"
+          },
+          {
+            "bytes": 530050398,
+            "path": "artifacts/screen/ttt_2l_s20270401/ckpt/model.pt",
+            "sha256": "5910d5f22a87c8147cc6ee13da093770b09dbb2e56d0bc5e6048a28323eda602"
+          },
+          {
+            "bytes": 17741,
+            "path": "artifacts/screen/ttt_2l_s20270401/ckpt/train_log.jsonl",
+            "sha256": "b7d382af5d5add9b4561428876e798da67642dd5739477fae72d20de86045854"
+          },
+          {
+            "bytes": 1450,
+            "path": "artifacts/screen/ttt_2l_s20270401/eval.json",
+            "sha256": "76d9684f0e546e1da45054a08d7cf9b99969e845bbc566d22dc841990b155f34"
+          },
+          {
+            "bytes": 1318,
+            "path": "artifacts/screen/ttt_2l_s20270401/eval_console.log",
+            "sha256": "9ccfd6ee907e0b7184692af0d87a44699c4a8b82b84d5139fe474c32d7ce825b"
+          },
+          {
+            "bytes": 257,
+            "path": "artifacts/screen/ttt_2l_s20270401/resume_meta.json",
+            "sha256": "f481b12896b1318c0502342917ea48d28d3cd32b8474b6df93a11c7a490d32ea"
+          },
+          {
+            "bytes": 11511,
+            "path": "artifacts/screen/ttt_2l_s20270401/run.json",
+            "sha256": "11ccc7d51d82b4f2dd192db94bbd9e497dd42426f42eec35c0680eb3eac9c20f"
+          },
+          {
+            "bytes": 19038,
+            "path": "artifacts/screen/ttt_2l_s20270401/train_console.log",
+            "sha256": "bebb5621e5309b991f54de4702c948c23db189613182a03438e8bbb7bf010bf0"
+          },
+          {
+            "bytes": 65,
+            "path": "artifacts/screen/ttt_2l_s20270401/train_spent_seconds.json",
+            "sha256": "31ba869c06e50f0f4fc6eb839fa2a01eed87504aa9d14a4a98066e0f0ec7aa68"
+          },
+          {
+            "bytes": 530458588,
+            "path": "artifacts/screen/ttt_4l_s20270401/ckpt/model.pt",
+            "sha256": "2feb279498589577e4a484094e324da33550be98bf8a01f65bfda1efb9171ad6"
+          },
+          {
+            "bytes": 17613,
+            "path": "artifacts/screen/ttt_4l_s20270401/ckpt/train_log.jsonl",
+            "sha256": "6a9e09605971718db7d70214ff15ad8f3c1e735786f8ae23ccd322be4064e4ec"
+          },
+          {
+            "bytes": 1477,
+            "path": "artifacts/screen/ttt_4l_s20270401/eval.json",
+            "sha256": "0305b974e5c4a241540d466bd97234c0a9a9dc79bd2d067ef09538ed2eb6cbe2"
+          },
+          {
+            "bytes": 1341,
+            "path": "artifacts/screen/ttt_4l_s20270401/eval_console.log",
+            "sha256": "804735c6044837f2f88df102822b769f52d700b89b6e8b026357e2d9e79b1835"
+          },
+          {
+            "bytes": 257,
+            "path": "artifacts/screen/ttt_4l_s20270401/resume_meta.json",
+            "sha256": "0d3402c6a49c2f23476ba3af32559b3934368469a812e1efae02ae4bf5e4de05"
+          },
+          {
+            "bytes": 11701,
+            "path": "artifacts/screen/ttt_4l_s20270401/run.json",
+            "sha256": "3a2d53385a8f84df89c9e2f9a2a01c5ee2ad811b59f5939c8fa45faa99f5967d"
+          },
+          {
+            "bytes": 18916,
+            "path": "artifacts/screen/ttt_4l_s20270401/train_console.log",
+            "sha256": "14ca259f8c8f4c197de8fd456b865cbffa4dfa3eacdb53f274d336dd7835dd1f"
+          },
+          {
+            "bytes": 65,
+            "path": "artifacts/screen/ttt_4l_s20270401/train_spent_seconds.json",
+            "sha256": "9297b935149f0c3a00e377103c85bd5b9056dcadf4cf84e3d5f3065a36c85650"
+          },
+          {
+            "bytes": 5,
+            "path": "driver_screen.pid",
+            "sha256": "b60b2b1fa2d6ae59fe9bbfec6eb7ed47f793fa614d7a96e288e706ed78939730"
+          },
+          {
+            "bytes": 43637,
+            "path": "pins.json",
+            "sha256": "a80e8f20764ddd1db3b4b42fa3f0cd870dc53df8da68b637081ac6bae4232ad5"
+          },
+          {
+            "bytes": 12399,
+            "path": "research/modern_ttt_config.json",
+            "sha256": "a53d95c79376abad5ade93d7b9ab2c99ef79f34a03132aff7ff8d53b6e02d309"
+          },
+          {
+            "bytes": 37828,
+            "path": "research/modern_ttt_screen_config.json",
+            "sha256": "f01e175cdbb2dd085ad073115a3f4642a3b528a4648597ab96a12ae74848f1fc"
+          },
+          {
+            "bytes": 69422,
+            "path": "runner_screen.out",
+            "sha256": "a436ef1121796c88a49d0fc8e91c1b9204ffc560ab53f3a111c051e31b640092"
+          },
+          {
+            "bytes": 11319,
+            "path": "status_screen.json",
+            "sha256": "c741ecb882b0e1963c8a953b12aa6ffbce29559223fad594b6ea32f8444001d3"
+          }
+        ],
+        "files": 33,
+        "remote_root": "/atomzero-archive/2026-12-29/modernttt_screen_artifacts"
+      }
+    ],
+    "staged_artifacts_manifest_sha256": "5208f608324f0b6de3bb76d855231f0d4c1635bc079698e1bf90a4745b68b780",
+    "staged_result_meta_manifest_sha256": "22c4eae9428b0a41a1e1db7017c26605a24355831a8a8f5b99461ca3b5c74a09"
+  },
+  "candidates": {
+    "ttt_2l": {
+      "arm": "ttt_2l",
+      "control_eval_loss": 2.940786026418209,
+      "delta_vs_control_bpb": 0.00020443974847061952,
+      "delta_vs_control_nats": 0.0005453862249851227,
+      "eval_loss": 2.941331412643194,
+      "passed": false,
+      "run_id": "ttt_2l_s20270401",
+      "threshold_nats": -0.01
+    },
+    "ttt_4l": {
+      "arm": "ttt_4l",
+      "control_eval_loss": 2.940786026418209,
+      "delta_vs_control_bpb": 0.005007052729135708,
+      "delta_vs_control_nats": 0.013357371091842651,
+      "eval_loss": 2.9541433975100517,
+      "passed": false,
+      "run_id": "ttt_4l_s20270401",
+      "threshold_nats": -0.01
+    }
+  },
+  "capacity": {
+    "all_runs_actual_params_match_expected": true,
+    "arms": {
+      "modern_muon_control": {
+        "delta_vs_dense_params": -362137,
+        "delta_vs_dense_pct": -0.5712914682731994,
+        "expected_params": 63027047
+      },
+      "ttt_2l": {
+        "delta_vs_dense_params": -366721,
+        "delta_vs_dense_pct": -0.5785229858772121,
+        "expected_params": 63022463
+      },
+      "ttt_4l": {
+        "delta_vs_dense_params": -371305,
+        "delta_vs_dense_pct": -0.5857545034812248,
+        "expected_params": 63017879
+      }
+    },
+    "baseline_params": 63389184,
+    "criterion": "Fail-closed: every arm's expected_params must equal its exact CPU-verified parameter count (control 8L/768/12H/ff2048 = 63,027,047; ttt_2l layers 0,4 ff=1721 = 63,022,463 = -4,584 / -0.007273% vs control; ttt_4l layers 0,2,4,6 ff=1394 = 63,017,879 = -9,168 / -0.014546% vs control; per-layer TTT addition 3,011,340 = 5*768*768 + 768*12+12 + 768 + 4*768 + 12*64*64; each SwiGLU ff unit = 24*768 = 18,432 params). Every run's actual eval.json/run.json/checkpoint params must equal expected_params exactly and lie within the frozen 1.0% capacity tolerance of dense reference baseline_params=63,389,184 (control is -0.571291%, ttt_2l -0.578523%, ttt_4l -0.585755% from dense); paired deltas vs control are reported, not tuning gates. No tolerance loosening; no ff tuning beyond the nearest valid integer ff matching total params to control.",
+    "tolerance_pct": 1.0
+  },
+  "commits": {
+    "note": "receipt commit, merge commit and storage ledger commit are recorded in docs/STORAGE_2026-12-29.md; a file cannot embed its own commit hash",
+    "package_branch": "research/modern-ttt-screen",
+    "package_head_before_finalization": "9adc46aa16",
+    "results_doc_commit": "a20f574bbf044e54acc822bf0a5cfb6ff3d81287"
+  },
+  "conditions": {
+    "all_3_runs_valid": true,
+    "candidate_selected": false,
+    "config_valid": true,
+    "ttt_2l_passed": false,
+    "ttt_4l_passed": false
+  },
+  "config": {
+    "files": {
+      "docs/MODERN_TTT_SCREEN_PREREG.md": {
+        "bytes_lf": 31117,
+        "sha256_lf": "2259f8b3e1b561cdb4386d001db05ac563be41b685d088768a17bc517224b8c8"
+      },
+      "docs/MODERN_TTT_SCREEN_RESULTS.md": {
+        "bytes_lf": 8816,
+        "sha256_lf": "1c6373840fc371e2ab4e5185e3c6c378467b06ac9d422acb8e662a3b0e812d12"
+      },
+      "research/modern_ttt_aggregate.py": {
+        "bytes_lf": 40103,
+        "sha256_lf": "9ec7b683af8b3afe7e1b2163363c3a8647ba21525eb3bb8953690247021ac513"
+      },
+      "research/modern_ttt_config.json": {
+        "bytes_lf": 12399,
+        "sha256_canonical": "3d4c28225cf97892d73f77b1757b7f389e44bdd21f423fc4d0f2c3936f3df8c4",
+        "sha256_lf": "a53d95c79376abad5ade93d7b9ab2c99ef79f34a03132aff7ff8d53b6e02d309"
+      },
+      "research/modern_ttt_confirm_ttt_2l_config.json": {
+        "bytes_lf": 30146,
+        "sha256_canonical": "1987c97667a35397dfd4104a1152d943001ed34a57728dafc11b8e716b827cce",
+        "sha256_lf": "f6f8642a81978ef0a366603f9d24767282382da4114277d263186f1d279a0a18"
+      },
+      "research/modern_ttt_confirm_ttt_4l_config.json": {
+        "bytes_lf": 30302,
+        "sha256_canonical": "120099dfb380375a69afe5e7b35d3b3aa5250f7b35401b6ad2426bf324f234af",
+        "sha256_lf": "05159fdd71f862995ac98ec96c7d655297d8c2515bd3344fe60aab143034c4a2"
+      },
+      "research/modern_ttt_runner.py": {
+        "bytes_lf": 73564,
+        "sha256_lf": "a2bc9df51782bbc6021e624be9a60c69a85e01b4476d51023f1508f846c9cc37"
+      },
+      "research/modern_ttt_schema.py": {
+        "bytes_lf": 134675,
+        "sha256_lf": "7b326733e51a3db068c17a61ce60db95fd3915c2df9cd4267fa9690325d2551d"
+      },
+      "research/modern_ttt_screen_config.json": {
+        "bytes_lf": 37828,
+        "sha256_canonical": "c27e4d2013e8c4c9a7582857bd9424f9a3cd2594078285785a31c381c6b50484",
+        "sha256_lf": "f01e175cdbb2dd085ad073115a3f4642a3b528a4648597ab96a12ae74848f1fc"
+      },
+      "research/modern_ttt_seed_scan.json": {
+        "bytes_lf": 9800,
+        "sha256_lf": "804cf774235eaec126dc07e49a1efa3c3fb928817befc3a4af2ca2c235e9bfd9"
+      },
+      "research/modern_ttt_watch.py": {
+        "bytes_lf": 100547,
+        "sha256_lf": "c9e0f0780ca4cdd8ec80a8e4b8b887ba1ff440a7d21123263d032300abcacf73"
+      }
+    },
+    "package_head_commit": "9adc46aa16",
+    "prereg": {
+      "bytes_lf": 31117,
+      "path": "docs/MODERN_TTT_SCREEN_PREREG.md",
+      "sha256_lf": "2259f8b3e1b561cdb4386d001db05ac563be41b685d088768a17bc517224b8c8"
+    },
+    "screen_config_canonical_sha256": "c27e4d2013e8c4c9a7582857bd9424f9a3cd2594078285785a31c381c6b50484",
+    "screen_config_sha256": "f01e175cdbb2dd085ad073115a3f4642a3b528a4648597ab96a12ae74848f1fc",
+    "screen_config_sha256_lf": "f01e175cdbb2dd085ad073115a3f4642a3b528a4648597ab96a12ae74848f1fc",
+    "source_commit_in_run_meta": "1e6f424f6c53ebfe8ad342ac0e8811ab1b1a200e",
+    "source_manifest_sha256": "f3a81d66be3193607b2991ed0d153be4a8e17dbe1a0782ecf7e3291ba3678efe"
+  },
+  "confirmation_status": {
+    "confirmation_artifacts_present": false,
+    "confirmation_seeds_unused": [
+      20270402,
+      20270403,
+      20270404
+    ],
+    "launched": false,
+    "must_not_launch": true,
+    "pre_frozen_configs": {
+      "ttt_2l": {
+        "path": "research/modern_ttt_confirm_ttt_2l_config.json",
+        "phase": "confirmation",
+        "run": false,
+        "seeds": [
+          20270402,
+          20270403,
+          20270404
+        ],
+        "sha256_canonical": "1987c97667a35397dfd4104a1152d943001ed34a57728dafc11b8e716b827cce",
+        "sha256_lf": "f6f8642a81978ef0a366603f9d24767282382da4114277d263186f1d279a0a18"
+      },
+      "ttt_4l": {
+        "path": "research/modern_ttt_confirm_ttt_4l_config.json",
+        "phase": "confirmation",
+        "run": false,
+        "seeds": [
+          20270402,
+          20270403,
+          20270404
+        ],
+        "sha256_canonical": "120099dfb380375a69afe5e7b35d3b3aa5250f7b35401b6ad2426bf324f234af",
+        "sha256_lf": "05159fdd71f862995ac98ec96c7d655297d8c2515bd3344fe60aab143034c4a2"
+      }
+    },
+    "reason": "screen selected no candidate (NO-GO); both TTT arms missed the -0.01 nats gate"
+  },
+  "control_eval_loss_nats": 2.940786026418209,
+  "corpus": {
+    "bytes": 1000000000,
+    "max_id": 8191,
+    "min_id": 2,
+    "out_of_vocab": 0,
+    "sha256": "ee24177e0309033c7b5e0231e92bee9bf7b40b7ed155cbfa2453a205e70e428e",
+    "tokens": 500000000
+  },
+  "docs": {
+    "results_doc": {
+      "bytes_lf": 8816,
+      "path": "docs/MODERN_TTT_SCREEN_RESULTS.md",
+      "sha256_lf": "1c6373840fc371e2ab4e5185e3c6c378467b06ac9d422acb8e662a3b0e812d12"
+    }
+  },
+  "gate_pass": false,
+  "generated_utc": "2026-12-30T08:47:37Z",
+  "harness": "modern_ttt",
+  "local_retention": {
+    "deleted": [],
+    "retained": [
+      "modern_ttt_screen_summary.json",
+      "modern_ttt_screen_watch_done.json",
+      "modern_ttt_screen_watch.log",
+      "modern_ttt_screen_aggregate.log",
+      "modern_ttt_screen_artifacts_manifest.json",
+      "modern_ttt_screen_results.tar.gz",
+      "modern_ttt_screen_artifacts/",
+      "modern_ttt_bundle.tar",
+      "modern_ttt_bundle_sha256.txt",
+      "modern_ttt_build_meta.json",
+      "modern_ttt_build_report.md",
+      "modern_ttt_finalize_tmp/archive_stage_2026-12-29/"
+    ],
+    "root": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode"
+  },
+  "name": "modern_ttt_screen_63m_20261229",
+  "no_claim": "Single-seed screen negative only. No confirmation, release, capability, ASI/RSI or Terminal-Bench claim.",
+  "no_data_runs": [],
+  "phase": "screen",
+  "phase_key": "screen",
+  "round": "modern_ttt_screen_v1",
+  "runs": {
+    "modern_muon_control_s20270401": {
+      "arm": "modern_muon_control",
+      "bpb": 1.1023629274156928,
+      "capacity_matched": true,
+      "delta_vs_control_nats": null,
+      "eval_loss_nats": 2.940786026418209,
+      "params": 63027047,
+      "params_expected": 63027047,
+      "peak_memory_mib": 9116.0,
+      "ppl": 18.930720512170478,
+      "run_json_keys": [
+        "architecture_config",
+        "arm",
+        "baseline_params",
+        "bpb",
+        "candidate",
+        "checkpoint",
+        "cli_args",
+        "cmd",
+        "config_arm",
+        "config_canonical_sha256",
+        "config_matches_expected",
+        "config_sha256"
+      ],
+      "seed": 20270401,
+      "seen": 400031744,
+      "step": 3052,
+      "tok_s": 165043.21478669855,
+      "train_wall_seconds": 2423.8,
+      "valid": true
+    },
+    "ttt_2l_s20270401": {
+      "arm": "ttt_2l",
+      "bpb": 1.1025673671641634,
+      "capacity_matched": true,
+      "delta_vs_control_nats": 0.0005453862249851227,
+      "eval_loss_nats": 2.941331412643194,
+      "params": 63022463,
+      "params_expected": 63022463,
+      "peak_memory_mib": 10644.0,
+      "ppl": 18.94104788231358,
+      "run_json_keys": [
+        "architecture_config",
+        "arm",
+        "baseline_params",
+        "bpb",
+        "candidate",
+        "checkpoint",
+        "cli_args",
+        "cmd",
+        "config_arm",
+        "config_canonical_sha256",
+        "config_matches_expected",
+        "config_sha256"
+      ],
+      "seed": 20270401,
+      "seen": 400031744,
+      "step": 3052,
+      "tok_s": 112853.4837927046,
+      "train_wall_seconds": 3544.7,
+      "valid": true
+    },
+    "ttt_4l_s20270401": {
+      "arm": "ttt_4l",
+      "bpb": 1.1073699801448285,
+      "capacity_matched": true,
+      "delta_vs_control_nats": 0.013357371091842651,
+      "eval_loss_nats": 2.9541433975100517,
+      "params": 63017879,
+      "params_expected": 63017879,
+      "peak_memory_mib": 11692.0,
+      "ppl": 19.18528151913212,
+      "run_json_keys": [
+        "architecture_config",
+        "arm",
+        "baseline_params",
+        "bpb",
+        "candidate",
+        "checkpoint",
+        "cli_args",
+        "cmd",
+        "config_arm",
+        "config_canonical_sha256",
+        "config_matches_expected",
+        "config_sha256"
+      ],
+      "seed": 20270401,
+      "seen": 400031744,
+      "step": 3052,
+      "tok_s": 88949.31269873034,
+      "train_wall_seconds": 4497.3,
+      "valid": true
+    }
+  },
+  "schema": "atomzero.modern_ttt_screen_finalization_receipt.v1",
+  "seeds": [
+    20270401
+  ],
+  "selected_arm": null,
+  "selected_candidate": null,
+  "selection_reason": "neither ttt_2l nor ttt_4l reached the -0.01 nats screen threshold versus control",
+  "thresholds": {
+    "abs_eval_loss_diff_candidates_nats": 0.012811984866857529,
+    "baseline_dense_params": 63389184,
+    "capacity_tolerance_pct": 1.0,
+    "float_tolerance_nats": 1e-12,
+    "practical_tie_threshold_nats": 0.005,
+    "screen_threshold_nats": -0.01
+  },
+  "tie_break_applied": false,
+  "verdict": "NO-GO",
+  "verification": {
+    "artifacts": {
+      "modern_ttt_build_meta.json": {
+        "bytes": 42926,
+        "sha256": "292ecec5e67fefd44876a6a53d8bc2e950d4250626b0326d25673ce86923f2d5"
+      },
+      "modern_ttt_build_report.md": {
+        "bytes": 12495,
+        "sha256": "15ba349e4eae395b97df0ed6d1ff6e8b08b4a7ab4b5dbdf1d7d41e289b758eee"
+      },
+      "modern_ttt_bundle.tar": {
+        "bytes": 418043,
+        "sha256": "55f1aae9322a33d48689ec892569662123f4af3e54fc551e45ea51b93b130fb0"
+      },
+      "modern_ttt_bundle_sha256.txt": {
+        "bytes": 184,
+        "sha256": "36704493e026777f1e1cad75697d313fb0c7924cac677afc1f0e10c4d78b6ea5"
+      },
+      "modern_ttt_screen_aggregate.log": {
+        "bytes": 2287,
+        "sha256": "7ce2c5d30dae88cc87f064d0d9dbeef20e269283fa171308a78bc5f6e6fc7305"
+      },
+      "modern_ttt_screen_artifacts_manifest.json": {
+        "bytes": 9637,
+        "sha256": "3d728cb16c4abe7c2d0cfb3fd30c56f9ac155ec1da22d1c752a99b281674e0ba"
+      },
+      "modern_ttt_screen_results.tar.gz": {
+        "bytes": 1473715066,
+        "sha256": "d59dd5258f09357aecc8bb921bea656d8623073dffddc876ba54ffce29e41c62"
+      },
+      "modern_ttt_screen_summary.json": {
+        "bytes": 65668,
+        "sha256": "85a94d0f0a7e9773599e27290c8fca35fb30b758b86741da58227e0b5fa9d312"
+      },
+      "modern_ttt_screen_watch.log": {
+        "bytes": 43525,
+        "sha256": "27268c88ec107520a326123fbb0327191d7577d2d119f5716b81eca59c25be2a"
+      },
+      "modern_ttt_screen_watch_done.json": {
+        "bytes": 10558,
+        "sha256": "04a46b62508d980ba40eeb15e863f15d33cc2b8fe0dddd4c7f309c11a21e22e3"
+      }
+    },
+    "final_validation_problems": [],
+    "local_checks_failed": 0,
+    "local_checks_total": 68,
+    "local_ok": true,
+    "local_verify_json": {
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_ttt_finalize_tmp\\verify_local.json",
+      "sha256": "f8ab42410b57733b9cfa59d314864f7db8ad67f0cafe26e47a8cc7831a20b928"
+    },
+    "local_verify_script": {
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_ttt_finalize_tmp\\verify_local.py",
+      "sha256": "2874cf993195f5834c0c553206a86aa64b539a5f3ae35392b0dcc70e40079d1b"
+    },
+    "manifest_bytes_verified": 1590495831,
+    "manifest_files_verified": 33,
+    "remote_verify": {
+      "ok": true,
+      "roots": [
+        {
+          "bytes": 810878,
+          "dirs": 0,
+          "extra": [],
+          "files": 18,
+          "local_bytes": 810878,
+          "local_dirs": 0,
+          "local_files": 18,
+          "missing": [],
+          "ok": true,
+          "remote_root": "/atomzero-archive/2026-12-29/modernttt_screen_result_meta",
+          "sha256_mismatches": [],
+          "size_mismatches": []
+        },
+        {
+          "bytes": 1590495831,
+          "dirs": 9,
+          "extra": [],
+          "files": 33,
+          "local_bytes": 1590495831,
+          "local_dirs": 9,
+          "local_files": 33,
+          "missing": [],
+          "ok": true,
+          "remote_root": "/atomzero-archive/2026-12-29/modernttt_screen_artifacts",
+          "sha256_mismatches": [],
+          "size_mismatches": []
+        }
+      ],
+      "script": {
+        "bytes": 8877,
+        "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\modern_ttt_finalize_tmp\\verify_remote_modern_ttt_archive_par.py",
+        "sha256": "f0f90b2ec76f682bc2b552d55b9f6736afe8e784b619926b0efc1c0beac3441d"
+      },
+      "total_bytes": 1591306709,
+      "total_dirs": 9,
+      "total_files": 51,
+      "ts": "2026-12-30T08:46:18Z"
+    },
+    "summary_integrity_ok": true
+  },
+  "warnings": [
+    "Single-seed screen only; NO-GO selects no candidate and no confirmation was run.",
+    "lium rm attempt 1 returned rc=1 with a Traceback after removing the pod; pod absence was verified independently via read-only lium ps --json (pod_removed_verified=true).",
+    "local_verify.py and the finalization subagent runs hit OpenCode Go billing limit; finalization was executed directly by the main agent with the same verification checks.",
+    "The earlier dense-stack TTT confirmation PASS is a different stack and is not evidence for this Modern+TTT residual stack.",
+    "Initial Storage Box remote verification reported ok=false only because archive_to_storage nests the stage leaf directory under --remote-root; every file size and SHA-256 already matched (size_mismatches=[], sha256_mismatches=[]). The verifier was corrected to normalize that single wrapper directory and rerun; the final remote_verify.json is the authoritative result.",
+    "TTT finalization completed 2026-12-30 08:5xZ; the only active pod at that time was atomzero-scale126m-s2-126m, which did not touch TTT artifacts or pods."
+  ],
+  "watch": {
+    "aggregate_rc": 0,
+    "checkpoint_validation_passed": true,
+    "download_ok_utc": "2026-12-29T22:48:05Z",
+    "downloaded_bytes": 1473715066,
+    "extracted_bytes": 1590495831,
+    "extracted_files": 33,
+    "extracted_utc": "2026-12-29T22:48:34Z",
+    "pod": "atomzero-modernttt",
+    "pod_huid": "noble-eagle-b6",
+    "pod_id": "582505dc-96b5-431c-9b2e-b898e47a6b12",
+    "pod_ip": "105.30.48.146",
+    "pod_removed_attempted": true,
+    "pod_removed_utc": "2026-12-29T22:48:47Z",
+    "pod_removed_verified": true,
+    "recovered_local": false,
+    "rm_attempt_output_note": "lium rm returned rc=1 after removing the pod (reported Traceback); absence then verified via read-only lium ps --json",
+    "started_utc": "2026-12-29T19:15:19Z",
+    "training_evidence_validation_passed": true,
+    "training_finished_utc": "2026-12-29T22:18:22Z"
+  }
+}

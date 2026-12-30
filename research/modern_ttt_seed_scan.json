@@ -1,0 +1,120 @@
+{
+  "collision_detail": "Fail-closed 2026-12-29 scan for requested block 20270320-20270323 found no active trainer run with these seeds in the main repo, temp artifacts or git history, but 20270320 is not clean: the frozen scale_protocol_wt package lists it in requested_seeds/fresh_seeds/umbrella seeds (and its runner/builder accept seed 20270320), and 20270321-20270323 lie inside scale_protocol_wt spare_fallback_seeds 20270320-20270331 (declared spare/unallocated in SCALE_PROTOCOL_PREREG.md section 5) while the contiguous requested block overlaps the scale protocol allocated_seed_block [20270317, 20270331] and the planned EMA block 20270324-20270327 and stack block 20270328-20270330. Per the fail-closed rule the package therefore does NOT freeze 20270320-20270323; it shifts to the next contiguous 4-seed block outside every existing/planned allocation: screen 20270401, paired confirmation 20270402-20270404. A fresh scan for 20270401-20270404 found zero operational references (0 main repo hits, 0 worktree hits, 0 temp top-level/artifact hits, 0 git-history commits across all refs). No current active confirmation (all use seeds <= 20270316 or earlier disjoint blocks) overlaps.",
+  "collisions_found": [
+    "20270320 is claimed as a fresh/requested seed by scale_protocol_wt metadata: research/scale_protocol_schema.py SEED_SCAN requested_seeds/fresh_seeds include 20270320, research/scale_protocol_config.json seeds/seed_scan include 20270320, research/scale_protocol_seed_scan.json requested_seeds/fresh_seeds include 20270320, and scale_protocol_runner.py/_build allow seed 20270320.",
+    "20270321-20270323 appear in scale_protocol_wt spare_fallback_seeds/spare_seeds (20270320-20270331); SCALE_PROTOCOL_PREREG.md section 5 says the spare block is unallocated, but scale_protocol_wt's machine-readable fresh_seeds/requested_seeds already include 20270320 and tied_future_head_archive/config_sweep_2 docs describe scale_protocol_wt as using 20270317-20270320.",
+    "Descriptive fallback/prose mentions of 20270320 in main repo: research/qk_conv_{screen,confirm_qk,confirm_qkv,config}.json and qk_conv_schema.py fallback_rule '>= 20270320'; docs/DEPTH_MIX_SCREEN_RESULTS.md lists 'scale-protocol 20270317-20270320'. Git history -S finds only package/fallback commits (20270320: 82f28fae, 8cc04f11, 9cdfc270, 7414223b, f37e129c, 334539e4; 20270321-23: f37e129c), no operational run."
+  ],
+  "commands": [
+    "rg --hidden --no-ignore --max-filesize 5M -n -o --no-heading '202703(20|21|22|23)' <main_repo> -g '*.json' -g '*.md' -g '*.txt' -g '*.py' -g '*.ps1' -g '*.log' -g '*.sh' -g '*.yml' -g '*.yaml' -g '*.jsonl' -g '*.csv' -g '*.tsv' -g '*.toml' -g '*.cfg' -g '*.ini' -g '*.html' -g '*.xml' -g '*.rst' -g '*.patch' -g '*.diff' -g '*.js' -g '*.ts' -g '*.psm1' -g '!.git/**'",
+    "rg --hidden --no-ignore --max-filesize 5M -n -o --no-heading '202703(20|21|22|23)' <all 72 *_wt roots> <same globs>",
+    "rg --hidden --no-ignore --max-filesize 5M -n -o --no-heading '202703(20|21|22|23)' '%TEMP%/opencode' <same globs> -g '!modern_ttt_wt/**' -g '!modern_ttt_build_tmp/**' -g '!**/.git/**' -g '!**/__pycache__/**' -g '!**/*_wt/**'",
+    "rg ... '2027040[1-4]' <main_repo> <all worktrees> '%TEMP%/opencode' (excluding own worktree/build temp)",
+    "git -C <main_repo> log --all --oneline -S 20270320 (also 20270321, 20270322, 20270323, 20270331, 20270401..20270404)",
+    "git -C <main_repo> log --all --oneline --grep=20270320 (also 21..23)"
+  ],
+  "conclusion": "Fail-closed shift: requested 20270320-20270323 rejected; selected 20270401 (screen), 20270402-20270404 (paired confirmation). Legitimate under SCALE_PROTOCOL_PREREG.md section 5 because the spare block is declared unallocated, but fail-closed because scale_protocol_wt machine metadata claims 20270320 in fresh_seeds/requested_seeds and the contiguous block overlaps the declared scale allocated_seed_block [20270317,20270331]; shifting outside all allocations satisfies zero prior operational use and zero fixture collisions.",
+  "downstream_fixture_references": "No existing config/result/test fixture assigns 20270401-20270404 to any run. This package's own tests/fixtures use these selected seeds and the requested-rejected seeds only as documented provenance/negative checks; no other package references the selected block.",
+  "fallback_rule": "Fail-closed: request 20270320-20270323 was rejected because 20270320 is part of scale_protocol_wt requested/fresh seeds and the contiguous block overlaps the declared scale allocated block/planned EMA and stack blocks; the frozen replacement block 20270401-20270404 is the next contiguous 4-seed block after the highest planned/allocated block boundary 20270331 and had zero prior hits. If any prior config, result, fixture, worktree or git-history reference had assigned 20270401-20270404 to another run, the package would stop and shift again before freezing.",
+  "method": "2026-12-29 independent fail-closed seed scan: ripgrep --hidden --no-ignore --max-filesize 5M across 15 text globs over (a) main repo tracked+untracked files, (b) all 72 registered/unregistered %TEMP%/opencode/*_wt worktrees, (c) recursive %TEMP%/opencode artifacts/docs/scripts/json/logs excluding only this worktree/build temp/.git/__pycache__, plus (d) git log --all --oneline -S for each seed and git grep/log --all. Exact requested regex 202703(20|21|22|23): main repo 6 descriptive fallback/prose lines in 6 files; worktrees 206 lines in 42 files (scale_protocol_wt configs/schema/receipt seed metadata, config_sweep_2_wt/tied_future_head_archive/peri_norm_wt/qk_conv_wt fallback prose, depth_mix results); temp 18,427 lines across 2,213 files, all copies/metadata/fallback prose of those packages; git history only the package commits listed (no operational use). Exact shifted block regex 2027040[1-4]: 0 hits in main repo, 0 in worktrees, 0 in temp top-level/artifacts, 0 git --all -S commits. Raw receipts: %TEMP%/opencode/modern_ttt_build_tmp/seed_scan_receipt.json.",
+  "requested_seeds": {
+    "confirmation": [
+      20270321,
+      20270322,
+      20270323
+    ],
+    "screen": 20270320
+  },
+  "reserved_seeds_avoided": [
+    "20261226-20261232",
+    "20270101-20270107",
+    "20270108-20270110",
+    "20270115-20270118",
+    "20270123-20270126",
+    "20270131-20270203",
+    "20270204-20270223",
+    "20270224-20270227",
+    "20270228-20270231",
+    "20270301-20270304",
+    "20270305-20270308",
+    "20270309-20270312",
+    "20270313-20270316",
+    "20270317-20270331 (scale protocol allocated block/spares; 20270320 claimed in fresh_seeds)",
+    "20270324-20270327 (planned EMA block)",
+    "20270328-20270330 (planned stack block)"
+  ],
+  "results_requested_block_20270320_20270323": {
+    "git_history_S_hits": {
+      "20270320": [
+        "82f28fae",
+        "8cc04f11",
+        "9cdfc270",
+        "7414223b",
+        "f37e129c",
+        "334539e4"
+      ],
+      "20270321": [
+        "f37e129c"
+      ],
+      "20270322": [
+        "f37e129c"
+      ],
+      "20270323": [
+        "f37e129c"
+      ],
+      "classification": "package freeze/fallback/prose commits only; no operational run config"
+    },
+    "main_repo_classification": "all descriptive: fallback_rule '>= 20270320' or prose allocation range 'scale-protocol 20270317-20270320'; no operational seed field",
+    "main_repo_files": [
+      "docs/DEPTH_MIX_SCREEN_RESULTS.md",
+      "research/qk_conv_screen_config.json",
+      "research/qk_conv_schema.py",
+      "research/qk_conv_confirm_qk_config.json",
+      "research/qk_conv_confirm_qkv_config.json",
+      "research/qk_conv_config.json"
+    ],
+    "main_repo_hits": 6,
+    "temp_hits": {
+      "classification": "audit/build copies, pytest extracted bundle copies, and seed-scan metadata/fallback prose of the same packages; no separate trainer config/result with these seeds",
+      "files": 2213,
+      "lines": 18427
+    },
+    "worktree_hits": {
+      "files": 42,
+      "lines": 206,
+      "roots": [
+        "config_sweep_2_wt",
+        "depth_mix_wt",
+        "eval_diag_wt",
+        "peri_norm_wt",
+        "qk_conv_wt",
+        "scale_protocol_wt",
+        "tied_future_head_wt"
+      ]
+    },
+    "worktree_operational_collision": "scale_protocol_wt research/scale_protocol_schema.py and all frozen scale_protocol_*config.json/scale_protocol_config.json list 20270320 in seed_scan.requested_seeds/fresh_seeds; umbrella scale_protocol_config.json seeds includes 20270320; scale_protocol_runner.py accepts any seed in SEED_SCAN['fresh_seeds'] and build_scale_protocol_bundle.py allows seed 20270320; tied_future_head_archive and config_sweep_2 docs state scale_protocol_wt actual seeds are 20270317-20270320. 20270321-20270323 appear in scale_protocol_wt spare_fallback_seeds/spare_seeds 20270320-20270331 (docs SCALE_PROTOCOL_PREREG.md section 5 calls the spare block unallocated)."
+  },
+  "results_selected_block_20270401_20270404": {
+    "git_history_S_hits": 0,
+    "git_history_grep_hits": 0,
+    "main_repo_hits": 0,
+    "overlaps_with_planned_blocks": "none: selected block is after scale allocated_seed_block end 20270331, planned EMA block 20270324-20270327, planned stack block 20270328-20270330, and all active confirmation seeds <= 20270316",
+    "temp_top_level_artifact_hits": 0,
+    "worktree_hits": 0
+  },
+  "scan_date": "2026-12-29",
+  "scan_roots": {
+    "main_repo": "C:/Users/biris/Desktop/opencode/ai gelistir/atom-zero-clean",
+    "temp_recursive": "%TEMP%/opencode excluding .git/__pycache__/modern_ttt_wt/modern_ttt_build_tmp",
+    "worktrees": "72 %TEMP%/opencode/*_wt roots (excluding this modern_ttt_wt worktree and build temp)"
+  },
+  "schema": "atomzero.modern_ttt.seed_scan.v1",
+  "selected_seeds": {
+    "confirmation": [
+      20270402,
+      20270403,
+      20270404
+    ],
+    "screen": 20270401
+  }
+}
