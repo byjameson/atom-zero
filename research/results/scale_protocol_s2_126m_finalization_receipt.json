@@ -1,0 +1,219 @@
+{
+  "aggregate": {
+    "paired_parity": false,
+    "path": "result_meta/aggregate_s2_126m.json",
+    "problems": [],
+    "rerun_path": "result_meta/aggregate_s2_126m_rerun.json",
+    "rerun_sha256": null,
+    "result": "PASS",
+    "sha256": "cf1a7f5790d23e1ed486c7e8c6ea7553adb7641f83244f68250ab7fe33744ac1"
+  },
+  "archive": {
+    "archive_date_utc": "2026-12-30",
+    "archive_ok_utc": "2026-12-30T17:48:22Z",
+    "note": "Final refresh pass (PASS2_FINAL_REFRESH) re-archives this receipt and final metadata; final remote verification is recorded in finalize root remote_verify_pass2.json.",
+    "passes": [
+      {
+        "end": "2026-12-30T17:48:22Z",
+        "label": "PASS1_INITIAL",
+        "ok": true,
+        "rc": 0,
+        "reports": [
+          {
+            "bytes": 474973,
+            "files": 11,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_s2_126m_finalize\\archive_stage_2026-12-30\\artifacts"
+          },
+          {
+            "bytes": 840685,
+            "files": 25,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_s2_126m_finalize\\archive_stage_2026-12-30\\result_meta"
+          }
+        ],
+        "start": "2026-12-30T17:47:50Z"
+      }
+    ],
+    "probe_initial": {
+      "archive_root_exists": true,
+      "parent": "/atomzero-archive/2026-12-30",
+      "parent_entries": [
+        "ema_confirmation_ema_0p995_artifacts",
+        "ema_confirmation_ema_0p995_result_meta",
+        "ema_screen_artifacts",
+        "ema_screen_result_meta",
+        "jepa21_artifacts",
+        "jepa21_result_meta",
+        "scale_protocol_s2_63m"
+      ],
+      "read_only": true,
+      "remote_root": "/atomzero-archive/2026-12-30/scale_protocol_s2_126m",
+      "target_exists": false,
+      "target_name_in_parent": false,
+      "ts": "2026-12-30T17:47:39Z"
+    },
+    "remote_root": "/atomzero-archive/2026-12-30/scale_protocol_s2_126m",
+    "verify_pass1": {
+      "bytes": 1315658,
+      "dirs": 4,
+      "files": 36,
+      "ok": true,
+      "sha256_mismatches": []
+    }
+  },
+  "artifacts": {
+    "bytes": 474973,
+    "files": 11,
+    "path": "result_meta/scale_protocol_s2_126m_artifacts_manifest.json",
+    "sha256": "0d53bcfdb3d5c75b93906e0e50d908883c42a7f0bde821f0e11bebb29c428e29"
+  },
+  "checkpoint": {
+    "incident": "Watcher scp relative-path bug failed checkpoint download after completion; pod removed 2026-12-30T17:00:30Z. Metric PASS from retained frozen eval.json; recovery rerun separate/in progress.",
+    "original_bytes": 1159346640,
+    "original_seen": 2531917824,
+    "original_sha256": "2cadaca16e81775f111a05813fcd7c704f91b9ac98cd86c3385577b29f40eb06",
+    "original_step": 19317,
+    "original_weights_present": false,
+    "recovery_pod": {
+      "huid": "noble-comet-92",
+      "launched_utc": "2026-12-30T17:39Z",
+      "name": "atomzero-scale126m-s2-126m",
+      "pod_id": "1c1acbe7-2c6e-4ef0-94c4-df76b6ee6d1d",
+      "status_at_finalization": "recovery watcher active; not part of this PASS evidence"
+    }
+  },
+  "control_metrics": {
+    "co_primary_loss": 2.8336922079324722,
+    "elapsed_s": 15428.88,
+    "params": 63027047,
+    "peak_gpu_mib": 9108.0,
+    "primary_bpb": 0.7924339488133093,
+    "primary_loss": 1.9071544044030209
+  },
+  "docs": {
+    "receipt_json_path": "research/results/scale_protocol_s2_126m_finalization_receipt.json",
+    "results_md": {
+      "bytes": 5799,
+      "lf_sha256": "0725bdb0152b1375707ad3015f5a01a8c4c34b34e03eda47deb1bda627fb644c",
+      "path": "docs/SCALE_PROTOCOL_S2_126M_RESULTS.md"
+    }
+  },
+  "frozen_hashes": {
+    "bundle_pins": {
+      "path": "result_meta/scale_protocol_bundle_pins.json",
+      "sha256": "77ff0255be5cfcb36a3d826f18281de41fc0bc9a4d19ee1b5e24d55d7b45fbc5"
+    },
+    "bundle_tar": {
+      "path": "result_meta/scale_protocol_bundle.tar",
+      "sha256": "13b3766342db6407fcd16a6de42b0ee22d0af2718d5cc64756393a2f8a29da55"
+    },
+    "eval_manifest": {
+      "bytes": 12488,
+      "path": "research/scale_protocol_eval_manifest.json",
+      "sha256": "70f6cc99860d11aeeb28ac08a46979f8c196a466dad77f8b7dc5025c56d860b6"
+    },
+    "prereg": {
+      "bytes": 53117,
+      "path": "SCALE_PROTOCOL_PREREG.md",
+      "sha256": "e2cfd50e46ad83a0b808e8f7c7b87907dbda83ba6c4c2a13381a4d27b2fe10a4"
+    },
+    "s2_126m_config": {
+      "bytes": 16770,
+      "path": "research/scale_protocol_s2_126m_config.json",
+      "raw_lf_sha256": "708d49d387196512c43d5e40f1fff39a0834c3b24aa05c39011be5cbf6454856"
+    },
+    "source_manifest": {
+      "path": "result_meta/scale_protocol_s2_126m_source_manifest.json",
+      "sha256": "41247e7f5d8ab55e0b6820603712ebdf1d3710fc732018d32c19c93351f7c2f2"
+    }
+  },
+  "gate": {
+    "boundary_tolerance": 1e-12,
+    "candidate_finite": true,
+    "candidate_loss": 1.8066976971458644,
+    "candidate_valid": true,
+    "control_finite": true,
+    "control_loss": 1.9071544044030209,
+    "control_valid": true,
+    "delta": -0.1004567072571565,
+    "gate": "paired_scale_screen",
+    "max_delta_nats": -0.05,
+    "metric": "fresh_macro_nll",
+    "reason": "delta=-0.100456707257 <= -0.05 + 1e-12 ",
+    "status": "PASS",
+    "threshold_met": true
+  },
+  "generated_utc": "2026-12-30T17:47:17Z",
+  "metrics": {
+    "co_primary_bpb": 1.0252553268261997,
+    "co_primary_loss": 2.7350852098315954,
+    "elapsed_s": 29765.1,
+    "fresh_domain_losses": {
+      "code": 0.8553323573432863,
+      "fineweb_edu": 2.753569521009922,
+      "math": 0.9948590034618974,
+      "smoltalk": 1.5611045584082603,
+      "ultrachat": 1.973494166508317,
+      "wikitext": 2.701826576143503
+    },
+    "params": 126603827,
+    "peak_gpu_mib": 14352.0,
+    "primary_bpb": 0.7495858879641272,
+    "primary_loss": 1.8066976971458644,
+    "steps_completed": 19317,
+    "tokens_seen": 2531917824
+  },
+  "name": "scale_protocol_s2_126m_20261230",
+  "no_claim": "Single-seed 63M->126M paired scale-protocol PASS; no capability/ASI/RSI or release claim; S4 handoff requires verified recovered checkpoint because original weights were lost by watcher bug.",
+  "phase": "s2",
+  "phase_key": "s2_126m",
+  "round": "scale_protocol_126m_v1",
+  "run_id": "scale_protocol_s2_126m_20261230",
+  "schema": "scale_protocol_s2_126m_finalization_receipt_v1",
+  "seed": 20270317,
+  "status": "FINALIZED",
+  "verdict": "PASS",
+  "verification": {
+    "checks_failed": 0,
+    "checks_passed": 47,
+    "checks_total": 47,
+    "discrepancies": [],
+    "independent_reimplementation": true,
+    "no_tuning_on_frozen_eval": true,
+    "path": "result_meta/scale_protocol_s2_126m_verification.json",
+    "sha256": "ee5b701f0122d0be2955829925dd68f148213ed57ee9f2fbb3f087aff175da13"
+  },
+  "warnings": [
+    "Original final slim checkpoint (1,159,346,640 B, sha256 2cadaca1...) was lost after completion by the old watcher scp relative-path bug; original PASS is based on retained frozen eval.json and checkpoint_meta.json.",
+    "Recovery rerun (pod 1c1acbe7-2c6e-4ef0-94c4-df76b6ee6d1d) was launched 2026-12-30T17:39Z and is separate from this finalization; no recovered checkpoint claim is made here. Verify recovery PASS + checkpoint SHA before S4 handoff.",
+    "S3 optional skipped per prereg budget path; S4 conditional on verified recovered checkpoint.",
+    "Single seed 20270317; paired scale gate only, no capability/ASI/RSI or release claim."
+  ],
+  "watch": {
+    "failed_path": "result_meta/s2_126m_watch_failed.json",
+    "failed_sha256": "fcb3804ad8ab3c57fac1bfaa550f0c38995b433eb2e3a470c58e890d6a3ce0d2",
+    "lium_ps_absent": true,
+    "monitor": {
+      "corpus_verified": true,
+      "last_loss": 2.2178,
+      "last_step": 19317,
+      "min_tok_s": 64753.8,
+      "peak_tok_s": 86206.6,
+      "polls": 875,
+      "ridge_checks": [
+        {
+          "corpus_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+          "corpus_verified": true,
+          "free_disk_gb": 80.99
+        }
+      ],
+      "ssh_errors": 0,
+      "states_seen": [
+        "downloading",
+        "training",
+        "complete"
+      ]
+    },
+    "pod_removed_verified": true,
+    "reason": "checkpoint_download_verify_failed"
+  }
+}
