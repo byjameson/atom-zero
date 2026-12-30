@@ -1,0 +1,314 @@
+{
+  "aggregate": {
+    "gate": null,
+    "note": "63M control validated; paired gate computed when 126M artifact is archived under same out-dir",
+    "path": "result_meta/aggregate_s2_63m.json",
+    "problems": [],
+    "rerun_parity": true,
+    "rerun_path": "result_meta/aggregate_s2_63m_rerun.json",
+    "rerun_sha256": "a280fdae053ccfe8cbf89971e06748767fc046e00967daae02ed4cb53d79cf3a",
+    "result": "PHASE_VALID_PENDING_PAIR",
+    "sha256": "a5d81af33d9a516d4ef4e22fa15de0c9c361958e2835621985944b5ee17c2046"
+  },
+  "archive": {
+    "archive_date_utc": "2026-12-30",
+    "archive_ok_utc": "2026-12-30T11:55:14Z",
+    "expected_final": {
+      "expected_bytes": 1976242,
+      "expected_dirs": 6,
+      "expected_files": 55,
+      "extra_dirs_expected": [],
+      "extra_expected": [],
+      "missing_dirs_expected": [],
+      "missing_expected": [],
+      "ok_expected": true,
+      "remote_root": "/atomzero-archive/2026-12-30/scale_protocol_s2_63m",
+      "sha256_mismatches_expected": [],
+      "size_mismatches_expected": []
+    },
+    "log": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_s2_63m_finalize\\archive_scale_protocol_s2_63m_2026-12-30.log",
+    "passes": [
+      {
+        "end": "2026-12-30T11:55:14Z",
+        "label": "PASS1_INITIAL",
+        "ok": true,
+        "rc": 0,
+        "reports": [
+          {
+            "bytes": 477125,
+            "files": 11,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_s2_63m_finalize\\archive_stage_2026-12-30\\artifacts"
+          },
+          {
+            "bytes": 1483609,
+            "files": 42,
+            "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_s2_63m_finalize\\archive_stage_2026-12-30\\result_meta"
+          }
+        ],
+        "start": "2026-12-30T11:54:26Z"
+      }
+    ],
+    "probe_initial": {
+      "archive_root_exists": true,
+      "parent": "/atomzero-archive/2026-12-30",
+      "parent_entries": [
+        "ema_confirmation_ema_0p995_artifacts",
+        "ema_confirmation_ema_0p995_result_meta",
+        "ema_screen_artifacts",
+        "ema_screen_result_meta",
+        "jepa21_artifacts",
+        "jepa21_result_meta"
+      ],
+      "read_only": true,
+      "remote_root": "/atomzero-archive/2026-12-30/scale_protocol_s2_63m",
+      "target_exists": false,
+      "target_name_in_parent": false,
+      "ts": "2026-12-30T11:54:23Z"
+    },
+    "remote_root": "/atomzero-archive/2026-12-30/scale_protocol_s2_63m",
+    "verify_log": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\scale_s2_63m_finalize\\archive_scale_protocol_s2_63m_2026-12-30_verify.log"
+  },
+  "artifacts": {
+    "bytes": 477125,
+    "files": 11,
+    "manifest": {
+      "files": [
+        {
+          "bytes": 5095,
+          "path": "artifacts/artifacts/preflight_s2_63m.json",
+          "sha256": "52a3167dbbca16eff4db2557e0cbe7ded8e4cad4a4cf8217ac6c588f528e9319"
+        },
+        {
+          "bytes": 1750,
+          "path": "artifacts/artifacts/s2_63m/checkpoint_meta.json",
+          "sha256": "10feecef8ea2c36d338e6d4f648261e19f7aeb546546d5778c15c040732ccae1"
+        },
+        {
+          "bytes": 9618,
+          "path": "artifacts/artifacts/s2_63m/eval.json",
+          "sha256": "81d5608f9274df36a4e455ba9e4377803de3195057beb715ecd6b161509f0e1e"
+        },
+        {
+          "bytes": 9619,
+          "path": "artifacts/artifacts/s2_63m/eval.out",
+          "sha256": "8fe45d9271f6955a8aebfc06405429355ef4d59b8c1b722c0cb72fb245a89eb3"
+        },
+        {
+          "bytes": 6799,
+          "path": "artifacts/artifacts/s2_63m/run.json",
+          "sha256": "16aa87d8a4b43154ed524942458a495524b1a73ff78a24882f4846ae6caf684d"
+        },
+        {
+          "bytes": 2437,
+          "path": "artifacts/artifacts/s2_63m/sampler_batch32xaccum8_nocheckpoint.json",
+          "sha256": "85b9bba5fe40c8d8ff88f084e343cdb56d8413808e5e8af5bd8d82cfd43393ed"
+        },
+        {
+          "bytes": 4805,
+          "path": "artifacts/artifacts/s2_63m/summary.json",
+          "sha256": "12d6f35a64edc34a9bf602dc3d8ea7453af4aaaa7245ebc37864e4797328e34e"
+        },
+        {
+          "bytes": 215389,
+          "path": "artifacts/artifacts/s2_63m/train_batch32xaccum8_nocheckpoint.out",
+          "sha256": "d08a2702a4b177cd6a88f8daf3f316d4c2faf64137d428e5458ffa2f3435be46"
+        },
+        {
+          "bytes": 214228,
+          "path": "artifacts/artifacts/s2_63m/train_log.jsonl",
+          "sha256": "66a7e7d2b6232d6b49e4bc0ccd849bb6bb8570c7c23eb53d6daea9c2ee5718fb"
+        },
+        {
+          "bytes": 3704,
+          "path": "artifacts/runner.log",
+          "sha256": "4a930b15477b8ac97b62b0781915c6d507e1db4590caecb651c1a5a4eb9eba08"
+        },
+        {
+          "bytes": 3681,
+          "path": "artifacts/status_s2_63m.json",
+          "sha256": "6716af823d61f64e3b25ba00eca0b111cb298b0a484325976d2d59c004fd2ebd"
+        }
+      ],
+      "generated_utc": "2026-12-30T11:46:36Z",
+      "schema": "scale_protocol_s2_63m_artifacts_manifest_v1"
+    },
+    "path": "result_meta/scale_protocol_s2_63m_artifacts_manifest.json",
+    "sha256": "19a4994a4e8505181ba3d7584ffc77e4d2fba073777f8dc3fb8e84b24e5cf9ea"
+  },
+  "artifacts_totals": {
+    "bytes": 477125,
+    "files": 11
+  },
+  "counts_json_path": "result_meta/scale_protocol_s2_63m_counts_bytes.json",
+  "docs": {
+    "receipt_md": {
+      "bytes": 2524,
+      "path": "receipt_scale_protocol_s2_63m.md",
+      "sha256": "c5e0be60f0bcb04a6b6676ac3802bf3955eadb3bf5e4befadc171221c6e9b9ec"
+    },
+    "results_md": {
+      "bytes": 11920,
+      "lf_sha256": "ff3ea4ae5312fc3a104f0a6da824624c071a1ad995c3343529c07fccfe6ce669",
+      "path": "docs/SCALE_PROTOCOL_S2_63M_RESULTS.md",
+      "raw_sha256": "ff3ea4ae5312fc3a104f0a6da824624c071a1ad995c3343529c07fccfe6ce669"
+    }
+  },
+  "frozen_hashes": {
+    "bundle_pins": {
+      "bytes": 30239,
+      "path": "scale_protocol_bundle_pins.json",
+      "sha256": "77ff0255be5cfcb36a3d826f18281de41fc0bc9a4d19ee1b5e24d55d7b45fbc5"
+    },
+    "bundle_tar": {
+      "bytes": 556777,
+      "path": "scale_protocol_bundle.tar",
+      "sha256": "13b3766342db6407fcd16a6de42b0ee22d0af2718d5cc64756393a2f8a29da55"
+    },
+    "eval_manifest": {
+      "bytes": 12488,
+      "path": "research/scale_protocol_eval_manifest.json",
+      "sha256": "70f6cc99860d11aeeb28ac08a46979f8c196a466dad77f8b7dc5025c56d860b6"
+    },
+    "prereg": {
+      "bytes": 53117,
+      "path": "SCALE_PROTOCOL_PREREG.md",
+      "sha256": "e2cfd50e46ad83a0b808e8f7c7b87907dbda83ba6c4c2a13381a4d27b2fe10a4"
+    },
+    "s2_126m_config_raw_lf": {
+      "canonical_sha256": "517c3beed22f5c32a020d5fd262844881ddf5cd841dcf3623b6099c62c3310f9",
+      "path": "research/scale_protocol_s2_126m_config.json",
+      "raw_lf_sha256": "708d49d387196512c43d5e40f1fff39a0834c3b24aa05c39011be5cbf6454856"
+    },
+    "s2_63m_config_raw_lf": {
+      "canonical_sha256": "085283591195567b5d5557d64e773dee6a4c1be5dca1d83c165cdf3aafdd4df6",
+      "path": "research/scale_protocol_s2_63m_config.json",
+      "raw_lf_sha256": "4e61f1be362a122df5be1ec955174762e790fb55a11dcb77d386c7f7fb5d893b"
+    },
+    "s2_seed_scan": {
+      "bytes": 4933,
+      "path": "research/scale_protocol_seed_scan.json",
+      "sha256": "7d50931aef8c854f648fcc63e0a0c63040f6e52902ccaef6ecc91c8093efe4b6"
+    },
+    "source_manifest": {
+      "bytes": 4462,
+      "path": "scale_protocol_s2_63m_source_manifest.json",
+      "sha256": "41247e7f5d8ab55e0b6820603712ebdf1d3710fc732018d32c19c93351f7c2f2"
+    },
+    "umbrella_raw_lf": {
+      "canonical_sha256": "263f0d90bde269c1d6fa0a799d1353f98beb761b340dad977b6d85b3d95e266e",
+      "path": "research/scale_protocol_config.json",
+      "raw_lf_sha256": "d6be3fc2201b4eca0e600189cf9798e5ab77ed94296c1a30de9e7592606dc061"
+    }
+  },
+  "gate": {
+    "decision": null,
+    "delta_nats": null,
+    "note": "S2 63M control is VALID; this phase makes no PASS/NO-GO gate claim. Paired gate is computed when S2 126M artifact is archived under the same out-dir.",
+    "paired_phase": "s2_126m",
+    "pass_threshold_nats": -0.05,
+    "status": "PENDING",
+    "threshold_float_tolerance_nats": 1e-12,
+    "type": "paired_scale_gate"
+  },
+  "generated_utc": "2026-12-30T11:58:22Z",
+  "harness": "scale_protocol",
+  "metrics": {
+    "co_primary_bpb": 1.0622184714119178,
+    "co_primary_loss": 2.8336922079324722,
+    "elapsed_s": 15428.88,
+    "fresh_bpb_mean": 0.7924339488133093,
+    "fresh_domain_losses": {
+      "code": 0.9165064683184028,
+      "fineweb_edu": 2.859467726200819,
+      "math": 1.0845773164182901,
+      "smoltalk": 1.685332341119647,
+      "ultrachat": 2.093301299959421,
+      "wikitext": 2.8037412744015455
+    },
+    "fresh_domain_mean_loss": 1.9071544044030209,
+    "params": 63027047,
+    "peak_gpu_mib": 9108.0,
+    "primary_bpb": 0.7924339488133093,
+    "primary_loss": 1.9071544044030209,
+    "steps_completed": 19317,
+    "tokens_seen": 2531917824
+  },
+  "name": "scale_protocol_s2_63m_20261230",
+  "no_claim": "S2 63m is a single-seed scale-protocol control measurement; VALID only, paired S2 126M gate pending, no capability/ASI/release claim.",
+  "phase": "s2",
+  "phase_key": "s2_63m",
+  "receipt_json_path": "research/results/scale_protocol_s2_63m_finalization_receipt.json",
+  "result_meta": {
+    "bytes": 1499117,
+    "files": 44
+  },
+  "round": "scale_protocol_126m_v1",
+  "run_id": "scale_protocol_s2_63m_20261230",
+  "schema": "scale_protocol_s2_63m_finalization_receipt_v1",
+  "seed": 20270317,
+  "status": "FINALIZED",
+  "total": {
+    "bytes": 1976242,
+    "dirs": 6,
+    "files": 55
+  },
+  "verdict": "VALID_PENDING_PAIR",
+  "verification": {
+    "checks_failed": 0,
+    "checks_passed": 64,
+    "checks_total": 64,
+    "discrepancies": [],
+    "independent_reimplementation": true,
+    "no_tuning_on_frozen_eval": true,
+    "path": "result_meta/scale_protocol_s2_63m_verification.json",
+    "script": "verify_s2_63m_finalization.py",
+    "sha256": "819e9dff017a42a51a93a7434466451de9be44c6c82ddb1513fd3c53169ee27f"
+  },
+  "warnings": [
+    "S2 63m is the control half of the paired scale protocol; aggregate result PHASE_VALID_PENDING_PAIR, no standalone PASS/NO-GO gate decision.",
+    "Frozen watcher policy excludes final checkpoint weights (646,379,616-byte model.pt was not downloaded); checkpoint metadata and SHA are retained.",
+    "Paired S2 126M gate decision pending; finalization script only observed other pods read-only and did not launch, stop or mutate any GPU pod/watcher.",
+    "Single seed 20270317; no tuning on frozen eval; no capability/ASI/release claim."
+  ],
+  "watch": {
+    "done_path": "result_meta/s2_63m_watch_done.json",
+    "done_sha256": "b6cf703a0cff894d582c0017311a67dda53ebb34d53d772d5f4f99410f45f5cc",
+    "downloaded_bytes": 572116,
+    "downloaded_file_count": 12,
+    "finished_utc": "2026-12-30T02:58:14Z",
+    "lium_ps_absent": true,
+    "monitor": {
+      "corpus_verified": true,
+      "last_loss": 2.3182,
+      "last_step": 19317,
+      "min_tok_s": 97699.9,
+      "peak_tok_s": 167741.4,
+      "polls": 475,
+      "ridge_checks": [
+        {
+          "corpus_sha256": "76503c41d1481f5419a36ad4f1fbc4d6c9bd8f01f2a592bd61750b2a55bb7b0e",
+          "corpus_verified": true,
+          "free_disk_gb": 91.99
+        }
+      ],
+      "ssh_errors": 0,
+      "states_seen": [
+        "downloading",
+        "training",
+        "complete"
+      ]
+    },
+    "pod_removed_attempted": true,
+    "pod_removed_verified": true,
+    "rm_attempts": [
+      {
+        "attempt": 1,
+        "output": "Workspace: G\ufffdkhan \ufffdava's workspace (owner) \ufffd personal\nRemoved 1 pod(s): golden-matrix-bb\nremoved atomzero-scale126m-s2-63m \ufffd 4.4h at $0.30removed atomzero-scale126m-s2-63m \ufffd 4.4h at $0.30Traceback (most recent call last):\n  File \"C:\\Users\\biris\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packag",
+        "reason": "download_verified",
+        "returncode": 1,
+        "target": "golden-matrix-bb"
+      }
+    ],
+    "status": "complete"
+  }
+}
