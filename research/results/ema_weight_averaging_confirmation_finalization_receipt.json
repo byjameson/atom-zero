@@ -1,0 +1,1223 @@
+{
+  "schema": "ema_weight_averaging_finalization_receipt_v1",
+  "generated_at": "2026-12-30T08:52:36Z",
+  "name": "ema_weight_averaging_63m_screen_plus_confirmation_20261230",
+  "task": "EMA weight averaging (ema_0p995) 63M screen + 3-seed paired superiority confirmation",
+  "decision": {
+    "screen_verdict": "CANDIDATE_SELECTED",
+    "screen_gate_pass": true,
+    "selected_candidate": "ema_0p995",
+    "selected_arm": "ema_0p995",
+    "confirmation_verdict": "PASS",
+    "confirmation_gate_pass": true,
+    "confirmation_selected_candidate": "ema_0p995",
+    "confirmation_selected_arm": "ema_0p995",
+    "mean_delta_nats": -0.022228298087914784,
+    "per_seed_deltas_nats": [
+      -0.02234332263469696,
+      -0.019521307200193405,
+      -0.02482026442885399
+    ],
+    "screen_candidate_deltas_nats": {
+      "ema_0p995": -0.022217627614736557,
+      "ema_0p999": 0.08094561472535133
+    },
+    "threshold_nats": -0.01,
+    "float_tolerance": 1e-12,
+    "practical_tie_nats": 0.005,
+    "ema_0p999_confirmation_launched": false,
+    "no_claim": "3-seed single-corpus paired confirmation on the 63M Modern+Muon surface; not a release, capability, ASI/RSI or Terminal-Bench claim."
+  },
+  "protocol": {
+    "prereg": {
+      "path": "docs/EMA_WEIGHT_AVERAGING_SCREEN_PREREG.md",
+      "bytes_lf": 38872,
+      "sha256_lf": "6bcd2eaeec2c3b462a4637ccb8767325c922bca6c9527cba12ddc0cee690be5d",
+      "sha256_raw": "6bcd2eaeec2c3b462a4637ccb8767325c922bca6c9527cba12ddc0cee690be5d"
+    },
+    "baseline_commit": "c0cb77b25613469218684a82861445c48198a8c4",
+    "package_branch": "research/ema-screen",
+    "package_head_before_finalization": "fc30c5cd78033508f4c43d5b76e91c40e71ee7ab",
+    "ema_implementation_source_commit": "7bedf969d6d7bf2116be72b05589523d228c0ddf",
+    "screen_config": {
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_wt\\research\\ema_screen_config.json",
+      "bytes": 33890,
+      "sha256_raw": "9296626d44aacc72c40814a54588642637d1d825f141b9310c8123c62800adb2",
+      "sha256_lf": "9296626d44aacc72c40814a54588642637d1d825f141b9310c8123c62800adb2",
+      "sha256_canonical": "95cb3ee8526b850a0b41dcc9b2ffe707f2640198e5ce69da2c88ab12afacb7d4",
+      "summary_config_sha256": "9296626d44aacc72c40814a54588642637d1d825f141b9310c8123c62800adb2",
+      "summary_config_sha256_lf": "9296626d44aacc72c40814a54588642637d1d825f141b9310c8123c62800adb2",
+      "summary_config_canonical_sha256": "95cb3ee8526b850a0b41dcc9b2ffe707f2640198e5ce69da2c88ab12afacb7d4",
+      "matches_summary": true
+    },
+    "confirmation_config": {
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_wt\\research\\ema_confirm_ema_0p995_config.json",
+      "bytes": 28304,
+      "sha256_raw": "e13acaad3d599a73872fa818a4fa429a8e22f97eea51bbb6fc9e5362e39e01b8",
+      "sha256_lf": "e13acaad3d599a73872fa818a4fa429a8e22f97eea51bbb6fc9e5362e39e01b8",
+      "sha256_canonical": "c7a939313370caac91e3cc1cb91d956f19c6af2d86ac1be909294f3c9fd14353",
+      "summary_config_sha256": "e13acaad3d599a73872fa818a4fa429a8e22f97eea51bbb6fc9e5362e39e01b8",
+      "summary_config_sha256_lf": "e13acaad3d599a73872fa818a4fa429a8e22f97eea51bbb6fc9e5362e39e01b8",
+      "summary_config_canonical_sha256": "c7a939313370caac91e3cc1cb91d956f19c6af2d86ac1be909294f3c9fd14353",
+      "matches_summary": true
+    },
+    "ema_0p999_confirmation_config_not_launched": {
+      "path": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_wt\\research\\ema_confirm_ema_0p999_config.json",
+      "bytes": 28304,
+      "sha256_raw": "0befe7f76be13b8119d753f84a3fbae422eacb75500323cccc1d55613d0473d9",
+      "sha256_lf": "0befe7f76be13b8119d753f84a3fbae422eacb75500323cccc1d55613d0473d9",
+      "sha256_canonical": "639221a13aab9fba1ddb0a2b7dafb2857ece03b4f6dc44c10f0496afa043e909"
+    },
+    "seeds": {
+      "screen": [
+        20270324
+      ],
+      "confirmation": [
+        20270325,
+        20270326,
+        20270327
+      ]
+    },
+    "recipe": "Modern block 8L/dim768/12H/ff2048, 63,027,047 params per arm; 3052 steps x batch32 x grad_accum8 x seq512 = 400,031,744 tokens; AdamW fallback lr 6e-4, Muon lr 0.02, betas 0.9/0.95, wd 0.1, cosine warmup 16, causal SDPA; no grad checkpointing.",
+    "ema_semantics": "fp32 shadow initialized from initial trainable weights, updated after every optimizer step: shadow = decay*shadow + (1-decay)*param, no bias correction; 113 tensors / 63,027,047 params; 252,108,188 bytes (~240.4 MiB); decay 0.995; eval uses EMA weights explicitly; metadata fail-closed.",
+    "eval": "research/eval_pretrain.py, 64 held-out windows, seq 512, tokenizer data/chat_en_bpe8k.json, next-token NLL."
+  },
+  "pre_registered_gate": {
+    "screen": "single fresh seed 20270324; candidate passes iff paired delta <= -0.01 + 1e-12 nats; lowest passing loss wins; no tuning",
+    "confirmation": "3 fresh paired seeds 20270325-27 (6 runs), paired within-pod control; superiority PASS iff integrity_ok, 6/6 valid, mean paired delta <= -0.01 - 1e-12, all per-seed deltas negative, capacity/params exact, config/source hashes match"
+  },
+  "execution": {
+    "screen_pod": {
+      "name": "atomzero-ema",
+      "huid": "golden-orbit-4a",
+      "id": "63a1cfa5-54c1-4e2c-8277-9ba59316900f",
+      "ip": "105.30.48.146",
+      "workspace": "/workspace/ema",
+      "watcher_started": "2026-12-29T19:26:08Z",
+      "runner_done": "2026-12-29T21:38:20Z",
+      "pod_removed_verified": true,
+      "aggregate_rc": 0
+    },
+    "confirmation_pod": {
+      "name": "atomzero-ema-confirm",
+      "huid": "eager-fox-45",
+      "id": "135d2524-83f6-4f2a-b3e0-5a07493f5d88",
+      "ip": "105.30.48.146",
+      "workspace": "/workspace/ema",
+      "watcher_started": "2026-12-29T21:44:42Z",
+      "runner_done": "2026-12-30T01:58:44Z",
+      "downloaded": "2026-12-30T01:58:57Z",
+      "pod_removed_verified": true,
+      "aggregate_rc": 0
+    },
+    "bundle": {
+      "path": "ema_bundle.tar",
+      "name": "ema_bundle.tar",
+      "bytes": 426085,
+      "sha256": "4e3422a9b88be888200929d3a340c058ca048c52070b5dea80b8b9f08db1568e"
+    },
+    "confirmation_tar": {
+      "path": "ema_confirmation_ema_0p995_results.tar.gz",
+      "name": "ema_confirmation_ema_0p995_results.tar.gz",
+      "bytes": 100473,
+      "sha256": "535f40d62cd9b9a6d298ec2e99b7ad703d1a3a5fdbf684b351ef2f6cb6511a91"
+    },
+    "screen_tar": {
+      "path": "ema_screen_results.tar.gz",
+      "name": "ema_screen_results.tar.gz",
+      "bytes": 63117,
+      "sha256": "e2d522cc8255f8ac20c2ca66cd3b0d141faa88f85d206fe5fef111b20efea84c"
+    },
+    "active_pods_readonly_at_finalization": [
+      {
+        "name": "atomzero-scale126m-s2-126m",
+        "status": "RUNNING",
+        "id": "74983407-737d-40d4-a796-53b227577982",
+        "huid": "cosmic-shark-90",
+        "spent_usd": 0.08,
+        "spend_cap_usd": 4.8,
+        "price_per_hour": 0.3,
+        "uptime": "18m"
+      }
+    ],
+    "note": "Pod removal/absence and watcher state verified from watcher done JSON; no active EMA pod remains. Read-only lium ps snapshot at finalization recorded above; only atomzero-scale126m-s2-126m active."
+  },
+  "screen_results": {
+    "summary": {
+      "path": "ema_screen_summary.json",
+      "name": "ema_screen_summary.json",
+      "bytes": 66844,
+      "sha256": "dcf61f77aba1c8adebce8d8c2e6fe93a9eb666ae3653c5fcf3a98e49f7ad37e8"
+    },
+    "integrity_ok": true,
+    "problems": [],
+    "aggregate": {
+      "control_eval_loss": 2.9419717751443386,
+      "selected_candidate": "ema_0p995",
+      "selected_arm": "ema_0p995",
+      "selection_reason": "Candidates ema_0p995 passed (delta <= -0.01 + 1e-12 nats); lowest passing eval loss selects ema_0p995 (no practical tie within 0.005 nats).",
+      "gate_pass": true,
+      "verdict": "CANDIDATE_SELECTED",
+      "n_runs_total": 3,
+      "n_runs_valid": 3,
+      "n_seeds": 1,
+      "seed": 20270324,
+      "screen_threshold_nats": -0.01,
+      "tie_break_threshold_nats": 0.005,
+      "tie_break_applied": false,
+      "tie_break_priority": [
+        "ema_0p995",
+        "ema_0p999"
+      ],
+      "passing_candidates": [
+        "ema_0p995"
+      ],
+      "tied_candidates": [
+        "ema_0p995"
+      ],
+      "min_passing_eval_loss": 2.919754147529602
+    },
+    "overall": {
+      "conditions": {
+        "all_3_runs_valid": true,
+        "any_candidate_passed": true,
+        "candidate_selected": true,
+        "config_valid": true,
+        "ema_0p995_passed": true,
+        "ema_0p999_passed": false
+      },
+      "gate_pass": true,
+      "no_claim": "Pre-registered Phase A single-seed screen only; no result is claimed at freeze time. Not a confirmation, not a significance test, not a superiority claim, not a release, capability, ASI/RSI or Terminal-Bench claim; publishing remains local-only.",
+      "no_data_runs": [],
+      "passing_candidates": [
+        "ema_0p995"
+      ],
+      "selected_arm": "ema_0p995",
+      "selected_candidate": "ema_0p995",
+      "selection_reason": "Candidates ema_0p995 passed (delta <= -0.01 + 1e-12 nats); lowest passing eval loss selects ema_0p995 (no practical tie within 0.005 nats).",
+      "tie_break": {
+        "applied": false,
+        "float_tolerance_nats": 1e-12,
+        "min_passing_eval_loss": 2.919754147529602,
+        "priority": [
+          "ema_0p995",
+          "ema_0p999"
+        ],
+        "selected": "ema_0p995",
+        "threshold_nats": 0.005,
+        "tied_candidates": [
+          "ema_0p995"
+        ]
+      },
+      "tie_break_applied": false,
+      "verdict": "CANDIDATE_SELECTED"
+    },
+    "candidates": {
+      "ema_0p995": {
+        "arm": "ema_0p995",
+        "candidate": "ema_0p995",
+        "control_eval_loss": 2.9419717751443386,
+        "delta_vs_control_bpb": -0.008328347862643692,
+        "delta_vs_control_nats": -0.022217627614736557,
+        "ema_decay": 0.995,
+        "eval_ema_used": true,
+        "eval_loss": 2.919754147529602,
+        "passed": true,
+        "run_id": "ema_0p995_s20270324",
+        "threshold_nats": -0.01
+      },
+      "ema_0p999": {
+        "arm": "ema_0p999",
+        "candidate": "ema_0p999",
+        "control_eval_loss": 2.9419717751443386,
+        "delta_vs_control_bpb": 0.03034271926229959,
+        "delta_vs_control_nats": 0.08094561472535133,
+        "ema_decay": 0.999,
+        "eval_ema_used": true,
+        "eval_loss": 3.02291738986969,
+        "passed": false,
+        "run_id": "ema_0p999_s20270324",
+        "threshold_nats": -0.01
+      }
+    },
+    "arm_means": {
+      "ema_0p995": {
+        "arm": "ema_0p995",
+        "bpb": 1.0944790612069923,
+        "capacity_matched": true,
+        "ema_decay": 0.995,
+        "eval_ema_used": true,
+        "eval_loss": 2.919754147529602,
+        "params": 63027047,
+        "params_expected": 63027047,
+        "peak_memory_mib": 9354.0,
+        "ppl": 18.536729598724186,
+        "run_id": "ema_0p995_s20270324",
+        "tok_s": 161779.32786023375,
+        "train_wall_seconds": 2472.7,
+        "valid": true
+      },
+      "ema_0p999": {
+        "arm": "ema_0p999",
+        "bpb": 1.1331501283319356,
+        "capacity_matched": true,
+        "ema_decay": 0.999,
+        "eval_ema_used": true,
+        "eval_loss": 3.02291738986969,
+        "params": 63027047,
+        "params_expected": 63027047,
+        "peak_memory_mib": 9354.0,
+        "ppl": 20.551160058200736,
+        "run_id": "ema_0p999_s20270324",
+        "tok_s": 161857.8774023872,
+        "train_wall_seconds": 2471.5,
+        "valid": true
+      },
+      "modern_muon_control": {
+        "arm": "modern_muon_control",
+        "bpb": 1.102807409069636,
+        "capacity_matched": true,
+        "ema_decay": null,
+        "eval_ema_used": false,
+        "eval_loss": 2.9419717751443386,
+        "params": 63027047,
+        "params_expected": 63027047,
+        "peak_memory_mib": 9110.0,
+        "ppl": 18.953180903461067,
+        "run_id": "modern_muon_control_s20270324",
+        "tok_s": 162297.85134696527,
+        "train_wall_seconds": 2464.8,
+        "valid": true
+      }
+    },
+    "runs": {
+      "ema_0p995_s20270324": {
+        "arm": "ema_0p995",
+        "seed": 20270324,
+        "status": "VALID",
+        "eval_loss": 2.919754147529602,
+        "bpb": 1.0944790612069923,
+        "ppl": 18.536729598724186,
+        "params": 63027047,
+        "tok_s": 161779.32786023375,
+        "train_wall_seconds": 2472.7,
+        "peak_memory_mib": 9354.0,
+        "step": 3052,
+        "seen": 400031744,
+        "eval_ema_used": true,
+        "ema_used_for_eval": true,
+        "ema_decay": 0.995,
+        "delta_vs_control_nats": -0.022217627614736557,
+        "control_eval_loss": 2.9419717751443386
+      },
+      "ema_0p999_s20270324": {
+        "arm": "ema_0p999",
+        "seed": 20270324,
+        "status": "VALID",
+        "eval_loss": 3.02291738986969,
+        "bpb": 1.1331501283319356,
+        "ppl": 20.551160058200736,
+        "params": 63027047,
+        "tok_s": 161857.8774023872,
+        "train_wall_seconds": 2471.5,
+        "peak_memory_mib": 9354.0,
+        "step": 3052,
+        "seen": 400031744,
+        "eval_ema_used": true,
+        "ema_used_for_eval": true,
+        "ema_decay": 0.999,
+        "delta_vs_control_nats": 0.08094561472535133,
+        "control_eval_loss": 2.9419717751443386
+      },
+      "modern_muon_control_s20270324": {
+        "arm": "modern_muon_control",
+        "seed": 20270324,
+        "status": "VALID",
+        "eval_loss": 2.9419717751443386,
+        "bpb": 1.102807409069636,
+        "ppl": 18.953180903461067,
+        "params": 63027047,
+        "tok_s": 162297.85134696527,
+        "train_wall_seconds": 2464.8,
+        "peak_memory_mib": 9110.0,
+        "step": 3052,
+        "seen": 400031744,
+        "eval_ema_used": false,
+        "ema_used_for_eval": false,
+        "ema_decay": null,
+        "delta_vs_control_nats": null,
+        "control_eval_loss": null
+      }
+    }
+  },
+  "confirmation_results": {
+    "summary": {
+      "path": "ema_confirmation_ema_0p995_summary.json",
+      "name": "ema_confirmation_ema_0p995_summary.json",
+      "bytes": 116686,
+      "sha256": "9c37b15ef316c563229369e39a0ba414264fcb29fbcec4a3e07b0291f6df3223"
+    },
+    "integrity_ok": true,
+    "problems": [],
+    "overall": {
+      "conditions": {
+        "all_3_seeds_valid": true,
+        "all_6_runs_valid": true,
+        "all_per_seed_deltas_lte_margin": true,
+        "all_per_seed_deltas_negative": true,
+        "config_valid": true,
+        "gate_pass": true,
+        "mean_delta_lte_margin": true,
+        "mean_delta_lte_superiority_threshold": true,
+        "noninferiority_passed": true,
+        "superiority_passed": true
+      },
+      "gate_pass": true,
+      "gate_type": "superiority",
+      "no_claim": "Pre-registered 3-seed paired confirmation only: the verdict only reports whether this candidate met the frozen paired gate on seeds 20270325-20270327. Not a significance test and not a broad superiority claim beyond the frozen gate, not a release, capability, ASI/RSI or Terminal-Bench claim; publishing remains local-only.",
+      "no_data_runs": [],
+      "verdict": "PASS"
+    },
+    "aggregate": {
+      "gate_pass": true,
+      "gate_type": "superiority",
+      "candidate": "ema_0p995",
+      "candidate_arm": "ema_0p995",
+      "comparator_arm": "modern_muon_control",
+      "mean_candidate_eval_loss": 2.9238458399971328,
+      "mean_comparator_eval_loss": 2.9460741380850473,
+      "mean_baseline_eval_loss": 2.9460741380850473,
+      "mean_delta_nats": -0.022228298087914784,
+      "mean_delta_bpb": -0.008332347723206235,
+      "mean_delta_percent_of_mean_comparator": -0.7545057268098219,
+      "per_seed_deltas_nats": [
+        -0.02234332263469696,
+        -0.019521307200193405,
+        -0.02482026442885399
+      ],
+      "min_delta_nats": -0.02482026442885399,
+      "max_delta_nats": -0.019521307200193405,
+      "sd_delta_nats": 0.002651350582734278,
+      "sd_method": "sample standard deviation (ddof=1)",
+      "paired_effect_size_dz": -8.383764196506688,
+      "paired_effect_size_note": "Cohen's dz = mean(delta)/sample_sd(delta); None if sd == 0 or fewer than 2 deltas",
+      "superiority_threshold_nats": -0.01,
+      "threshold_float_tolerance_nats": 1e-12,
+      "noninferiority_margin_nats": 0.01,
+      "superiority_passed": true,
+      "noninferiority_passed": true,
+      "all_per_seed_deltas_negative": true,
+      "all_per_seed_deltas_lte_margin": true,
+      "mean_delta_lte_superiority_threshold": true,
+      "mean_delta_lte_margin": true,
+      "n_runs_total": 6,
+      "n_runs_valid": 6,
+      "n_seeds": 3,
+      "n_seeds_valid": 3,
+      "params": {
+        "ema_0p995": 63027047,
+        "modern_muon_control": 63027047
+      },
+      "mean_candidate_tok_s": 161766.28722595816,
+      "mean_comparator_tok_s": 162335.18035012216,
+      "mean_candidate_wall_seconds": 2472.9,
+      "mean_comparator_wall_seconds": 2464.233333333333,
+      "mean_candidate_peak_memory_mib": 9354.0,
+      "mean_comparator_peak_memory_mib": 9110.0,
+      "mean_tok_s_ratio_candidate_over_baseline": 0.9964955647756881,
+      "mean_tok_s_ratio_candidate_over_comparator": 0.9964955647756881,
+      "mean_wall_ratio_candidate_over_baseline": 1.0035169829696864,
+      "mean_wall_ratio_candidate_over_comparator": 1.0035169829696864,
+      "mean_peak_memory_ratio_candidate_over_comparator": 1.0267837541163556
+    },
+    "conditions": {
+      "all_3_seeds_valid": true,
+      "all_6_runs_valid": true,
+      "all_per_seed_deltas_lte_margin": true,
+      "all_per_seed_deltas_negative": true,
+      "config_valid": true,
+      "gate_pass": true,
+      "mean_delta_lte_margin": true,
+      "mean_delta_lte_superiority_threshold": true,
+      "noninferiority_passed": true,
+      "superiority_passed": true
+    },
+    "capacity_match": {
+      "all_runs_actual_params_match_expected": true,
+      "arms": {
+        "ema_0p995": {
+          "delta_vs_dense_params": -362137,
+          "delta_vs_dense_pct": -0.5712914682731994,
+          "expected_params": 63027047
+        },
+        "modern_muon_control": {
+          "delta_vs_dense_params": -362137,
+          "delta_vs_dense_pct": -0.5712914682731994,
+          "expected_params": 63027047
+        }
+      },
+      "baseline_params": 63389184,
+      "candidate_arm": "ema_0p995",
+      "candidate_delta_vs_dense_params": -362137,
+      "candidate_delta_vs_dense_pct": -0.5712914682731994,
+      "candidate_params": 63027047,
+      "comparator_arm": "modern_muon_control",
+      "comparator_delta_vs_dense_params": -362137,
+      "comparator_delta_vs_dense_pct": -0.5712914682731994,
+      "comparator_params": 63027047,
+      "criterion": "Fail-closed: every arm's expected_params must equal its exact CPU-verified parameter count (Modern+Muon with --modern-block --ff 2048: 63,027,047; EMA shadow is not a model parameter so all three arms are identical, paired delta 0). Every run's actual eval.json/run.json/checkpoint params must equal expected_params exactly, and every arm must lie within the frozen 1.0% capacity tolerance of the dense reference baseline_params=63,389,184 (-362,137 / -0.571291%). Reported deltas are not tuning gates.",
+      "paired_delta_params_candidate_minus_comparator": 0,
+      "paired_delta_pct_vs_comparator": 0.0,
+      "tolerance_pct": 1.0
+    },
+    "runs": {
+      "ema_0p995_s20270325": {
+        "arm": "ema_0p995",
+        "seed": 20270325,
+        "status": "VALID",
+        "eval_loss": 2.921572297811508,
+        "bpb": 1.095160600580901,
+        "ppl": 18.570462815606042,
+        "params": 63027047,
+        "tok_s": 161838.23286673677,
+        "train_wall_seconds": 2471.8,
+        "peak_memory_mib": 9354.0,
+        "step": 3052,
+        "seen": 400031744,
+        "eval_ema_used": true,
+        "ema_used_for_eval": true,
+        "ema_decay": 0.995,
+        "delta_vs_paired_control_nats": -0.02234332263469696
+      },
+      "ema_0p995_s20270326": {
+        "arm": "ema_0p995",
+        "seed": 20270326,
+        "status": "VALID",
+        "eval_loss": 2.9237563088536263,
+        "bpb": 1.0959792840159652,
+        "ppl": 18.611065233377808,
+        "params": 63027047,
+        "tok_s": 161812.04756896693,
+        "train_wall_seconds": 2472.2,
+        "peak_memory_mib": 9354.0,
+        "step": 3052,
+        "seen": 400031744,
+        "eval_ema_used": true,
+        "ema_used_for_eval": true,
+        "ema_decay": 0.995,
+        "delta_vs_paired_control_nats": -0.019521307200193405
+      },
+      "ema_0p995_s20270327": {
+        "arm": "ema_0p995",
+        "seed": 20270327,
+        "status": "VALID",
+        "eval_loss": 2.9262089133262634,
+        "bpb": 1.0968986505465326,
+        "ppl": 18.656766836278624,
+        "params": 63027047,
+        "tok_s": 161648.58124217077,
+        "train_wall_seconds": 2474.7,
+        "peak_memory_mib": 9354.0,
+        "step": 3052,
+        "seen": 400031744,
+        "eval_ema_used": true,
+        "ema_used_for_eval": true,
+        "ema_decay": 0.995,
+        "delta_vs_paired_control_nats": -0.02482026442885399
+      },
+      "modern_muon_control_s20270325": {
+        "arm": "modern_muon_control",
+        "seed": 20270325,
+        "status": "VALID",
+        "eval_loss": 2.943915620446205,
+        "bpb": 1.1035360656186537,
+        "ppl": 18.99005878595297,
+        "params": 63027047,
+        "tok_s": 162337.36872007145,
+        "train_wall_seconds": 2464.2,
+        "peak_memory_mib": 9110.0,
+        "step": 3052,
+        "seen": 400031744,
+        "eval_ema_used": false,
+        "ema_used_for_eval": false,
+        "ema_decay": null,
+        "delta_vs_paired_control_nats": -0.02234332263469696
+      },
+      "modern_muon_control_s20270326": {
+        "arm": "modern_muon_control",
+        "seed": 20270326,
+        "status": "VALID",
+        "eval_loss": 2.9432776160538197,
+        "bpb": 1.1032969076576948,
+        "ppl": 18.977946909162014,
+        "params": 63027047,
+        "tok_s": 162291.2669885188,
+        "train_wall_seconds": 2464.9,
+        "peak_memory_mib": 9110.0,
+        "step": 3052,
+        "seen": 400031744,
+        "eval_ema_used": false,
+        "ema_used_for_eval": false,
+        "ema_decay": null,
+        "delta_vs_paired_control_nats": -0.019521307200193405
+      },
+      "modern_muon_control_s20270327": {
+        "arm": "modern_muon_control",
+        "seed": 20270327,
+        "status": "VALID",
+        "eval_loss": 2.9510291777551174,
+        "bpb": 1.1062026050366687,
+        "ppl": 19.12562727284976,
+        "params": 63027047,
+        "tok_s": 162376.90534177626,
+        "train_wall_seconds": 2463.6,
+        "peak_memory_mib": 9110.0,
+        "step": 3052,
+        "seen": 400031744,
+        "eval_ema_used": false,
+        "ema_used_for_eval": false,
+        "ema_decay": null,
+        "delta_vs_paired_control_nats": -0.02482026442885399
+      }
+    },
+    "per_seed": {
+      "20270325": {
+        "baseline_eval_loss": 2.943915620446205,
+        "both_runs_valid": true,
+        "candidate_arm": "ema_0p995",
+        "candidate_bpb": 1.095160600580901,
+        "candidate_eval_loss": 2.921572297811508,
+        "candidate_peak_memory_mib": 9354.0,
+        "candidate_ppl": 18.570462815606042,
+        "candidate_run_id": "ema_0p995_s20270325",
+        "candidate_tok_s": 161838.23286673677,
+        "candidate_wall_seconds": 2471.8,
+        "comparator_arm": "modern_muon_control",
+        "comparator_bpb": 1.1035360656186537,
+        "comparator_eval_loss": 2.943915620446205,
+        "comparator_peak_memory_mib": 9110.0,
+        "comparator_ppl": 18.99005878595297,
+        "comparator_run_id": "modern_muon_control_s20270325",
+        "comparator_tok_s": 162337.36872007145,
+        "comparator_wall_seconds": 2464.2,
+        "delta_bpb_candidate_minus_comparator": -0.008375465037752772,
+        "delta_candidate_minus_baseline_nats": -0.02234332263469696,
+        "delta_candidate_minus_comparator_nats": -0.02234332263469696,
+        "delta_negative": true,
+        "params": {
+          "ema_0p995": 63027047,
+          "modern_muon_control": 63027047
+        },
+        "peak_memory_ratio_candidate_over_comparator": 1.0267837541163556,
+        "seed": 20270325,
+        "status": "VALID",
+        "tok_s_ratio_candidate_over_comparator": 0.9969253175823284,
+        "wall_ratio_candidate_over_comparator": 1.0030841652463276
+      },
+      "20270326": {
+        "baseline_eval_loss": 2.9432776160538197,
+        "both_runs_valid": true,
+        "candidate_arm": "ema_0p995",
+        "candidate_bpb": 1.0959792840159652,
+        "candidate_eval_loss": 2.9237563088536263,
+        "candidate_peak_memory_mib": 9354.0,
+        "candidate_ppl": 18.611065233377808,
+        "candidate_run_id": "ema_0p995_s20270326",
+        "candidate_tok_s": 161812.04756896693,
+        "candidate_wall_seconds": 2472.2,
+        "comparator_arm": "modern_muon_control",
+        "comparator_bpb": 1.1032969076576948,
+        "comparator_eval_loss": 2.9432776160538197,
+        "comparator_peak_memory_mib": 9110.0,
+        "comparator_ppl": 18.977946909162014,
+        "comparator_run_id": "modern_muon_control_s20270326",
+        "comparator_tok_s": 162291.2669885188,
+        "comparator_wall_seconds": 2464.9,
+        "delta_bpb_candidate_minus_comparator": -0.007317623641729609,
+        "delta_candidate_minus_baseline_nats": -0.019521307200193405,
+        "delta_candidate_minus_comparator_nats": -0.019521307200193405,
+        "delta_negative": true,
+        "params": {
+          "ema_0p995": 63027047,
+          "modern_muon_control": 63027047
+        },
+        "peak_memory_ratio_candidate_over_comparator": 1.0267837541163556,
+        "seed": 20270326,
+        "status": "VALID",
+        "tok_s_ratio_candidate_over_comparator": 0.9970471644688943,
+        "wall_ratio_candidate_over_comparator": 1.0029615805915046
+      },
+      "20270327": {
+        "baseline_eval_loss": 2.9510291777551174,
+        "both_runs_valid": true,
+        "candidate_arm": "ema_0p995",
+        "candidate_bpb": 1.0968986505465326,
+        "candidate_eval_loss": 2.9262089133262634,
+        "candidate_peak_memory_mib": 9354.0,
+        "candidate_ppl": 18.656766836278624,
+        "candidate_run_id": "ema_0p995_s20270327",
+        "candidate_tok_s": 161648.58124217077,
+        "candidate_wall_seconds": 2474.7,
+        "comparator_arm": "modern_muon_control",
+        "comparator_bpb": 1.1062026050366687,
+        "comparator_eval_loss": 2.9510291777551174,
+        "comparator_peak_memory_mib": 9110.0,
+        "comparator_ppl": 19.12562727284976,
+        "comparator_run_id": "modern_muon_control_s20270327",
+        "comparator_tok_s": 162376.90534177626,
+        "comparator_wall_seconds": 2463.6,
+        "delta_bpb_candidate_minus_comparator": -0.009303954490136102,
+        "delta_candidate_minus_baseline_nats": -0.02482026442885399,
+        "delta_candidate_minus_comparator_nats": -0.02482026442885399,
+        "delta_negative": true,
+        "params": {
+          "ema_0p995": 63027047,
+          "modern_muon_control": 63027047
+        },
+        "peak_memory_ratio_candidate_over_comparator": 1.0267837541163556,
+        "seed": 20270327,
+        "status": "VALID",
+        "tok_s_ratio_candidate_over_comparator": 0.9955146078312522,
+        "wall_ratio_candidate_over_comparator": 1.0045056015586946
+      }
+    },
+    "ema_metadata_checks": [
+      {
+        "run_id": "ema_0p995_s20270325",
+        "arm": "ema_0p995",
+        "seed": 20270325,
+        "eval_ema_used": true,
+        "ema_used_for_eval": true,
+        "ema_decay": 0.995,
+        "ok": true
+      },
+      {
+        "run_id": "ema_0p995_s20270326",
+        "arm": "ema_0p995",
+        "seed": 20270326,
+        "eval_ema_used": true,
+        "ema_used_for_eval": true,
+        "ema_decay": 0.995,
+        "ok": true
+      },
+      {
+        "run_id": "ema_0p995_s20270327",
+        "arm": "ema_0p995",
+        "seed": 20270327,
+        "eval_ema_used": true,
+        "ema_used_for_eval": true,
+        "ema_decay": 0.995,
+        "ok": true
+      },
+      {
+        "run_id": "modern_muon_control_s20270325",
+        "arm": "modern_muon_control",
+        "seed": 20270325,
+        "eval_ema_used": false,
+        "ema_used_for_eval": false,
+        "ema_decay": null,
+        "ok": true
+      },
+      {
+        "run_id": "modern_muon_control_s20270326",
+        "arm": "modern_muon_control",
+        "seed": 20270326,
+        "eval_ema_used": false,
+        "ema_used_for_eval": false,
+        "ema_decay": null,
+        "ok": true
+      },
+      {
+        "run_id": "modern_muon_control_s20270327",
+        "arm": "modern_muon_control",
+        "seed": 20270327,
+        "eval_ema_used": false,
+        "ema_used_for_eval": false,
+        "ema_decay": null,
+        "ok": true
+      }
+    ],
+    "bpb_ppl_note": "bpb/ppl fields per run are in summary; mean delta nats -0.0222282981 is primary."
+  },
+  "verification": {
+    "verify_local": {
+      "path": "verify_local.json",
+      "name": "verify_local.json",
+      "bytes": 8849,
+      "sha256": "f8654213f0cd9c53883184e83db2d66d3a3d052348f8f7b058069824971c9e46"
+    },
+    "independent_verification": {
+      "ok": true,
+      "errors": [],
+      "checks": {
+        "artifact_files": 51,
+        "artifact_bytes": 554494
+      },
+      "inputs": {
+        "prereg": {
+          "bytes": 38872,
+          "sha256": "6bcd2eaeec2c3b462a4637ccb8767325c922bca6c9527cba12ddc0cee690be5d"
+        },
+        "screen_config": {
+          "bytes": 33890,
+          "sha256": "9296626d44aacc72c40814a54588642637d1d825f141b9310c8123c62800adb2"
+        },
+        "confirm_config": {
+          "bytes": 28304,
+          "sha256": "e13acaad3d599a73872fa818a4fa429a8e22f97eea51bbb6fc9e5362e39e01b8"
+        },
+        "summary": {
+          "bytes": 116686,
+          "sha256": "9c37b15ef316c563229369e39a0ba414264fcb29fbcec4a3e07b0291f6df3223"
+        },
+        "watch_done": {
+          "bytes": 9147,
+          "sha256": "67caac8da52e2308d95fc0cd4fcaa8144b5d37a33adf97f47fd21e088056457d"
+        },
+        "artifacts_manifest": {
+          "bytes": 12098,
+          "sha256": "c7b61948fbd87d0e73df87b673409baf6aab21e3ececf86d69e4b55bfdde7ee4"
+        },
+        "screen_summary": {
+          "bytes": 66844,
+          "sha256": "dcf61f77aba1c8adebce8d8c2e6fe93a9eb666ae3653c5fcf3a98e49f7ad37e8"
+        },
+        "screen_artifacts_manifest": {
+          "bytes": 7032,
+          "sha256": "7fdb1ef3859c4a82e7bf58ae868a609a1d6a43b66ca4bf26383b5ad5edfccdb4"
+        }
+      }
+    },
+    "pytest": {
+      "command": "python -B -m pytest -q tests/test_ema.py",
+      "rc_text": "pytest_rc=0",
+      "log_tail": [
+        "................................................                         [100%]",
+        "48 passed in 313.39s (0:05:13)"
+      ],
+      "log": {
+        "path": "pytest_ema.log",
+        "name": "pytest_ema.log",
+        "bytes": 113,
+        "sha256": "fdd0ffce469c56e48db080ac150285c2a93ea66d3a00ae2673d078b402a8c966"
+      },
+      "note": "Full local CPU EMA test suite rerun at finalization; passed."
+    },
+    "manifest_checks": {
+      "confirmation": {
+        "directory": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_confirmation_ema_0p995_artifacts",
+        "manifest": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_confirmation_ema_0p995_artifacts_manifest.json",
+        "manifest_bytes": 12098,
+        "manifest_sha256": "c7b61948fbd87d0e73df87b673409baf6aab21e3ececf86d69e4b55bfdde7ee4",
+        "listed_files": 51,
+        "actual_files": 51,
+        "listed_bytes": 554494,
+        "actual_bytes": 554494,
+        "missing": [],
+        "extra": [],
+        "mismatched": [],
+        "ok": true
+      },
+      "screen": {
+        "directory": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_screen_artifacts",
+        "manifest": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_screen_artifacts_manifest.json",
+        "manifest_bytes": 7032,
+        "manifest_sha256": "7fdb1ef3859c4a82e7bf58ae868a609a1d6a43b66ca4bf26383b5ad5edfccdb4",
+        "listed_files": 30,
+        "actual_files": 30,
+        "listed_bytes": 336644,
+        "actual_bytes": 336644,
+        "missing": [],
+        "extra": [],
+        "mismatched": [],
+        "ok": true
+      }
+    },
+    "all_local_checks_ok": true,
+    "checked_at": "2026-12-30T08:52:36Z",
+    "summary_files": {
+      "screen": {
+        "path": "ema_screen_summary.json",
+        "name": "ema_screen_summary.json",
+        "bytes": 66844,
+        "sha256": "dcf61f77aba1c8adebce8d8c2e6fe93a9eb666ae3653c5fcf3a98e49f7ad37e8"
+      },
+      "confirmation": {
+        "path": "ema_confirmation_ema_0p995_summary.json",
+        "name": "ema_confirmation_ema_0p995_summary.json",
+        "bytes": 116686,
+        "sha256": "9c37b15ef316c563229369e39a0ba414264fcb29fbcec4a3e07b0291f6df3223"
+      }
+    }
+  },
+  "archive": {
+    "storage_box_roots": {
+      "confirmation_artifacts": "/atomzero-archive/2026-12-30/ema_confirmation_ema_0p995_artifacts",
+      "screen_artifacts": "/atomzero-archive/2026-12-30/ema_screen_artifacts",
+      "confirmation_result_meta": "/atomzero-archive/2026-12-30/ema_confirmation_ema_0p995_result_meta",
+      "screen_result_meta": "/atomzero-archive/2026-12-30/ema_screen_result_meta"
+    },
+    "artifacts_remote_verification": {
+      "ts": "2026-12-30T08:45:36Z",
+      "roots": {
+        "confirmation": {
+          "remote_root": "/atomzero-archive/2026-12-30/ema_confirmation_ema_0p995_artifacts",
+          "fix": "moved 6 children up from nested dir",
+          "manifest": "ema_confirmation_ema_0p995_artifacts_manifest.json",
+          "manifest_bytes": 12098,
+          "manifest_sha256": "c7b61948fbd87d0e73df87b673409baf6aab21e3ececf86d69e4b55bfdde7ee4",
+          "expected_files": 51,
+          "expected_bytes": 554494,
+          "verified": 51,
+          "verified_bytes": 554494,
+          "errors": [],
+          "ok": true
+        },
+        "screen": {
+          "remote_root": "/atomzero-archive/2026-12-30/ema_screen_artifacts",
+          "fix": "moved 6 children up from nested dir",
+          "manifest": "ema_screen_artifacts_manifest.json",
+          "manifest_bytes": 7032,
+          "manifest_sha256": "7fdb1ef3859c4a82e7bf58ae868a609a1d6a43b66ca4bf26383b5ad5edfccdb4",
+          "expected_files": 30,
+          "expected_bytes": 336644,
+          "verified": 30,
+          "verified_bytes": 336644,
+          "errors": [],
+          "ok": true
+        }
+      },
+      "ok": true
+    },
+    "remote_verification_note": "Both artifact roots recursively SHA-256 verified against local manifests after fixing duplicate nested upload prefix; 51/51 confirmation files 554,494 B and 30/30 screen files 336,644 B.",
+    "result_meta_archive": {
+      "local_stage": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_confirmation_finalize_tmp\\archive_stage_2026-12-30\\ema_confirmation_ema_0p995_result_meta",
+      "remote_root": "/atomzero-archive/2026-12-30/ema_confirmation_ema_0p995_result_meta",
+      "files_pre_receipt": 33,
+      "bytes_pre_receipt": 1246903,
+      "manifest_sha256_canonical_json": "42df4a19c8221515e8f2e6fdf4233ba5acfd31c8d0cbd47e40e5ea90b9359472",
+      "files": [
+        {
+          "path": "ema_build_meta.json",
+          "bytes": 41552,
+          "sha256": "70702249a9b99edad3401b981ac2a7e7b3e028ad4fe5f2ea3bf064e7748e4251"
+        },
+        {
+          "path": "ema_build_report.md",
+          "bytes": 16766,
+          "sha256": "ae0f37371017a23d38ed1762cd120fe09eaa9216829dbb2659b300dbd2b41365"
+        },
+        {
+          "path": "ema_bundle.tar",
+          "bytes": 426085,
+          "sha256": "4e3422a9b88be888200929d3a340c058ca048c52070b5dea80b8b9f08db1568e"
+        },
+        {
+          "path": "ema_bundle_sha256.txt",
+          "bytes": 1525,
+          "sha256": "8162a9b3692fe9394608423113bf87322c41b3dda3dab419edef3404bc87a2d5"
+        },
+        {
+          "path": "ema_confirm_ema_0p995_config.json",
+          "bytes": 28304,
+          "sha256": "e13acaad3d599a73872fa818a4fa429a8e22f97eea51bbb6fc9e5362e39e01b8"
+        },
+        {
+          "path": "ema_confirm_ema_0p999_config.json",
+          "bytes": 28304,
+          "sha256": "0befe7f76be13b8119d753f84a3fbae422eacb75500323cccc1d55613d0473d9"
+        },
+        {
+          "path": "ema_confirmation_ema_0p995_aggregate.log",
+          "bytes": 1878,
+          "sha256": "1a17b3f48d47b0a5bb99f114be898c618138c2fd729779cf2f9476f3f79c220f"
+        },
+        {
+          "path": "ema_confirmation_ema_0p995_artifacts_manifest.json",
+          "bytes": 12098,
+          "sha256": "c7b61948fbd87d0e73df87b673409baf6aab21e3ececf86d69e4b55bfdde7ee4"
+        },
+        {
+          "path": "ema_confirmation_ema_0p995_results.tar.gz",
+          "bytes": 100473,
+          "sha256": "535f40d62cd9b9a6d298ec2e99b7ad703d1a3a5fdbf684b351ef2f6cb6511a91"
+        },
+        {
+          "path": "ema_confirmation_ema_0p995_summary.json",
+          "bytes": 116686,
+          "sha256": "9c37b15ef316c563229369e39a0ba414264fcb29fbcec4a3e07b0291f6df3223"
+        },
+        {
+          "path": "ema_confirmation_ema_0p995_watch.log",
+          "bytes": 71007,
+          "sha256": "a96ba274d66435cfaac82c6a09c59b4346f0f97129a7dcf6b80a6830663fa50f"
+        },
+        {
+          "path": "ema_confirmation_ema_0p995_watch_done.json",
+          "bytes": 9147,
+          "sha256": "67caac8da52e2308d95fc0cd4fcaa8144b5d37a33adf97f47fd21e088056457d"
+        },
+        {
+          "path": "ema_confirmation_ema_0p995_watch_stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "ema_confirmation_ema_0p995_watch_stdout.log",
+          "bytes": 70997,
+          "sha256": "1196bc50f5e654f40a5f03d11e6d51e3deab2272561f075e4815a082493a9250"
+        },
+        {
+          "path": "ema_screen_aggregate.log",
+          "bytes": 3536,
+          "sha256": "089ed1e897d9222bbbb6e1b904e91bce1dc99f38e299e25f9f3efefb551247dc"
+        },
+        {
+          "path": "ema_screen_artifacts_manifest.json",
+          "bytes": 7032,
+          "sha256": "7fdb1ef3859c4a82e7bf58ae868a609a1d6a43b66ca4bf26383b5ad5edfccdb4"
+        },
+        {
+          "path": "ema_screen_config.json",
+          "bytes": 33890,
+          "sha256": "9296626d44aacc72c40814a54588642637d1d825f141b9310c8123c62800adb2"
+        },
+        {
+          "path": "ema_screen_results.tar.gz",
+          "bytes": 63117,
+          "sha256": "e2d522cc8255f8ac20c2ca66cd3b0d141faa88f85d206fe5fef111b20efea84c"
+        },
+        {
+          "path": "ema_screen_summary.json",
+          "bytes": 66844,
+          "sha256": "dcf61f77aba1c8adebce8d8c2e6fe93a9eb666ae3653c5fcf3a98e49f7ad37e8"
+        },
+        {
+          "path": "ema_screen_watch.log",
+          "bytes": 32013,
+          "sha256": "b49421f912dcf97900a1104ac619f70b49c578a78596be41fb02dc358fc54a63"
+        },
+        {
+          "path": "ema_screen_watch_done.json",
+          "bytes": 11029,
+          "sha256": "2aec127650a80713c9b70a4cc6cffb8a9a4ac2b05b952cd70d173ce55dd984b7"
+        },
+        {
+          "path": "ema_screen_watch_stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "ema_screen_watch_stdout.log",
+          "bytes": 32003,
+          "sha256": "e50c385a35898b7e913b1001d2082021ceb4b26a0382c28b6b98a4f3e094f6e8"
+        },
+        {
+          "path": "ema_seed_scan.json",
+          "bytes": 4193,
+          "sha256": "a9d2d06b6ba1130f37ca91793108627c037f99d32423cab3fc2396358ed09c28"
+        },
+        {
+          "path": "ema_weight_averaging_confirmation_finalization_receipt.md",
+          "bytes": 2340,
+          "sha256": "7e7ae80f6751d3d4121ef15cfd8df1c88beca1973dd253a3dc93ad40faa7dc65"
+        },
+        {
+          "path": "EMA_WEIGHT_AVERAGING_CONFIRMATION_RESULTS.md",
+          "bytes": 10373,
+          "sha256": "2fadbff5e7ccb69b03a66dc4fe82916218e62f471f4f07d4b81ed924749549e8"
+        },
+        {
+          "path": "EMA_WEIGHT_AVERAGING_SCREEN_PREREG.md",
+          "bytes": 38872,
+          "sha256": "6bcd2eaeec2c3b462a4637ccb8767325c922bca6c9527cba12ddc0cee690be5d"
+        },
+        {
+          "path": "EMA_WEIGHT_AVERAGING_SCREEN_RESULTS.md",
+          "bytes": 5692,
+          "sha256": "4208b57283671d9c34b9f4dbb8fc0f86dc4089571dbfc021fb1cf56aaa3d84fa"
+        },
+        {
+          "path": "independent_verification.json",
+          "bytes": 1157,
+          "sha256": "baaf7cb5f03aee3870193327aad66b57d91a88443f9fdd8c2b8313a0e18158d8"
+        },
+        {
+          "path": "pytest_ema.log",
+          "bytes": 113,
+          "sha256": "fdd0ffce469c56e48db080ac150285c2a93ea66d3a00ae2673d078b402a8c966"
+        },
+        {
+          "path": "pytest_ema_rc.txt",
+          "bytes": 13,
+          "sha256": "76558303361ea90b1dfbfc4dd31fe7f22a153f66b048acb660130a913d801161"
+        },
+        {
+          "path": "remote_verify_ema_artifacts.json",
+          "bytes": 1015,
+          "sha256": "e911e626a75458f15b2a23c467275a0e64621b59ca383f3c134309d00fd96141"
+        },
+        {
+          "path": "verify_local.json",
+          "bytes": 8849,
+          "sha256": "f8654213f0cd9c53883184e83db2d66d3a3d052348f8f7b058069824971c9e46"
+        }
+      ],
+      "note": "Uploaded flat to remote root; remote recursive SHA verification recorded in archive log and STORAGE ledger. Final JSON receipt (this file) is uploaded after commit to same root; its own bytes/sha are recorded in STORAGE ledger (self-exclusion)."
+    },
+    "screen_result_meta_archive": {
+      "local_stage": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_confirmation_finalize_tmp\\archive_stage_2026-12-30\\ema_screen_result_meta",
+      "remote_root": "/atomzero-archive/2026-12-30/ema_screen_result_meta",
+      "files": 18,
+      "bytes": 786321,
+      "manifest_sha256_canonical_json": "bd2e036cc52abe7b12fd7a3c6f2d8be96820c13b0f2cd1488df98e29d3ac2537",
+      "files_list": [
+        {
+          "path": "ema_build_meta.json",
+          "bytes": 41552,
+          "sha256": "70702249a9b99edad3401b981ac2a7e7b3e028ad4fe5f2ea3bf064e7748e4251"
+        },
+        {
+          "path": "ema_build_report.md",
+          "bytes": 16766,
+          "sha256": "ae0f37371017a23d38ed1762cd120fe09eaa9216829dbb2659b300dbd2b41365"
+        },
+        {
+          "path": "ema_bundle.tar",
+          "bytes": 426085,
+          "sha256": "4e3422a9b88be888200929d3a340c058ca048c52070b5dea80b8b9f08db1568e"
+        },
+        {
+          "path": "ema_bundle_sha256.txt",
+          "bytes": 1525,
+          "sha256": "8162a9b3692fe9394608423113bf87322c41b3dda3dab419edef3404bc87a2d5"
+        },
+        {
+          "path": "ema_screen_aggregate.log",
+          "bytes": 3536,
+          "sha256": "089ed1e897d9222bbbb6e1b904e91bce1dc99f38e299e25f9f3efefb551247dc"
+        },
+        {
+          "path": "ema_screen_artifacts_manifest.json",
+          "bytes": 7032,
+          "sha256": "7fdb1ef3859c4a82e7bf58ae868a609a1d6a43b66ca4bf26383b5ad5edfccdb4"
+        },
+        {
+          "path": "ema_screen_config.json",
+          "bytes": 33890,
+          "sha256": "9296626d44aacc72c40814a54588642637d1d825f141b9310c8123c62800adb2"
+        },
+        {
+          "path": "ema_screen_results.tar.gz",
+          "bytes": 63117,
+          "sha256": "e2d522cc8255f8ac20c2ca66cd3b0d141faa88f85d206fe5fef111b20efea84c"
+        },
+        {
+          "path": "ema_screen_summary.json",
+          "bytes": 66844,
+          "sha256": "dcf61f77aba1c8adebce8d8c2e6fe93a9eb666ae3653c5fcf3a98e49f7ad37e8"
+        },
+        {
+          "path": "ema_screen_watch.log",
+          "bytes": 32013,
+          "sha256": "b49421f912dcf97900a1104ac619f70b49c578a78596be41fb02dc358fc54a63"
+        },
+        {
+          "path": "ema_screen_watch_done.json",
+          "bytes": 11029,
+          "sha256": "2aec127650a80713c9b70a4cc6cffb8a9a4ac2b05b952cd70d173ce55dd984b7"
+        },
+        {
+          "path": "ema_screen_watch_stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "ema_screen_watch_stdout.log",
+          "bytes": 32003,
+          "sha256": "e50c385a35898b7e913b1001d2082021ceb4b26a0382c28b6b98a4f3e094f6e8"
+        },
+        {
+          "path": "ema_seed_scan.json",
+          "bytes": 4193,
+          "sha256": "a9d2d06b6ba1130f37ca91793108627c037f99d32423cab3fc2396358ed09c28"
+        },
+        {
+          "path": "EMA_WEIGHT_AVERAGING_SCREEN_PREREG.md",
+          "bytes": 38872,
+          "sha256": "6bcd2eaeec2c3b462a4637ccb8767325c922bca6c9527cba12ddc0cee690be5d"
+        },
+        {
+          "path": "EMA_WEIGHT_AVERAGING_SCREEN_RESULTS.md",
+          "bytes": 5692,
+          "sha256": "4208b57283671d9c34b9f4dbb8fc0f86dc4089571dbfc021fb1cf56aaa3d84fa"
+        },
+        {
+          "path": "independent_verification.json",
+          "bytes": 1157,
+          "sha256": "baaf7cb5f03aee3870193327aad66b57d91a88443f9fdd8c2b8313a0e18158d8"
+        },
+        {
+          "path": "remote_verify_ema_artifacts.json",
+          "bytes": 1015,
+          "sha256": "e911e626a75458f15b2a23c467275a0e64621b59ca383f3c134309d00fd96141"
+        }
+      ]
+    },
+    "archive_helper": {
+      "path": "research/archive_to_storage.py",
+      "name": "archive_to_storage.py",
+      "bytes": 4281,
+      "sha256": "544973e4105456eb07fde0172b345cc1695d0845bbea365d459fb22aa436192a"
+    }
+  },
+  "docs": {
+    "screen_results": {
+      "path": "docs/EMA_WEIGHT_AVERAGING_SCREEN_RESULTS.md",
+      "bytes_lf": 5692,
+      "sha256_lf": "4208b57283671d9c34b9f4dbb8fc0f86dc4089571dbfc021fb1cf56aaa3d84fa",
+      "sha256_raw": "4208b57283671d9c34b9f4dbb8fc0f86dc4089571dbfc021fb1cf56aaa3d84fa"
+    },
+    "confirmation_results": {
+      "path": "docs/EMA_WEIGHT_AVERAGING_CONFIRMATION_RESULTS.md",
+      "bytes_lf": 10373,
+      "sha256_lf": "2fadbff5e7ccb69b03a66dc4fe82916218e62f471f4f07d4b81ed924749549e8",
+      "sha256_raw": "2fadbff5e7ccb69b03a66dc4fe82916218e62f471f4f07d4b81ed924749549e8"
+    },
+    "prereg": {
+      "path": "docs/EMA_WEIGHT_AVERAGING_SCREEN_PREREG.md",
+      "bytes_lf": 38872,
+      "sha256_lf": "6bcd2eaeec2c3b462a4637ccb8767325c922bca6c9527cba12ddc0cee690be5d",
+      "sha256_raw": "6bcd2eaeec2c3b462a4637ccb8767325c922bca6c9527cba12ddc0cee690be5d"
+    },
+    "receipt_markdown": {
+      "path": "ema_weight_averaging_confirmation_finalization_receipt.md",
+      "bytes_lf": 2340,
+      "sha256_lf": "7e7ae80f6751d3d4121ef15cfd8df1c88beca1973dd253a3dc93ad40faa7dc65",
+      "source": "generated_finalization_md"
+    },
+    "receipt_json_path_in_repo": "research/results/ema_weight_averaging_confirmation_finalization_receipt.json"
+  },
+  "commits": {
+    "package_head_before_finalization": "fc30c5cd78033508f4c43d5b76e91c40e71ee7ab",
+    "branch": "research/ema-screen",
+    "docs_commit": null,
+    "receipt_commit": null,
+    "merge_commit": null,
+    "note": "Docs commit and package branch are committed before final merge; receipt commit and --no-ff merge commit into agent/dev are recorded in docs/STORAGE_2026-12-30.md and git history (cannot self-embed receipt commit hash without circularity).",
+    "docs_commit_note": "docs committed on package branch before receipt commit; exact hashes recorded in STORAGE ledger after merge."
+  },
+  "warnings": [
+    "Single-seed screen gain (-0.0222176 nats) and 3-seed paired confirmation gain (-0.0222283 nats) are on the 63M Modern+Muon stack, seq512, one 1 GB corpus slice and fixed 64-window eval; no capability or scaling claim.",
+    "ema_0p999 regressed in the screen (+0.0809456 nats) and its pre-frozen confirmation config was not launched.",
+    "EMA formula is frozen no-bias-correction, initialized from initial weights; do not interpret results as optimized bias-corrected EMA.",
+    "Finalization completed after the user woke; local CPU pytest took ~313 s; only S2 126m pod was active during finalization and was not touched.",
+    "No JEPA/TTT/StreamFT/Cava work was performed by this finalization; StreamFT/Cava remain paused."
+  ],
+  "local_evidence_paths": {
+    "worktree": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_wt",
+    "summary_dir": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode",
+    "finalize_tmp": "C:\\Users\\biris\\AppData\\Local\\Temp\\opencode\\ema_confirmation_finalize_tmp",
+    "note": "Local evidence retained under %TEMP%\\opencode; no local deletion."
+  }
+}
