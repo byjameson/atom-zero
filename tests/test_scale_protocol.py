@@ -1236,6 +1236,16 @@ def test_watcher_helpers_fail_closed(tmp_path):
     files = watch._safe_extract(good_tar, out_dir)
     assert [p.name for p in files] == ["ok.txt"]
     assert (out_dir / "artifacts" / "ok.txt").read_bytes() == payload
+    # relative scp paths must resolve under remote_root
+    assert watch._resolve_remote_path(
+        "/workspace/scale126m", "checkpoints/s2_126m/model.pt"
+    ) == "/workspace/scale126m/checkpoints/s2_126m/model.pt"
+    assert watch._resolve_remote_path(
+        "/workspace/scale126m/", "/workspace/scale126m/artifacts/x.tar"
+    ) == "/workspace/scale126m/artifacts/x.tar"
+    assert watch._resolve_remote_path(
+        "/workspace/scale126m", "artifacts/s2_126m/run.json"
+    ) == "/workspace/scale126m/artifacts/s2_126m/run.json"
     # backslash members stay rejected
     bad_backslash = tmp_path / "bad_backslash.tar.gz"
     with tarfile.open(bad_backslash, "w:gz") as tf:
