@@ -66,7 +66,8 @@ and gated attention, trained with Muon (`--muon-lr 0.02 --muon-momentum 0.95
 
 ## Package and links
 
-- npm package: `atomzero-architecture` (https://www.npmjs.com/package/atomzero-architecture)
+- npm package: `atomzero-architecture` v1.0.0 (https://www.npmjs.com/package/atomzero-architecture)
+- Architecture release: https://github.com/byjameson/atom-zero/releases/tag/architecture-v1.0.0
 - Findings record: `docs/ATOMZERO_2027_GIFT_FINDINGS.md`
 - Release: https://github.com/byjameson/atom-zero/releases/tag/v2027.01.01
 - Repository: https://github.com/byjameson/atom-zero
