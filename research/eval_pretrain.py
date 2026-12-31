@@ -41,6 +41,14 @@ EMA_CHECKPOINT_KEYS = ("ema_decay", "ema_state", "ema_config")
 
 def load_model(path: Path, use_ema: bool = False,
                expected_ema_decay: float | None = None):
+    """Backward-compatible loader returning (model, config, checkpoint)."""
+    model, config, checkpoint, _ema_row = load_model_with_ema(
+        path, use_ema=use_ema, expected_ema_decay=expected_ema_decay)
+    return model, config, checkpoint
+
+
+def load_model_with_ema(path: Path, use_ema: bool = False,
+                        expected_ema_decay: float | None = None):
     checkpoint = torch.load(path / "model.pt", map_location="cpu",
                             weights_only=False)
     if not isinstance(checkpoint, dict):
@@ -177,7 +185,7 @@ def main() -> int:
     report = []
     for name in args.checkpoint:
         path = ROOT / name
-        model, config, checkpoint, ema_row = load_model(
+        model, config, checkpoint, ema_row = load_model_with_ema(
             path, use_ema=args.use_ema,
             expected_ema_decay=args.expected_ema_decay)
         model.to(device)

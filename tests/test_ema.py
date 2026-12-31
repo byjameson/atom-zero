@@ -971,8 +971,8 @@ def test_tiny_cpu_ema_checkpoint_math_eval_path_and_fail_closed(tmp_path: Path):
     # Direct load_model audit: EMA includes tied tok/head weight; raw blocked.
     sys.path.insert(0, str(REPO))
     from research import eval_pretrain as ep
-    model, _cfg, ck2, erow = ep.load_model(run_out, use_ema=True,
-                                          expected_ema_decay=0.995)
+    model, _cfg, ck2, erow = ep.load_model_with_ema(
+        run_out, use_ema=True, expected_ema_decay=0.995)
     assert torch.equal(model.tok.weight.detach(),
                        ck2["ema_state"]["tok.weight"])
     assert torch.equal(model.head.weight.detach(),
