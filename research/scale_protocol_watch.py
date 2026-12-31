@@ -393,7 +393,10 @@ def check_rows_health(rows: list[dict], is_s1: bool) -> str | None:
             else:
                 bad_tok_streak = 0
             if (not is_s1) and step > 20 and len(tok_hist) >= 5:
-                if sum(tok_hist[-5:]) / 5.0 < 40000.0:
+                # Long S2 runs can be thermally throttled on rented 4090s (observed
+                # steady 25-55k tok/s while loss kept decreasing). Only abort on a
+                # true near-stall; a 40k floor culled healthy progress.
+                if sum(tok_hist[-5:]) / 5.0 < 20000.0:
                     return "tok_s_collapse_5_interval_mean"
     return None
 

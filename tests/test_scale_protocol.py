@@ -1198,8 +1198,11 @@ def test_watcher_helpers_fail_closed(tmp_path):
     assert watch.check_rows_health(
         [{"step": 12, "loss": 5.0, "tok_s": 39999.0},
          {"step": 22, "loss": 5.0, "tok_s": 39999.0}], True) == "tok_s_below_40000"
+    # Long S2 runs tolerate thermal slowdown; only a true near-stall aborts.
     rows = [{"step": 30 + i * 10, "loss": 4.0, "tok_s": 39000.0} for i in range(5)]
-    assert watch.check_rows_health(rows, False) == "tok_s_collapse_5_interval_mean"
+    assert watch.check_rows_health(rows, False) is None
+    rows_bad = [{"step": 30 + i * 10, "loss": 4.0, "tok_s": 19000.0} for i in range(5)]
+    assert watch.check_rows_health(rows_bad, False) == "tok_s_collapse_5_interval_mean"
     assert watch.check_rows_health([{"step": 10, "loss": 5.0, "tok_s": 50000.0}], True) is None
     # diverging loss after step 50 for 3 rows
     div = [{"step": 60, "loss": 5.0}, {"step": 70, "loss": 5.0},
