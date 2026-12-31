@@ -1,5 +1,52 @@
 # Changelog
 
+## 2027-01-01 - 2027 gift research snapshot (package release stays 4.14.0)
+
+**Gökhan Çava'dan 2027 hediyesi, tüm insanlığa — a 2027 gift from Gökhan Çava to all humanity.**
+
+- **Architecture decision:** Modern block + Muon is the confirmed Atom Zero LM
+  architecture. Modern block vs dense **-0.258493 nats** (3 paired seeds);
+  Modern+Muon vs modern AdamW **-0.1544141583 nats** (3 paired seeds, all
+  negative, 63,027,047 params). Modern leave-one-out screen **ARMS_WIN** (all
+  7/7 arms beat dense; `loo_rmsnorm`/`loo_value_residual` retention candidates
+  only); retention confirmation **ALL_NONINFERIOR** (not superiority).
+- **Additional confirmed improvements:** logit softcap 15 **PASS**
+  (-0.0113874363 nats, 3 paired seeds); EMA weight averaging 0.995 **PASS**
+  (-0.0222282981 nats, 6/6 VALID, all 3 seeds negative). Gated DeltaNet hybrid
+  and TTT residual standalone confirmations passed vs dense, but Modern+GDN
+  stack **FAIL** (-0.0023110323 nats vs modern) and Modern+TTT screen **NO-GO**.
+- **Rejected / not promoted:** GDN structural redesign, multi-scale causal conv
+  confirmation, depth/width reallocation, depth-mix, QK-conv, parallel low-rank
+  GDN, Muon geometry calibration, speedrun tricks, looped transformer and
+  `ttt_rep_all`; clean Modern+Muon was non-inferiority only.
+- **Scale Protocol 63M -> 126M:** S1 selected Muon lr 0.02; S2 63M control
+  **VALID** (`fresh_macro_nll` 1.9071544044, 63,027,047 params); S2 126M
+  **PASS** (1.8066976971, delta **-0.1004567073 nats** vs gate -0.05; 126,603,827
+  params, 2.532B tokens). Original final checkpoint was lost to a watcher
+  relative-path bug; recovery rerun #2 reproduced **PASS** (1.8073138469,
+  delta **-0.0998405575 nats**, `e0` delta -0.1102531180) with verified
+  checkpoint SHA-256 `5b2ee3f69772c85973e8818ce24425558e8ddc35448ccd9394159ac64b3b08b3`
+  (1,159,346,640 bytes, strict load 0 missing / 0 unexpected); pod removed and
+  absence verified. S4 126M continuation launched 2027-01-01 (in progress; no
+  result claimed). Research evidence: `docs/SCALE_PROTOCOL_*`.
+- **JEPA:** applied Rounds 5/7/8 passed their frozen gates; Rounds 1-4, 6 and
+  10-18 were NO-GO; Stage 0 Rounds 19/20/21 (LM-Latent-JEPA, BlockLatent-JEPA,
+  LC-BLJ) all **NO-GO** (Round 21 primary delta +0.0156645 nats, 0/3 negative).
+- **Cava Agent / tooling:** self-maintenance ledger **237/486 PASS** through
+  Audit 87 (v1-v511); Cava Agent Memory V1 **PASS**, V2 **NO-GO** (G1 top-1
+  definition), V2.1 re-freeze **PASS** (measurement-layer only). Latest full
+  suite: **6978 passed in 1183.40 s** (`tmp/full_tests_after_v507.log`).
+- **Terminal-Bench 4.1:** remains a research evaluation, not a release gate;
+  v59 fresh six-task diagnostic 0/6; no benchmark claim.
+- **Code:** opt-in/default-off additions since 4.14.0 — modern block upgrades,
+  Muon optimizer, EMA, logit softcap, QK-conv, MS-conv, depth-mix, TTT memory,
+  Gated DeltaNet hybrid, speedrun tricks, JEPA modules and Cava Agent Memory
+  V1/V2 archive/compaction engine; 4.14.0 product path and claims unchanged.
+- Full details: `docs/ATOMZERO_2027_GIFT_FINDINGS.md`; Storage Box archive
+  receipts: `docs/STORAGE_2026-12-*.md` (recovery archive receipt in
+  `docs/STORAGE_2026-12-31.md`). No new model weights, no capability,
+  general-chat, general-safety, Terminal-Bench, ASI/RSI or release claim.
+
 ## atomzero 4.14.0 - 2026-12-14
 
 - **Eight exact-skill tools, canonical v9.** One adapter proposes and the

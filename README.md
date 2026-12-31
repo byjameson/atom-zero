@@ -1,5 +1,13 @@
 # Atom Zero - a small model learning to improve itself
 
+> **2027 gift from Gökhan Çava to all humanity — Gökhan Çava'dan 2027 hediyesi, tüm insanlığa.**
+> Research snapshot 2027-01-01: **Modern block + Muon** is the confirmed
+> architecture; **Scale Protocol 63M -> 126M PASS** (`fresh_macro_nll` delta
+> `-0.10046` nats original run, `-0.09984` nats recovery rerun with verified
+> checkpoint); **EMA 0.995 PASS**; see the
+> [2027 findings record](docs/ATOMZERO_2027_GIFT_FINDINGS.md). Package release
+> remains 4.14.0; no new model weights and no capability/ASI/RSI claim.
+
 **Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **4.14.0 eight exact-skill tools:** [skill tools](https://github.com/byjameson/atom-zero) + **chat correction adapter** | **Base/chat (4.8.0):** [instruction v11b](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23)
 
 Atom Zero is a local AI under construction. **4.14.0** bundles eight
