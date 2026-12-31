@@ -55,8 +55,17 @@
     "note": "scp checkpoint download timed out at 1800s; resumed with sftp reget, SHA verified, watcher patched to reuse verified local checkpoint and 7200s timeout; tests/test_scale_protocol.py 16 passed"
   },
   "storage_box_archive": {
-    "status": "planned_not_uploaded",
-    "planned_remote_root": "/atomzero-archive/2026-12-31/scale_protocol_s2_126m_recovery",
+    "status": "uploaded_verified",
+    "remote_root": "/atomzero-archive/2026-12-31/scale_protocol_s2_126m_recovery/s2_126m_recovery_20261231b",
+    "files": 47,
+    "bytes": 1161022452,
+    "dirs": 9,
+    "upload_ok": true,
+    "remote_verify_ok": true,
+    "remote_verify_ts": "2026-12-31T22:56:31Z",
+    "remote_verify_sha256_mismatches": [],
+    "remote_verify_size_mismatches": [],
+    "remote_verify_json_sha256": "56d9052e40c8a3e872cf09e6f38533aa8c41da3664451ce783c1c25068de355e",
     "local_source": "C:/Users/biris/AppData/Local/Temp/opencode/scale_protocol_watch/s2_126m_recovery_20261231b"
   },
   "claims": "scale-protocol single-seed decision only; no capability/ASI/RSI/release claim"

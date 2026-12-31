@@ -77,7 +77,8 @@ parameters**.
   uploaded to Hetzner Storage Box at
   `/atomzero-archive/2026-12-31/scale_protocol_s2_126m_recovery`
   (47 files / 1,161,022,452 bytes, upload `ok:true`; recursive remote SHA-256
-  verification recorded separately in `docs/STORAGE_2026-12-31.md`).
+  verification `ok:true` at `2026-12-31T22:56:31Z`: 47/47 files, 9/9 dirs,
+  zero size/SHA mismatches; recorded in `docs/STORAGE_2026-12-31.md`).
 - **S4 126M continuation:** launched 2027-01-01 from the verified recovered
   checkpoint (resume step 19,317, target 45,777 steps / 6.0B tokens; gate
   final minus mid <= -0.08 nats). **No S4 result is claimed here; run in
