@@ -22,3 +22,5 @@ data/terminal_tool_v37/train_mix_manifest.json -text
 data/terminal_tool_v37/attempts/kaggle7b_inspect/*.jsonl -text
 data/terminal_tool_v37/attempts/kaggle7b_inspect/*.json -text
 research/results/terminal_tool_v37_*.json -text
+
+data/skills_v24/manifest.json text eol=crlf
