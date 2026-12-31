@@ -53,6 +53,7 @@
       </button>
       <nav id="nav" class="nav" aria-label="Main">
         <a href="#gift-2027">2027 gift</a>
+        <a href="#architecture">Architecture</a>
         <a href="#release">Release</a>
         <a href="#tiers">Tiers</a>
         <a href="#start">Quick start</a>
@@ -118,6 +119,49 @@
         <div class="stat"><strong>6978</strong><span>tests passing (latest recorded)</span></div>
         <div class="stat"><strong>237/486</strong><span>self-maintenance gate ledger</span></div>
       </div>
+    </section>
+
+    <section id="architecture" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">Architecture</p>
+        <h2>Modern block + Muon — confirmed by Gökhan Çava</h2>
+        <p>The previous Atom Zero LM baseline was a <strong>dense 63M Transformer + AdamW</strong> (63,389,184 parameters). The confirmed architecture is <strong>Modern block + Muon</strong> (63,027,047 parameters, 0.57% fewer) with RoPE, RMSNorm, SwiGLU, QK-norm, value residual and gated attention, trained with Muon (lr 0.02, momentum 0.95, NS steps 5, wd 0.1).</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Configuration</th><th>Params</th><th>Mean held-out NLL</th><th>Delta vs dense+AdamW</th><th>Delta vs Modern+AdamW</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Dense + AdamW</strong> (previous baseline)</td><td>63,389,184</td><td>3.3609843</td><td>0</td><td>—</td></tr>
+            <tr><td>Modern block + AdamW</td><td>63,027,047</td><td>3.1024917</td><td><strong>−0.2585 nats</strong></td><td>0</td></tr>
+            <tr class="highlight"><td><strong>Modern block + Muon</strong> (confirmed)</td><td><strong>63,027,047</strong></td><td><strong>2.9480775</strong></td><td><strong>−0.4129 nats</strong></td><td><strong>−0.1544 nats (−4.98%)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two">
+        <article class="card">
+          <h3>Paired test evidence</h3>
+          <ul>
+            <li><strong>3 fresh paired seeds</strong> (20261227–20261229), same frozen recipe, 3,052 steps / 400,031,744 tokens, fixed 64-window held-out eval.</li>
+            <li>Modern + Muon vs Modern + AdamW: mean <strong>−0.1544141583 nats</strong>; per-seed deltas <code>[−0.1619, −0.1522, −0.1491]</code>; all 3 seeds negative and beyond the −0.01 gate; identical parameter count.</li>
+            <li>Modern block vs dense: <strong>−0.2585 nats</strong> (3 paired seeds).</li>
+            <li><strong>EMA 0.995:</strong> −0.0222 nats PASS (6/6 valid, all 3 seeds negative); <strong>logit softcap 15:</strong> −0.0114 nats PASS.</li>
+            <li><strong>Scale Protocol 63M → 126M:</strong> fresh_macro_nll 1.9071544 → 1.8066977, delta <strong>−0.1004567 nats</strong> (gate ≤ −0.05) PASS; recovery rerun −0.0998406 nats with verified checkpoint.</li>
+            <li><strong>Leave-one-out screen:</strong> all 7/7 arms beat dense; rmsnorm/value_residual retention candidates only.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Honest costs &amp; rejected branches</h3>
+          <p>The modern block was ~1.99x slower per token than dense at 63M; Muon adds no parameters; EMA adds a ~240 MiB fp32 shadow. Rejected pre-registered branches remain public NO-GOs: Modern+GDN stack (−0.00231 nats vs modern, gate −0.01), GDN structural redesign, Modern+TTT, multi-scale causal conv confirmation, depth-mix, QK-conv, parallel low-rank GDN, Muon geometry calibration, speedrun tricks, looped transformer, and JEPA Stage 0 rounds 19–21.</p>
+          <p class="fine">Individual components are known prior published work; the pre-registered combination, confirmations and 63M→126M scale evidence are the Atom Zero research finding <strong>confirmed by Gökhan Çava</strong>. No capability, general-chat, general-safety, Terminal-Bench, ASI/RSI or release claim; the scale result is single-seed research evidence.</p>
+          <div class="chips">
+            <span class="chip">−0.4129 nats vs dense+AdamW</span>
+            <span class="chip">−0.1544 nats Muon gain</span>
+            <span class="chip">Scale 63M→126M PASS</span>
+            <span class="chip">honest NO-GOs</span>
+          </div>
+        </article>
+      </div>
+      <p class="fine">Architecture record: <a href="https://github.com/byjameson/atom-zero/blob/main/docs/ATOMZERO_ARCHITECTURE.md" target="_blank" rel="noreferrer">docs/ATOMZERO_ARCHITECTURE.md</a> · <a href="https://github.com/byjameson/atom-zero/releases/tag/architecture-v1.0.0" target="_blank" rel="noreferrer">GitHub release architecture-v1.0.0</a> · <a href="https://www.npmjs.com/package/atomzero-architecture" target="_blank" rel="noreferrer">npm: atomzero-architecture</a></p>
     </section>
 
     <section id="release" class="section wrap">
@@ -207,6 +251,11 @@
         <p>Model cards, weights, package and demo policy — pick a surface.</p>
       </div>
       <div class="grid three links-grid">
+        <a class="link-card" href="https://github.com/byjameson/atom-zero/releases/tag/architecture-v1.0.0" target="_blank" rel="noreferrer"><span class="link-kicker">GitHub</span><strong>Architecture v1.0 release</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://www.npmjs.com/package/atomzero-architecture" target="_blank" rel="noreferrer"><span class="link-kicker">npm</span><strong>atomzero-architecture 1.0.0</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://dev.to/mycute_97b39c4e34027570f9/atom-zeros-confirmed-architecture-modern-block-muon-benefits-test-evidence-and-why-it-beats-30pg" target="_blank" rel="noreferrer"><span class="link-kicker">Write-up</span><strong>Modern block + Muon evidence</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://x.com/aigokhan/status/2138778909164601395" target="_blank" rel="noreferrer"><span class="link-kicker">X</span><strong>Architecture announcement</strong><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link-card" href="https://www.linkedin.com/feed/update/urn:li:activity:7544544841704108032/" target="_blank" rel="noreferrer"><span class="link-kicker">LinkedIn</span><strong>Architecture announcement</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v25" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>4.14.0 eight tools + chat correction</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-correction-v25" target="_blank" rel="noreferrer"><span class="link-kicker">ModelScope.cn</span><strong>4.14.0 eight tools + chat correction</strong><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="link-card" href="https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23" target="_blank" rel="noreferrer"><span class="link-kicker">Hugging Face</span><strong>4.8.0 base adapter (chat/safety)</strong><span class="arrow" aria-hidden="true">↗</span></a>
