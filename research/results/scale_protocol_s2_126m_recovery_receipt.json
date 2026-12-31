@@ -1,0 +1,63 @@
+{
+  "schema": "atomzero.scale_protocol.s2_126m_recovery_receipt.v1",
+  "created_utc": "2027-01-01T00:05:00Z",
+  "phase": "s2_126m",
+  "seed": 20270317,
+  "pod": {
+    "name": "atomzero-scale126m-s2-126m",
+    "huid": "calm-raven-4f",
+    "pod_id": "08de4900-975a-478d-a096-ec220d572886",
+    "price_per_hour": 0.25,
+    "spend_cap_usd": 4.0,
+    "pod_removed_verified": true,
+    "lium_ps_absent": true
+  },
+  "retry": 2,
+  "training": {
+    "status": "VALID",
+    "steps": 19317,
+    "tokens": 2531917824,
+    "elapsed_s": 30480.77,
+    "peak_gpu_mib": 14356.0,
+    "finished_utc": "2026-12-31T20:21:12Z"
+  },
+  "checkpoint": {
+    "local_path": "C:/Users/biris/AppData/Local/Temp/opencode/scale_protocol_watch/s2_126m_recovery_20261231b/checkpoints/s2_126m/model.pt",
+    "bytes": 1159346640,
+    "sha256": "5b2ee3f69772c85973e8818ce24425558e8ddc35448ccd9394159ac64b3b08b3",
+    "step": 19317,
+    "seen": 2531917824,
+    "model_params": 126603827,
+    "load_state_dict_missing": 0,
+    "load_state_dict_unexpected": 0
+  },
+  "eval": {
+    "fresh_macro_nll": 1.8073138468898833,
+    "fresh_macro_bpb": 0.7498673817797732,
+    "e0_nll": 2.7234390899538994,
+    "e0_bpb": 1.0208897420178933,
+    "all_finite": true
+  },
+  "paired_gate": {
+    "control_63m_fresh_macro_nll": 1.9071544044030209,
+    "delta": -0.09984055751313758,
+    "max_delta_nats": -0.05,
+    "e0_delta": -0.11025311797857285,
+    "result": "PASS",
+    "problems": [],
+    "no_tuning_on_frozen_eval": true,
+    "aggregate_path": "C:/Users/biris/AppData/Local/Temp/opencode/scale_protocol_watch/s2_126m_recovery_20261231b/aggregate_s2_126m_paired.json",
+    "aggregate_sha256": "28cf8c0558139f5223380c64b3de14a4ba2e0759fa4ff821fd014df844e398a1"
+  },
+  "watcher": {
+    "receipt_path": "C:/Users/biris/AppData/Local/Temp/opencode/scale_protocol_watch/s2_126m_recovery_20261231b/s2_126m_watch_done.json",
+    "status": "complete",
+    "note": "scp checkpoint download timed out at 1800s; resumed with sftp reget, SHA verified, watcher patched to reuse verified local checkpoint and 7200s timeout; tests/test_scale_protocol.py 16 passed"
+  },
+  "storage_box_archive": {
+    "status": "planned_not_uploaded",
+    "planned_remote_root": "/atomzero-archive/2026-12-31/scale_protocol_s2_126m_recovery",
+    "local_source": "C:/Users/biris/AppData/Local/Temp/opencode/scale_protocol_watch/s2_126m_recovery_20261231b"
+  },
+  "claims": "scale-protocol single-seed decision only; no capability/ASI/RSI/release claim"
+}

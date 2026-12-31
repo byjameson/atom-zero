@@ -393,7 +393,10 @@ def check_rows_health(rows: list[dict], is_s1: bool) -> str | None:
             else:
                 bad_tok_streak = 0
             if (not is_s1) and step > 20 and len(tok_hist) >= 5:
-                if sum(tok_hist[-5:]) / 5.0 < 40000.0:
+                # Long S2 runs can be thermally throttled on rented 4090s (observed
+                # steady 25-55k tok/s while loss kept decreasing). Only abort on a
+                # true near-stall; a 40k floor culled healthy progress.
+                if sum(tok_hist[-5:]) / 5.0 < 20000.0:
                     return "tok_s_collapse_5_interval_mean"
     return None
 
@@ -1014,9 +1017,17 @@ def main(argv=None) -> int:
                 meta = schema.strict_json_loads(meta_path.read_bytes(), "checkpoint_meta")
                 local_ckpt = out_dir / "checkpoints" / pk / "model.pt"
                 ok = False
+                if (local_ckpt.is_file()
+                        and local_ckpt.stat().st_size == meta.get("bytes")
+                        and safe_sha256(local_ckpt) == meta.get("sha256")):
+                    log(f"checkpoint reuse verified local={local_ckpt} "
+                        f"bytes={local_ckpt.stat().st_size} sha256={meta.get('sha256')}")
+                    ok = True
                 for attempt in range(1, 4):
+                    if ok:
+                        break
                     if scp_download(f"checkpoints/{pk}/model.pt", local_ckpt,
-                                    timeout=1800):
+                                    timeout=7200):
                         if (local_ckpt.stat().st_size == meta.get("bytes")
                                 and safe_sha256(local_ckpt) == meta.get("sha256")):
                             ok = True
