@@ -141,7 +141,18 @@ shipped 4.14.0 product behavior is unchanged unless explicitly enabled:
   archived result documents; all evidence and Storage Box receipts are under
   `docs/` and `research/results/`.
 
-## 7. Claim boundary
+## 7. Publication links (2027-01-01)
+
+- GitHub release: https://github.com/byjameson/atom-zero/releases/tag/v2027.01.01
+- Findings record: https://github.com/byjameson/atom-zero/blob/main/docs/ATOMZERO_2027_GIFT_FINDINGS.md
+- Site: https://byjameson.github.io/atom-zero/
+- Hugging Face card: https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v25
+- ModelScope card: https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-correction-v25
+- X: https://x.com/aigokhan/status/2138757787865763879
+- LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7544523675169923072/
+- dev.to: https://dev.to/mycute_97b39c4e34027570f9/a-2027-gift-from-gokhan-cava-to-all-humanity-modern-block-muon-confirmed-scale-protocol-63m--cma
+
+## 8. Claim boundary
 
 The 4.14.0 shipped claims remain exactly: deterministic routing for eight
 frozen exact-skill prompt families, the unchanged chat correction adapter on
