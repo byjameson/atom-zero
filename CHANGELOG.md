@@ -2,7 +2,7 @@
 
 ## 2027-01-01 - 2027 gift research snapshot (package release stays 4.14.0)
 
-**Gökhan Çava'dan 2027 hediyesi, tüm insanlığa — a 2027 gift from Gökhan Çava to all humanity.**
+**A 2027 gift from Gökhan Çava to all humanity.**
 
 - **Architecture decision:** Modern block + Muon is the confirmed Atom Zero LM
   architecture. Modern block vs dense **-0.258493 nats** (3 paired seeds);

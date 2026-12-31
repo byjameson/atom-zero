@@ -1,6 +1,6 @@
 # Atom Zero — 2027 gift from Gökhan Çava to all humanity
 
-**Gökhan Çava'dan 2027 hediyesi, tüm insanlığa.**
+**A 2027 gift from Gökhan Çava to all humanity.**
 
 Date: 2027-01-01. Status: **open research snapshot**. This document records the
 verified research findings and code changes since the public 4.14.0 release

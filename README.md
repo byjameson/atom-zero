@@ -1,6 +1,6 @@
 # Atom Zero - a small model learning to improve itself
 
-> **2027 gift from Gökhan Çava to all humanity — Gökhan Çava'dan 2027 hediyesi, tüm insanlığa.**
+> **A 2027 gift from Gökhan Çava to all humanity.**
 > Research snapshot 2027-01-01: **Modern block + Muon** is the confirmed
 > architecture; **Scale Protocol 63M -> 126M PASS** (`fresh_macro_nll` delta
 > `-0.10046` nats original run, `-0.09984` nats recovery rerun with verified
