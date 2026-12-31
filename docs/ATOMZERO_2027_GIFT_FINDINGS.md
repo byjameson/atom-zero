@@ -148,7 +148,7 @@ shipped 4.14.0 product behavior is unchanged unless explicitly enabled:
 - Site: https://byjameson.github.io/atom-zero/
 - Hugging Face card: https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v25
 - ModelScope card: https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-correction-v25
-- X: https://x.com/aigokhan/status/2138757787865763879
+- X: https://x.com/aigokhan/status/2138763737259467210
 - LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7544523675169923072/
 - dev.to: https://dev.to/mycute_97b39c4e34027570f9/a-2027-gift-from-gokhan-cava-to-all-humanity-modern-block-muon-confirmed-scale-protocol-63m--cma
 
