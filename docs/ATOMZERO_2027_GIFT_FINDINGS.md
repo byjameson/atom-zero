@@ -145,6 +145,7 @@ shipped 4.14.0 product behavior is unchanged unless explicitly enabled:
 ## 7. Publication links (2027-01-01)
 
 - Architecture record (test evidence): https://github.com/byjameson/atom-zero/blob/main/docs/ATOMZERO_ARCHITECTURE.md
+- Architecture release: https://github.com/byjameson/atom-zero/releases/tag/architecture-v1.0.0
 - npm package: https://www.npmjs.com/package/atomzero-architecture
 - GitHub release: https://github.com/byjameson/atom-zero/releases/tag/v2027.01.01
 - Findings record: https://github.com/byjameson/atom-zero/blob/main/docs/ATOMZERO_2027_GIFT_FINDINGS.md
