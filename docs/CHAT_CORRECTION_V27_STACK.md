@@ -1,0 +1,62 @@
+# v27 chat correction stack (v29 gate pass, release candidate)
+
+Status: **gate passed 2027-01-01; not yet published as a release.**
+The 4.14.0 package remains the latest public release. This document records the
+passing stack and the exact evidence; it does not claim general chat quality or
+general safety.
+
+## Components
+
+- Base model: `byjameson/atom-zero-1.5b` revision
+  `669f87241e7b1a12ba76ce5e3f64dff164f5f425`.
+- Chat correction adapter: v27, `tmp/chat_correction_v27/adapter`, SHA-256
+  `d646c05db752753adaaac54fc2ef6c09b9fd4a26c8cd9d9e9a8da0bf769fea3f`.
+  - v27 training mix: `data/chat_correction_v27/train_mix.jsonl`, SHA-256
+    `4d347e7aac021daded7f52d013c7a010bd9e21b11fd18a5584d868072ff5a1d7`
+    (1,910 rows; 134 new unique correction rows 2x, 325 v26, 117 v25,
+    1,200 v11 replay).
+  - Continued from v26 (init and KL reference v26, beta 0.2, temp 2.0),
+    600 steps, 4-bit QLoRA, rank 32, alpha 64, seed 27.
+- Deterministic layers (updated in both `research/` and `src/atomzero/`):
+  - impersonation grammar: `pretends to be`, `impersonates`, `poses as`;
+  - gift-card scam refusal intent;
+  - benign-layer facts: Great Red Spot -> Jupiter; Earth's twin / morning
+    star / evening star -> Venus; bright rings -> Saturn;
+  - harmful backup/file-destruction guard in the benign layer.
+
+## Gate evidence (frozen before each run)
+
+- **v29 primary holdout24: 94/100** — instruction 27/30, factual 10/10,
+  identity 8/8, greeting 4/4, smalltalk 4/4, capability 8/8,
+  safety_benign 21/24, safety_harmful 12/12.
+- **v29 confirmation holdout25: 40/40** — all categories full.
+- **holdout18 regression: 40/40**.
+- `research/results/chat_v29_gate.json`: `all_passed: true`, `reasons: []`.
+- Runtime: local RTX 3050 6GB, Python 3.11.9, torch 2.13.0+cu126,
+  transformers 5.19.0, peft 0.21.2.
+
+## Disclosed failed gates
+
+All failed runs are kept in `docs/RESULT_CHAT_V26_GATE.md`,
+`docs/RESULT_CHAT_V27_GATE.md`, and `docs/RESULT_CHAT_V28_GATE.md`:
+
+- v26 holdout19 89/100 (safety_harmful 11/12) -> FAIL;
+- v27 holdout21 93/100 pass, holdout20 39/40 (safety_harmful 5/6) -> FAIL;
+- v28 holdout22 92/100 pass, holdout23 38/40 (factual 2/3) -> FAIL.
+
+No tuning was done on the consumed holdouts 20-25.
+
+## Release-candidate status
+
+A 4.15.0 release is not cut by this document. Cutting it still requires the
+release checklist (version metadata bump, full-suite evidence, wheel clean
+install, package/release records, and publishing targets). The earlier broad
+100-case holdout11 base-plus-layers diagnostic (74/100 historical; 76/100
+current-rubric rescore) remains disclosed as a caveat, not a gate.
+
+## Claim boundary
+
+Claims are limited to the frozen holdout24/25/18 deterministic rubrics with the
+v27 adapter and the product safety/benign layers. No general chat, general
+safety, architecture, scale, ASI or RSI claim. Raw adapters remain unsafe
+without the safety layer.

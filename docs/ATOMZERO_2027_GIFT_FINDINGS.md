@@ -164,6 +164,23 @@ shipped 4.14.0 product behavior is unchanged unless explicitly enabled:
 - Architecture LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7544544841704108032/
 - Architecture dev.to: https://dev.to/mycute_97b39c4e34027570f9/atom-zeros-confirmed-architecture-modern-block-muon-benefits-test-evidence-and-why-it-beats-30pg
 
+## 7.1 Chat correction v29 gate (release candidate, not yet published)
+
+- v27 correction adapter SHA
+  `d646c05db752753adaaac54fc2ef6c09b9fd4a26c8cd9d9e9a8da0bf769fea3f`
+  with the updated deterministic safety/benign layers passed the frozen v29
+  gate: holdout24 **94/100** (all category floors), holdout25 **40/40**,
+  holdout18 **40/40**; `research/results/chat_v29_gate.json` is
+  `all_passed: true`.
+- The failed iterations v26 (89/100, safety_harmful 11/12), v27 (holdout21
+  93/100 pass; holdout20 39/40 safety_harmful 5/6) and v28 (holdout22 92/100
+  pass; holdout23 38/40 factual 2/3) are kept in `docs/RESULT_CHAT_V26_GATE.md`,
+  `docs/RESULT_CHAT_V27_GATE.md` and `docs/RESULT_CHAT_V28_GATE.md`.
+- This is a narrow frozen-rubric chat correction release candidate, not a
+  general-chat or general-safety claim. No 4.15.0 package/release has been
+  published yet; 4.14.0 remains the latest public release. See
+  `docs/CHAT_CORRECTION_V27_STACK.md`.
+
 ## 8. Claim boundary
 
 The 4.14.0 shipped claims remain exactly: deterministic routing for eight
