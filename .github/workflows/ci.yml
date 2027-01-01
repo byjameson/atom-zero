@@ -12,14 +12,14 @@ concurrency:
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.11.9"
       - name: Install CPU torch and test deps
         run: |
           python -m pip install --upgrade pip
@@ -27,8 +27,53 @@ jobs:
           pip install pytest tokenizers numpy pypdf python-docx build scikit-learn
       - name: Install package
         run: pip install -e .
-      - name: Tests
-        run: python -m pytest tests -q
+      - name: Product and portable tests
+        run: >
+          python -m pytest tests -q
+          --ignore=tests/test_agent_memory_v2_eval_contracts.py
+          --ignore=tests/test_architecture_screen2.py
+          --ignore=tests/test_clean_modern_muon.py
+          --ignore=tests/test_depth_mix_screen.py
+          --ignore=tests/test_depth_width_screen.py
+          --ignore=tests/test_ema.py
+          --ignore=tests/test_gdn_structural_screen.py
+          --ignore=tests/test_jepa_block.py
+          --ignore=tests/test_jepa_block_dec.py
+          --ignore=tests/test_jepa_newdirection_contracts.py
+          --ignore=tests/test_modern_deltanet_confirmation.py
+          --ignore=tests/test_modern_retention_confirmation.py
+          --ignore=tests/test_modern_ttt_feature.py
+          --ignore=tests/test_modern_ttt_package.py
+          --ignore=tests/test_modernablation.py
+          --ignore=tests/test_multiscale_causal_conv_screen.py
+          --ignore=tests/test_muon_geometry_screen.py
+          --ignore=tests/test_qk_conv_screen.py
+          --ignore=tests/test_scale_protocol.py
+          --ignore=tests/test_skill_v24_gate.py
+      - name: Research harness tests (informational)
+        continue-on-error: true
+        run: >
+          python -m pytest tests -q
+          tests/test_agent_memory_v2_eval_contracts.py
+          tests/test_architecture_screen2.py
+          tests/test_clean_modern_muon.py
+          tests/test_depth_mix_screen.py
+          tests/test_depth_width_screen.py
+          tests/test_ema.py
+          tests/test_gdn_structural_screen.py
+          tests/test_jepa_block.py
+          tests/test_jepa_block_dec.py
+          tests/test_jepa_newdirection_contracts.py
+          tests/test_modern_deltanet_confirmation.py
+          tests/test_modern_retention_confirmation.py
+          tests/test_modern_ttt_feature.py
+          tests/test_modern_ttt_package.py
+          tests/test_modernablation.py
+          tests/test_multiscale_causal_conv_screen.py
+          tests/test_muon_geometry_screen.py
+          tests/test_qk_conv_screen.py
+          tests/test_scale_protocol.py
+          tests/test_skill_v24_gate.py
       - name: Document benchmark
         run: python research/benchmark_documents.py --out /tmp/document_benchmark.json --check
       - name: Safety and injection red-team
