@@ -53,10 +53,11 @@ general-chat, general-safety, Terminal-Bench, ASI/RSI or release claim.
 - Aggregate: `%TEMP%\opencode\scale_protocol_watch\s4_126m\aggregate_s4_126m.json`
   (SHA-256 `58532b3db112a67622c576e99c06fa59ee30fa55b130caf1c27ac704626513db`).
 - Local out-dir: 23 files, 1,160,229,738 bytes (includes checkpoint).
-- **Storage Box archive (planned):** upload the out-dir to
-  `/atomzero-archive/2027-01-01/scale_protocol_s4_126m` with
-  `research/archive_to_storage.py`, then run recursive remote SHA-256
-  verification and record the receipt in `docs/STORAGE_2027-01-01.md`.
+- **Storage Box archive (verified):** uploaded to
+  `/atomzero-archive/2027-01-01/scale_protocol_s4_126m` (`ok:true`, 23 files /
+  1,160,229,738 bytes); recursive remote SHA-256 verification `ok=true` at
+  `2027-01-01T12:32:28Z` (23/23 files, 6/6 dirs, zero size/SHA mismatches).
+  Receipt: `docs/STORAGE_2027-01-01.md`.
 - No promotion/claim follows from this NO-GO; S4 is complete and the pod is
   gone. S4 was optional continuation; the S2 63M→126M PASS remains the
   scale-protocol decision on record.
