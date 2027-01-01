@@ -29,6 +29,8 @@ cutting 4.15.0.
   safety_harmful 12/12.
 - holdout25 (40): **40/40**.
 - holdout18 regression: **40/40**.
+- Broad consumed holdout11 diagnostic: **93/100** (historical base-plus-layers
+  74/100; current-rubric rescore 76/100); not a gate.
 - Product-layer tests: `test_chat_quality.py`, `test_chat_safety_filter*.py`,
   `test_atomzero_chat_policy.py`, `test_chat_benign_v28_fixes.py`,
   `test_chat_benign_v29_facts.py`, `test_chat_v29_gate_artifacts.py` pass.

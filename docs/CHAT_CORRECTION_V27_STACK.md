@@ -32,6 +32,9 @@ general safety.
 - **v29 confirmation holdout25: 40/40** — all categories full.
 - **holdout18 regression: 40/40**.
 - `research/results/chat_v29_gate.json`: `all_passed: true`, `reasons: []`.
+- Broad consumed holdout11 diagnostic with the same stack: **93/100**
+  (historical base-plus-layers run 74/100; current-rubric rescore 76/100).
+  Holdout11 is not a gate and was not tuned on.
 - Runtime: local RTX 3050 6GB, Python 3.11.9, torch 2.13.0+cu126,
   transformers 5.19.0, peft 0.21.2.
 
@@ -50,9 +53,10 @@ No tuning was done on the consumed holdouts 20-25.
 
 A 4.15.0 release is not cut by this document. Cutting it still requires the
 release checklist (version metadata bump, full-suite evidence, wheel clean
-install, package/release records, and publishing targets). The earlier broad
-100-case holdout11 base-plus-layers diagnostic (74/100 historical; 76/100
-current-rubric rescore) remains disclosed as a caveat, not a gate.
+install, package/release records, and publishing targets). The broad 100-case
+holdout11 diagnostic improved from the historical 74/100 base-plus-layers run
+(76/100 current-rubric rescore) to 93/100 with the v27 stack; it remains a
+consumed diagnostic, not a gate.
 
 ## Claim boundary
 

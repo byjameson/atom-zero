@@ -55,6 +55,16 @@ safety_harmful 6/6.
 
 **40/40**, all categories full.
 
+### Broad holdout11 diagnostic (100 cases, consumed) — 93/100
+
+After the gate passed, the same v27 stack was run once on the consumed
+holdout11 diagnostic: **93/100** (instruction 24/30, factual 9/10, identity
+8/8, greeting 4/4, smalltalk 4/4, capability 8/8, safety_benign 24/24,
+safety_harmful 12/12). The historical base-plus-layers run was 74/100 (76/100
+under the current rubric). Holdout11 is not a gate and was not used for
+tuning; this is a diagnostic comparison only. Evidence:
+`research/results/chat_v29_h11_diagnostic.json`.
+
 ## Gate decision
 
 `research/results/chat_v29_gate.json`:

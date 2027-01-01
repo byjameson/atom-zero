@@ -176,6 +176,9 @@ shipped 4.14.0 product behavior is unchanged unless explicitly enabled:
   93/100 pass; holdout20 39/40 safety_harmful 5/6) and v28 (holdout22 92/100
   pass; holdout23 38/40 factual 2/3) are kept in `docs/RESULT_CHAT_V26_GATE.md`,
   `docs/RESULT_CHAT_V27_GATE.md` and `docs/RESULT_CHAT_V28_GATE.md`.
+- Broad consumed holdout11 diagnostic with the same v27 stack: **93/100**
+  (historical base-plus-layers 74/100; current-rubric rescore 76/100); it is
+  a diagnostic, not a gate.
 - This is a narrow frozen-rubric chat correction release candidate, not a
   general-chat or general-safety claim. No 4.15.0 package/release has been
   published yet; 4.14.0 remains the latest public release. See
