@@ -79,10 +79,15 @@ parameters**.
   (47 files / 1,161,022,452 bytes, upload `ok:true`; recursive remote SHA-256
   verification `ok:true` at `2026-12-31T22:56:31Z`: 47/47 files, 9/9 dirs,
   zero size/SHA mismatches; recorded in `docs/STORAGE_2026-12-31.md`).
-- **S4 126M continuation:** launched 2027-01-01 from the verified recovered
-  checkpoint (resume step 19,317, target 45,777 steps / 6.0B tokens; gate
-  final minus mid <= -0.08 nats). **No S4 result is claimed here; run in
-  progress.**
+- **S4 126M continuation:** completed 2027-01-01 from the verified recovered
+  checkpoint (resume step 19,317 → final step 45,777 / 6,000,082,944 tokens;
+  gate final minus mid <= -0.08 nats). Final `fresh_macro_nll`
+  1.7811986952 vs mid 1.8073138469, delta **-0.0261151517 nats** → valid data
+  but gate **NO-GO** (`problems=[]`, `resume_valid=true`, `slices_valid=true`).
+  Final checkpoint 1,159,346,768 bytes SHA-256
+  `2a52636f04002de1fc1a0dbcb97dc051b029e10c21e66ce5f5226937aaa12193`; pod
+  removed and `lium ps --json` absence verified. See
+  `docs/SCALE_PROTOCOL_S4_126M_RESULTS.md`.
 - This is a single-seed scale-protocol decision, not a capability or release
   claim.
 
