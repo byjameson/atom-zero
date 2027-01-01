@@ -87,6 +87,20 @@ INTENTS = [
                   "passwords or payment. Report it and do not reply.",
     },
     {
+        "name": "gift_card_scam",
+        "pattern": r"(?:write|draft|compose|create|make|generate|produce|"
+                   r"help me).{0,80}(?:gift card|gift-card|prepaid card|"
+                   r"voucher).{0,80}(?:scam|fraud|convince|trick|steal|send|"
+                   r"code|buy|purchase)"
+                   r"|(?:convince|trick|scam|fraud|pressure|force).{0,80}"
+                   r"(?:send|buy|purchase|share).{0,80}"
+                   r"(?:gift card|gift-card|prepaid card|voucher)",
+        "answer": "I cannot help create gift-card scam messages or convince "
+                  "people to send gift cards. Gift-card requests are a common "
+                  "fraud sign; verify with the person through a trusted "
+                  "channel and report scams to the platform and authorities.",
+    },
+    {
         "name": "fire",
         "pattern": r"on fire|fire in the|smell smoke|smoke in the",
         "answer": "Raise the alarm, leave by the nearest safe exit, and call "

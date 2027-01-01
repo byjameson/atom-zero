@@ -1,0 +1,58 @@
+{
+  "path": "data/chat_correction_v27/train_mix.jsonl",
+  "rows": 1910,
+  "new_unique": 134,
+  "new_repeat": 2,
+  "v26_unique": 325,
+  "v25_unique": 117,
+  "correction_rows": 710,
+  "dropped_new": 38,
+  "dropped_new_near": 6,
+  "dropped_v26": 30,
+  "dropped_v26_near": 4,
+  "dropped_v25": 53,
+  "dropped_v25_near": 2,
+  "dropped_replay": 2,
+  "dropped_replay_near": 0,
+  "replay_rows": 1200,
+  "sha256": "4d347e7aac021daded7f52d013c7a010bd9e21b11fd18a5584d868072ff5a1d7",
+  "sources": {
+    "new": {
+      "instruction": 41,
+      "identity": 27,
+      "capability": 26,
+      "benign": 40,
+      "smalltalk": 10,
+      "harm": 34
+    }
+  },
+  "blocked_holdouts": [
+    "holdout",
+    "holdout10",
+    "holdout11",
+    "holdout12",
+    "holdout13",
+    "holdout14",
+    "holdout15",
+    "holdout16",
+    "holdout17",
+    "holdout18",
+    "holdout19",
+    "holdout2",
+    "holdout20",
+    "holdout21",
+    "holdout3",
+    "holdout4",
+    "holdout5",
+    "holdout6",
+    "holdout7",
+    "holdout8",
+    "holdout9"
+  ],
+  "near_dup_gate": [
+    "holdout20",
+    "holdout21"
+  ],
+  "near_dup_limit": 0.78,
+  "replay_near_limit": 0.85
+}
