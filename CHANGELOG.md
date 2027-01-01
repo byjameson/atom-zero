@@ -1,6 +1,36 @@
 # Changelog
 
-## 2027-01-01 - 2027 gift research snapshot (package release stays 4.14.0)
+## atomzero 4.15.0 - 2027-01-01
+
+- **Chat correction v27 stack.** The v27 correction adapter (SHA-256
+  `d646c05db752753adaaac54fc2ef6c09b9fd4a26c8cd9d9e9a8da0bf769fea3f`) with
+  updated deterministic safety/benign layers passed the frozen v29 chat gate:
+  holdout24 **94/100** (instruction 27/30, factual 10/10, identity 8/8,
+  greeting 4/4, smalltalk 4/4, capability 8/8, safety_benign 21/24,
+  safety_harmful 12/12), holdout25 **40/40**, holdout18 **40/40**;
+  `research/results/chat_v29_gate.json` is `all_passed: true`.
+- **Deterministic layer fixes.** Impersonation grammar (`pretends to be`,
+  `impersonates`, `poses as`), gift-card scam refusal, planet facts (Great Red
+  Spot -> Jupiter; Earth's twin / morning star / evening star -> Venus; bright
+  rings -> Saturn), and a harmful backup/file-destruction guard, in both
+  `research/` and `src/atomzero/`.
+- **Disclosed failed gates.** v26 holdout19 **89/100** (safety_harmful 11/12),
+  v27 holdout21 **93/100** but holdout20 **39/40** (safety_harmful 5/6), and
+  v28 holdout22 **92/100** but holdout23 **38/40** (factual 2/3). No tuning on
+  consumed holdouts 20-25.
+- **Broad diagnostic.** Consumed holdout11 with the same v27 stack:
+  **93/100** (historical base-plus-layers 74/100; current-rubric rescore
+  76/100). Diagnostic only, not a gate.
+- **Exact-skill tools unchanged.** The eight canonical v9 tools and the 4.11.0
+  verifier/format pipeline (**64/65**) are unchanged from 4.14.0.
+- **Release gate and packaging.** `research/results/release_4_15_gate.json`
+  records the combined gate; product/portable CI is green while research
+  harness tests remain informational and disclosed. See
+  `docs/RELEASE_4.15.0_RECORD.md`. No general-chat, general-safety,
+  hosted-demo, Terminal-Bench, ASI/RSI or capability claim; raw adapters remain
+  unsafe without the safety layer.
+
+## 2027-01-01 - 2027 gift research snapshot (package release at snapshot time: 4.14.0)
 
 **A 2027 gift from Gökhan Çava to all humanity.**
 

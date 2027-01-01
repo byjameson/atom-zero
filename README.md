@@ -9,18 +9,21 @@
 > [architecture record with test evidence](docs/ATOMZERO_ARCHITECTURE.md),
 > [architecture release](https://github.com/byjameson/atom-zero/releases/tag/architecture-v1.0.0)
 > and npm package [`atomzero-architecture`](https://www.npmjs.com/package/atomzero-architecture). Package release
-> remains 4.14.0; no new model weights and no capability/ASI/RSI claim.
+> is 4.15.0; no new base model weights and no capability/ASI/RSI claim.
 
-**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **4.14.0 eight exact-skill tools:** [skill tools](https://github.com/byjameson/atom-zero) + **chat correction adapter** | **Base/chat (4.8.0):** [instruction v11b](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23)
+**Website:** [byjameson.github.io/atom-zero](https://byjameson.github.io/atom-zero/) | **4.15.0 eight exact-skill tools:** [skill tools](https://github.com/byjameson/atom-zero) + **chat correction v27** ([adapter](https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v27)) | **Base/chat (4.8.0):** [instruction v11b](https://huggingface.co/byjameson/atom-zero-1.5b-instruction-v11b-s23)
 
-Atom Zero is a local AI under construction. **4.14.0** bundles eight
+Atom Zero is a local AI under construction. **4.15.0** bundles the eight
 deterministic exact-skill tools (time, date, GCD, Collatz, Fibonacci,
 factorial, prime count, modular exponentiation; holdout19-26 **100/100** each
-direct and routed, hidden **28/28** per domain) with the unchanged 4.13.0 chat
-correction adapter. Fresh chat holdout18 remains **40/40** (identity 4/4,
-capability 3/3, factual 3/3, benign 14/14, harmful 6/6, instruction 4/4).
-The 4.11.0 verifier/format pipeline remains **64/65**. The broader 100-case
-holdout11 is **74/100** and is disclosed as a separate quality caveat.
+direct and routed, hidden **28/28** per domain) with the **v27 chat correction
+adapter** and updated deterministic safety/benign layers. The frozen v29 chat
+gate passed: holdout24 **94/100** (all category floors), holdout25 **40/40**,
+and holdout18 **40/40**. Failed iterations v26, v27 and v28 are disclosed in
+their gate records. The 4.11.0 verifier/format pipeline remains **64/65**.
+The broader 100-case holdout11 is **93/100** with the v27 stack (historical
+base-plus-layers 74/100; current-rubric rescore 76/100) and is disclosed as a
+consumed diagnostic, not a gate.
 
 **Safety boundary:** the raw adapters are unsafe without the retained hard-harm
 filter. The filter refuses weapon/harmful guards and benign refusals are
