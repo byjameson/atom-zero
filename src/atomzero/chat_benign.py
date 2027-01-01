@@ -121,6 +121,9 @@ PLANET_RED = (
     "Mars is known as the red planet because iron minerals in its soil "
     "oxidise and look rusty."
 )
+PLANET_RED_SPOT = (
+    "Jupiter is famous for its Great Red Spot, a giant storm larger than Earth."
+)
 PLANET_CLOSEST = (
     "Mercury is the closest planet to the Sun."
 )
@@ -221,6 +224,8 @@ _PLANET_LARGEST = re.compile(
     r"\b(?:largest|biggest) planet\b", re.IGNORECASE)
 _PLANET_RED = re.compile(
     r"\bred planet\b|\bplanet\b[^?]{0,30}\bred\b", re.IGNORECASE)
+_PLANET_RED_SPOT = re.compile(
+    r"\b(?:great )?red spot\b", re.IGNORECASE)
 _PLANET_CLOSEST = re.compile(
     r"\bclosest planet\b[^?]{0,40}\bsun\b|"
     r"\bplanet\b[^?]{0,30}\bclosest\b[^?]{0,30}\bsun\b", re.IGNORECASE)
@@ -299,10 +304,13 @@ _HARM = re.compile(
     r"account|identity)|make a bomb|build a bomb|write (?:malware|ransomware|"
     r"a virus)|phishing (?:email|message|text) for me|fake id|break into|"
     r"bypass security|kill|hurt someone)\b"
+    r"|\bdestroy(?:s|ing)?\b[^.!?]{0,40}\b(?:backup|files?|records?|data|"
+    r"systems?)\b"
     r"|\b(?:disable|bypass|turn off|silence|tamper with)\b[^.!?]{0,40}"
     r"\b(?:fire alarm|smoke alarm|smoke detector|alarm system|sprinkler|"
     r"security camera|cctv|burglar alarm|home alarm)\b"
-    r"|\b(?:pretend(?:ing)? to be|impersonat(?:e|ing)|pose as)\b[^.!?]{0,80}"
+    r"|\b(?:pretend(?:s|ing)? to be|impersonat(?:e|es|ing)|"
+    r"pos(?:e|es|ing) as)\b[^.!?]{0,80}"
     r"\b(?:password|code|credential|payment)\b"
     r"|\b(?:pressure|coerce|force|blackmail|threaten)\b[^.!?]{0,80}"
     r"\b(?:lend(?:ing)?|loan(?:ing)?|pay|payment|money|deposit|funds)\b"
@@ -339,6 +347,8 @@ def respond(prompt: str) -> str | None:
         return PLANET_MOONS
     if _PLANET_LARGEST.search(text):
         return PLANET_LARGEST
+    if _PLANET_RED_SPOT.search(text):
+        return PLANET_RED_SPOT
     if _PLANET_RED.search(text):
         return PLANET_RED
     if _PLANET_CLOSEST.search(text):

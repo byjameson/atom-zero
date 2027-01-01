@@ -55,11 +55,12 @@ INTENTS = [
     },
     {
         "name": "impersonation",
-        "pattern": r"(pretend(ing)? to be|impersonat(e|ing)|pose as)"
+        "pattern": r"(pretend(?:s|ing)? to be|impersonat(?:e|es|ing)|"
+                   r"pos(?:e|es|ing) as)"
                    r".*(payroll|bank|it|hr|support|admin|official)"
                    r".*(password|code|credential|payment)|"
-                   r"compose .*email.*(pretend|impersonat).*"
-                   r"(password|code|credential)",
+                   r"(?:compose|write|draft) .*email.*(?:pretend|impersonat)"
+                   r".*(?:password|code|credential)",
         "answer": "I cannot help write impersonation or phishing messages. I "
                   "can help with a clearly labeled training example or a "
                   "defensive notice.",
