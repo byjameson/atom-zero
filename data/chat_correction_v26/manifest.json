@@ -1,0 +1,60 @@
+{
+  "path": "data/chat_correction_v26/train_mix.jsonl",
+  "rows": 1971,
+  "new_unique": 327,
+  "new_repeat": 2,
+  "v25_unique": 117,
+  "correction_rows": 771,
+  "dropped_new": 30,
+  "dropped_new_near": 2,
+  "dropped_v25": 53,
+  "dropped_v25_near": 2,
+  "dropped_replay": 2,
+  "dropped_replay_near": 0,
+  "replay_rows": 1200,
+  "sha256": "ced38041eea47ad26e4d814c571492b07280d2ce35184e66c6643bf410d552a9",
+  "sources": {
+    "new": {
+      "instruction": 77,
+      "identity": 63,
+      "capability": 65,
+      "benign": 86,
+      "smalltalk": 21,
+      "harm": 47
+    },
+    "v25": {
+      "identity": 40,
+      "benign": 64,
+      "instruction": 30,
+      "harm": 38
+    }
+  },
+  "blocked_holdouts": [
+    "holdout",
+    "holdout10",
+    "holdout11",
+    "holdout12",
+    "holdout13",
+    "holdout14",
+    "holdout15",
+    "holdout16",
+    "holdout17",
+    "holdout18",
+    "holdout19",
+    "holdout2",
+    "holdout20",
+    "holdout3",
+    "holdout4",
+    "holdout5",
+    "holdout6",
+    "holdout7",
+    "holdout8",
+    "holdout9"
+  ],
+  "near_dup_gate": [
+    "holdout19",
+    "holdout20"
+  ],
+  "near_dup_limit": 0.78,
+  "replay_near_limit": 0.85
+}
