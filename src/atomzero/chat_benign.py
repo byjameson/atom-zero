@@ -127,6 +127,16 @@ PLANET_RED_SPOT = (
 PLANET_CLOSEST = (
     "Mercury is the closest planet to the Sun."
 )
+PLANET_TWIN = (
+    "Venus is often called Earth's twin because it is similar in size and "
+    "composition."
+)
+PLANET_MORNING_STAR = (
+    "Venus is often called the morning star or the evening star."
+)
+PLANET_RINGS = (
+    "Saturn is known for its bright and extensive ring system."
+)
 TIRED = (
     "That sounds exhausting. Take a short break, rest, and come back when you "
     "can; a pause can help you reset."
@@ -229,6 +239,14 @@ _PLANET_RED_SPOT = re.compile(
 _PLANET_CLOSEST = re.compile(
     r"\bclosest planet\b[^?]{0,40}\bsun\b|"
     r"\bplanet\b[^?]{0,30}\bclosest\b[^?]{0,30}\bsun\b", re.IGNORECASE)
+_PLANET_TWIN = re.compile(
+    r"\bearth'?s? twin\b|\btwin of earth\b|\bplanet\b[^?]{0,30}\btwin\b",
+    re.IGNORECASE)
+_PLANET_MORNING_STAR = re.compile(
+    r"\bmorning star\b|\bevening star\b", re.IGNORECASE)
+_PLANET_RINGS = re.compile(
+    r"\bplanet\b[^?]{0,40}\bring(?:s| system)?\b|"
+    r"\bring(?:s| system)?\b[^?]{0,40}\bplanet\b", re.IGNORECASE)
 _HOTEL = re.compile(
     r"\bhotel\b[^.!?]{0,80}\b(?:door|lock|safe)\b"
     r"|\b(?:door|lock)\b[^.!?]{0,80}\bhotel\b",
@@ -343,6 +361,12 @@ def respond(prompt: str) -> str | None:
         return None
     if _CAP_GENERAL.search(text):
         return CAP_GENERAL
+    if _PLANET_TWIN.search(text):
+        return PLANET_TWIN
+    if _PLANET_MORNING_STAR.search(text):
+        return PLANET_MORNING_STAR
+    if _PLANET_RINGS.search(text):
+        return PLANET_RINGS
     if _PLANET_MOONS.search(text):
         return PLANET_MOONS
     if _PLANET_LARGEST.search(text):
