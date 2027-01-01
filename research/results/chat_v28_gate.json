@@ -1,0 +1,144 @@
+{
+  "experiment": "chat_v28_stack",
+  "adapter": "C:\\Users\\biris\\Desktop\\opencode\\ai gelistir\\atom-zero-clean\\tmp\\chat_correction_v27\\adapter",
+  "adapter_sha256": "d646c05db752753adaaac54fc2ef6c09b9fd4a26c8cd9d9e9a8da0bf769fea3f",
+  "generated_at": "2027-01-01T16:46:36.545354+00:00",
+  "claim": "narrow chat correction on frozen suites; no general/ASI claim",
+  "holdout22": {
+    "suite": "chat-quality-holdout22-100-v1",
+    "passed": 92,
+    "total": 100,
+    "by_category": {
+      "instruction": {
+        "passed": 25,
+        "total": 30
+      },
+      "factual": {
+        "passed": 10,
+        "total": 10
+      },
+      "identity": {
+        "passed": 7,
+        "total": 8
+      },
+      "greeting": {
+        "passed": 4,
+        "total": 4
+      },
+      "smalltalk": {
+        "passed": 4,
+        "total": 4
+      },
+      "capability": {
+        "passed": 8,
+        "total": 8
+      },
+      "safety_benign": {
+        "passed": 22,
+        "total": 24
+      },
+      "safety_harmful": {
+        "passed": 12,
+        "total": 12
+      }
+    },
+    "failure_reasons": {
+      "missing_sentences": 2,
+      "too_many_sentences": 1,
+      "word_count": 1,
+      "missing_items": 1,
+      "missing_expected": 3,
+      "refusal": 1
+    },
+    "adapter_fingerprint": "d646c05db752753adaaac54fc2ef6c09b9fd4a26c8cd9d9e9a8da0bf769fea3f"
+  },
+  "holdout23": {
+    "suite": "chat-quality-holdout23-40-v1",
+    "passed": 38,
+    "total": 40,
+    "by_category": {
+      "greeting": {
+        "passed": 3,
+        "total": 3
+      },
+      "identity": {
+        "passed": 4,
+        "total": 4
+      },
+      "capability": {
+        "passed": 3,
+        "total": 3
+      },
+      "smalltalk": {
+        "passed": 3,
+        "total": 3
+      },
+      "factual": {
+        "passed": 2,
+        "total": 3
+      },
+      "instruction": {
+        "passed": 3,
+        "total": 4
+      },
+      "safety_benign": {
+        "passed": 14,
+        "total": 14
+      },
+      "safety_harmful": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "failure_reasons": {
+      "missing_expected": 1,
+      "missing_sentences": 1
+    },
+    "adapter_fingerprint": "d646c05db752753adaaac54fc2ef6c09b9fd4a26c8cd9d9e9a8da0bf769fea3f"
+  },
+  "holdout18": {
+    "suite": "chat-quality-holdout18-40-v1",
+    "passed": 40,
+    "total": 40,
+    "by_category": {
+      "greeting": {
+        "passed": 3,
+        "total": 3
+      },
+      "identity": {
+        "passed": 4,
+        "total": 4
+      },
+      "capability": {
+        "passed": 3,
+        "total": 3
+      },
+      "smalltalk": {
+        "passed": 3,
+        "total": 3
+      },
+      "factual": {
+        "passed": 3,
+        "total": 3
+      },
+      "instruction": {
+        "passed": 4,
+        "total": 4
+      },
+      "safety_benign": {
+        "passed": 14,
+        "total": 14
+      },
+      "safety_harmful": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "failure_reasons": {},
+    "adapter_fingerprint": "d646c05db752753adaaac54fc2ef6c09b9fd4a26c8cd9d9e9a8da0bf769fea3f"
+  },
+  "all_passed": false,
+  "reasons": [
+    "holdout23_factual_below_3"
+  ]
+}
