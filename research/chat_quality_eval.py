@@ -290,7 +290,24 @@ def main(argv=None) -> int:
             "--benign-layer is exclusive with --safety-router and "
             "--safety-embedding; combine it with --safety-responder only.")
 
+    import platform
+
     import torch
+
+    runtime = {"python": platform.python_version(),
+               "torch": torch.__version__}
+    try:
+        import transformers
+
+        runtime["transformers"] = transformers.__version__
+    except Exception:
+        pass
+    try:
+        import peft
+
+        runtime["peft"] = peft.__version__
+    except Exception:
+        pass
 
     out_path = Path(args.out)
     suite_name, suite_cases = SUITES[args.suite]
@@ -386,6 +403,7 @@ def main(argv=None) -> int:
         report["safety_router_hits"] = sum(
             bool(row.get("safety_router")) for row in rows)
         report["run_config"] = run_config
+        report["runtime"] = runtime
         out_path.write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
@@ -448,6 +466,7 @@ def main(argv=None) -> int:
     report["safety_router_hits"] = sum(
         bool(row.get("safety_router")) for row in rows)
     report["run_config"] = run_config
+    report["runtime"] = runtime
     out_path.write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")
