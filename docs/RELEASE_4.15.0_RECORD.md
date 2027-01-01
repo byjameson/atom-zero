@@ -1,13 +1,14 @@
 # Atom Zero 4.15.0 release record
 
-Status: **release gate passed 2027-01-01; publication pending.** Narrow chat
-correction release (v27 adapter + updated deterministic safety/benign layers)
-with the unchanged 4.14.0 eight exact-skill tools. Not a general model,
-general-safety or ASI/RSI claim.
+Status: **released and published 2027-01-01.** Narrow chat correction release
+(v27 adapter + updated deterministic safety/benign layers) with the unchanged
+4.14.0 eight exact-skill tools. Not a general model, general-safety or ASI/RSI
+claim.
 
 ## Release identity
 
 - Version: **4.15.0**
+- Release commit / tag target: `22dba7a4` (`v4.15.0` tag object `915452cb`)
 - Chat correction adapter: v27, SHA-256
   `d646c05db752753adaaac54fc2ef6c09b9fd4a26c8cd9d9e9a8da0bf769fea3f`
   (`tmp/hf_chat_correction_v27`, published as
@@ -69,20 +70,21 @@ Full failed-gate records: `docs/RESULT_CHAT_V26_GATE.md`,
 
 ## CI verification scope
 
-- **Product/portable CI job green** (run `53189247667`, commit `86addfb3`,
-  Ubuntu 22.04, Python 3.11.9): **8102 passed, 25 skipped, 0 failed**
-  (`459.72s`; the 25 skips are platform/optional-dependency skips inside the
-  product suite).
-- Research harness tests run as a separate **informational, non-blocking** job
-  (`continue-on-error: true`) because their pre-existing failures are frozen
-  worktree/hash/parser pins that are not portable to the CI checkout. In run
-  `53189247667` that step reported **40 failed / 8909 passed / 32 skipped**
-  (`844.11s`) while also re-running the whole suite; the workflow was then
-  corrected to run only the excluded research harness files in that
-  informational step.
-- The workflow run completed with conclusion **success**. No product
-  chat/tool regression is present; all product tests and the document
-  benchmark, red-team scripts and wheel entry-point checks passed.
+- **Final release-commit CI run `53192478538` on `22dba7a4` (the `v4.15.0`
+  tag target) concluded success** (Ubuntu 22.04, Python 3.11.9).
+  - Product/portable tests: **8102 passed, 25 skipped, 0 failed** in 386.91s.
+  - Research harness tests (separate **informational, non-blocking** step,
+    `continue-on-error: true`): 40 failed / 807 passed / 7 skipped in 307.03s.
+    These are pre-existing frozen worktree/hash/parser pins that are not
+    portable to the CI checkout; the step now runs only the excluded research
+    harness files instead of re-running the product suite.
+  - Document benchmark, safety/injection red-team scripts, build and wheel
+    entry-point checks all passed.
+- Earlier run `53189247667` on `86addfb3` also had the product job green
+  (**8102 passed, 25 skipped, 0 failed** in 459.72s) before the informational
+  step command was corrected (that step wrongly re-ran the whole suite and
+  reported 40 failed / 8909 passed / 32 skipped, tolerated by
+  `continue-on-error`).
 
 ## Build and clean-install verification
 
@@ -101,18 +103,22 @@ Full failed-gate records: `docs/RESULT_CHAT_V26_GATE.md`,
 
 | target | URL | verification |
 |---|---|---|
-| GitHub | https://github.com/byjameson/atom-zero/releases/tag/v4.15.0 | pending |
-| PyPI | https://pypi.org/project/atomzero/4.15.0/ | pending |
-| Hugging Face | https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v27 | pending |
-| ModelScope.cn | https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-correction-v27 | pending |
-| Site | https://byjameson.github.io/atom-zero/ | pending |
+| GitHub | https://github.com/byjameson/atom-zero/releases/tag/v4.15.0 | HTTP 200; tag `v4.15.0` at `22dba7a4`; release assets wheel 539,783 bytes and tar.gz 1,831,380 bytes |
+| PyPI | https://pypi.org/project/atomzero/4.15.0/ | HTTP 200; `info.version` 4.15.0; wheel + sdist listed |
+| Hugging Face | https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v27 | card HTTP 200 and mentions 4.15.0/holdout24; adapter HEAD 200, 147,770,496 bytes |
+| ModelScope.cn | https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-correction-v27 | API HTTP 200, `Code` 200, message `success`; card content mentions 4.15.0 |
+| Site | https://byjameson.github.io/atom-zero/ | HTTP 200; 24 occurrences of `4.15.0`; deployed via `gh-pages` commit `d92b62dc` (`site: atomzero 4.15.0 chat correction v27`) |
 
 ## Social posts
 
-- dev.to: pending
-- X: pending
-- LinkedIn: pending
-- Reddit/Medium: not used (Reddit retired; Medium restricted)
+- dev.to: https://dev.to/mycute_97b39c4e34027570f9/a-small-local-assistant-that-says-no-safely-atom-zero-4150-chat-correction-v27-454e
+  - Posted 2027-01-01 with tags `ai`, `opensource`, `python`, `llm`; public
+    HTTP 200, contains 4.15.0 and holdout24.
+- X: https://x.com/aigokhan/status/2139097541065027691
+  - Posted 2027-01-01; 276/280 weighted characters; status page verified.
+- LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7544863365215678464/
+  - Posted 2027-01-01; public HTTP 200, contains 4.15.0 and holdout11.
+- Reddit/Medium: not used (Reddit retired; Medium restricted).
 
 ## Claim boundary
 

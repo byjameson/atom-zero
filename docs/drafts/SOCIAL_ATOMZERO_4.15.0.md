@@ -2,11 +2,10 @@
 
 ## X
 
-Atom Zero 4.15.0 is out: chat correction v27 stack at https://github.com/byjameson/atom-zero/releases/tag/v4.15.0
-
-Frozen v29 gate: holdout24 94/100, holdout25 40/40, holdout18 40/40. Failed v26/v27/v28 gates disclosed. Holdout11 diagnostic 93/100 (was 74/100), not a gate. Eight exact-skill tools unchanged. Raw adapters unsafe without the safety layer; no general-chat/ASI claim.
-
+Atom Zero 4.15.0: v27 chat correction stack
+Frozen v29 gate: holdout24 94/100, holdout25 40/40, holdout18 40/40. Failed v26-v28 disclosed. Holdout11 diagnostic 93/100 (was 74), not a gate. Eight exact-skill tools unchanged.
 pip install atomzero==4.15.0
+https://github.com/byjameson/atom-zero/releases/tag/v4.15.0
 
 ## LinkedIn
 

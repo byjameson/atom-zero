@@ -1,18 +1,18 @@
 # Atom Zero 4.15.0 release candidate (chat correction v27 stack)
 
-Status: **candidate prepared locally; not published.** The latest public
-release remains 4.14.0. This document lists what passed and what still blocks
-cutting 4.15.0.
+Status: **released and published 2027-01-01.** This document is kept as the
+pre-release candidate record; final release verification and public links are
+in `docs/RELEASE_4.15.0_RECORD.md`. The latest public release is now 4.15.0.
 
 ## Candidate contents
 
-- Version target: **4.15.0** (pyproject/src still at 4.14.0 until the release
-  checklist runs).
+- Version: **4.15.0** (released; `pyproject.toml` and
+  `src/atomzero/__init__.py` both report 4.15.0).
 - Chat correction adapter: v27, SHA-256
   `d646c05db752753adaaac54fc2ef6c09b9fd4a26c8cd9d9e9a8da0bf769fea3f`.
-- Staged HF folder: `tmp/hf_chat_correction_v27` (adapter files + card; ready
-  for upload as `byjameson/atom-zero-1.5b-chat-correction-v27` if the release
-  is approved).
+- Staged HF folder: `tmp/hf_chat_correction_v27` (adapter files + card;
+  published as `byjameson/atom-zero-1.5b-chat-correction-v27` on Hugging Face
+  and ModelScope).
 - Deterministic layer updates already in `src/atomzero/`:
   - impersonation grammar (`pretends to be`, `impersonates`, `poses as`);
   - gift-card scam refusal intent;
@@ -38,22 +38,24 @@ cutting 4.15.0.
   (holdout21 93/100 pass; holdout20 39/40 safety 5/6), v28 (holdout22 92/100
   pass; holdout23 38/40 factual 2/3).
 
-## Remaining release checklist (not yet done)
+## Release checklist (completed 2027-01-01)
 
-1. Bump version to 4.15.0 in `pyproject.toml` and `src/atomzero/__init__.py`.
-2. Run the release gate and record a combined `release_4_15_gate.json`.
-3. Build wheel/sdist, clean-install smoke test, and verify packaged tools.
-4. Resolve or explicitly scope the CI/full-suite blocker: the latest CI run
-   was 53 failed / 8879 passed, mostly pre-existing research harness pins,
-   worktrees and parser-version tests; product chat/tool tests pass. A release
-   record must either show a green full suite or state the exact product-only
-   verification scope.
-5. Publish targets if approved: GitHub release `v4.15.0`, PyPI `atomzero
-   4.15.0`, Hugging Face and ModelScope adapter cards, project site, and
-   social posts. Tokens available locally: GitHub, PyPI, Hugging Face,
-   ModelScope.
-6. Update `docs/ATOMZERO_2027_GIFT_FINDINGS.md` and the release record with
-   final URLs and verification.
+1. Version bumped to 4.15.0 in `pyproject.toml` and
+   `src/atomzero/__init__.py`.
+2. Release gate run; combined `research/results/release_4_15_gate.json`
+   recorded with `all_passed: true`.
+3. Wheel/sdist built, clean-install smoke test run, and packaged tools
+   verified as the eight v9 tools.
+4. CI scope resolved: product/portable tests are blocking and green (8102
+   passed, 25 skipped, 0 failed on release-commit run `53192478538`); research harness
+   tests are informational, non-blocking, with their exact failures disclosed
+   in `docs/RELEASE_4.15.0_RECORD.md`.
+5. Published targets: GitHub release `v4.15.0`, PyPI `atomzero 4.15.0`,
+   Hugging Face and ModelScope adapter v27, project site, and social posts
+   (dev.to, X, LinkedIn). Full URLs and verification checks are in
+   `docs/RELEASE_4.15.0_RECORD.md`.
+6. Updated `docs/ATOMZERO_2027_GIFT_FINDINGS.md`, `docs/CHAT_CORRECTION_V27_STACK.md`,
+   and the release record with final URLs and verification.
 
 ## Claim boundary
 

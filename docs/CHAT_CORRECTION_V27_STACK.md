@@ -1,9 +1,9 @@
-# v27 chat correction stack (v29 gate pass, release candidate)
+# v27 chat correction stack (v29 gate pass, released in 4.15.0)
 
-Status: **gate passed 2027-01-01; not yet published as a release.**
-The 4.14.0 package remains the latest public release. This document records the
-passing stack and the exact evidence; it does not claim general chat quality or
-general safety.
+Status: **gate passed 2027-01-01; released and published as part of 4.15.0 on
+2027-01-01.** The 4.15.0 package is the latest public release. This document
+records the passing stack and the exact evidence; it does not claim general
+chat quality or general safety.
 
 ## Components
 
@@ -49,14 +49,24 @@ All failed runs are kept in `docs/RESULT_CHAT_V26_GATE.md`,
 
 No tuning was done on the consumed holdouts 20-25.
 
-## Release-candidate status
+## Release status
 
-A 4.15.0 release is not cut by this document. Cutting it still requires the
-release checklist (version metadata bump, full-suite evidence, wheel clean
-install, package/release records, and publishing targets). The broad 100-case
-holdout11 diagnostic improved from the historical 74/100 base-plus-layers run
-(76/100 current-rubric rescore) to 93/100 with the v27 stack; it remains a
-consumed diagnostic, not a gate.
+4.15.0 was released and published on 2027-01-01 after the release checklist
+completed: version metadata 4.15.0, combined release gate `all_passed: true`,
+product CI green (8102 passed, 25 skipped, 0 failed), wheel clean-install
+smoke test, and publication targets verified. The broad 100-case holdout11
+diagnostic improved from the historical 74/100 base-plus-layers run (76/100
+current-rubric rescore) to 93/100 with the v27 stack; it remains a consumed
+diagnostic, not a gate.
+
+Published links:
+
+- GitHub release: https://github.com/byjameson/atom-zero/releases/tag/v4.15.0
+- PyPI: https://pypi.org/project/atomzero/4.15.0/
+- Hugging Face adapter: https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v27
+- ModelScope adapter: https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-correction-v27
+- Site: https://byjameson.github.io/atom-zero/
+- Full release record and social links: `docs/RELEASE_4.15.0_RECORD.md`
 
 ## Claim boundary
 

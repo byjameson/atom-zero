@@ -2,12 +2,13 @@
 
 **A 2027 gift from Gökhan Çava to all humanity.**
 
-Date: 2027-01-01. Status: **open research snapshot**. This document records the
-verified research findings and code changes since the public 4.14.0 release
-(2026-12-14). It does not ship new model weights and makes **no capability,
-general-chat, general-safety, Terminal-Bench, ASI/RSI or release claim**. The
-4.14.0 product path (eight exact-skill tools + chat correction adapter v25)
-remains the shipped package release.
+Date: 2027-01-01. Status: **open research snapshot; 4.15.0 published
+2027-01-01.** This document records verified research findings and code changes
+since the public 4.14.0 release (2026-12-14). It does not ship new model
+weights and makes **no capability, general-chat, general-safety, Terminal-Bench,
+ASI/RSI or release claim**. The current shipped package release is 4.15.0
+(narrow chat correction v27 stack + unchanged eight exact-skill tools; see
+`docs/RELEASE_4.15.0_RECORD.md`).
 
 ## 1. Architecture decision
 
@@ -164,7 +165,7 @@ shipped 4.14.0 product behavior is unchanged unless explicitly enabled:
 - Architecture LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7544544841704108032/
 - Architecture dev.to: https://dev.to/mycute_97b39c4e34027570f9/atom-zeros-confirmed-architecture-modern-block-muon-benefits-test-evidence-and-why-it-beats-30pg
 
-## 7.1 Chat correction v29 gate (release candidate, not yet published)
+## 7.1 Chat correction v29 gate (released in 4.15.0 on 2027-01-01)
 
 - v27 correction adapter SHA
   `d646c05db752753adaaac54fc2ef6c09b9fd4a26c8cd9d9e9a8da0bf769fea3f`
@@ -179,18 +180,30 @@ shipped 4.14.0 product behavior is unchanged unless explicitly enabled:
 - Broad consumed holdout11 diagnostic with the same v27 stack: **93/100**
   (historical base-plus-layers 74/100; current-rubric rescore 76/100); it is
   a diagnostic, not a gate.
-- This is a narrow frozen-rubric chat correction release candidate, not a
-  general-chat or general-safety claim. No 4.15.0 package/release has been
-  published yet; 4.14.0 remains the latest public release. See
-  `docs/CHAT_CORRECTION_V27_STACK.md`.
+- 4.15.0 was released and published on 2027-01-01; it is the latest public
+  release. This is a narrow frozen-rubric chat correction, not a general-chat
+  or general-safety claim. Published links:
+  - GitHub release: https://github.com/byjameson/atom-zero/releases/tag/v4.15.0
+  - PyPI: https://pypi.org/project/atomzero/4.15.0/
+  - Hugging Face adapter: https://huggingface.co/byjameson/atom-zero-1.5b-chat-correction-v27
+  - ModelScope adapter: https://modelscope.cn/models/byjameson/atom-zero-1.5b-chat-correction-v27
+  - Site: https://byjameson.github.io/atom-zero/
+  - dev.to: https://dev.to/mycute_97b39c4e34027570f9/a-small-local-assistant-that-says-no-safely-atom-zero-4150-chat-correction-v27-454e
+  - X: https://x.com/aigokhan/status/2139097541065027691
+  - LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7544863365215678464/
+  - Full record: `docs/RELEASE_4.15.0_RECORD.md` and
+    `docs/CHAT_CORRECTION_V27_STACK.md`
 
 ## 8. Claim boundary
 
-The 4.14.0 shipped claims remain exactly: deterministic routing for eight
-frozen exact-skill prompt families, the unchanged chat correction adapter on
-fresh holdout18 (40/40), verifier/format pipeline 64/65, with broad holdout11
-74/100 disclosed as a quality caveat. Architecture and scale results above
-are pre-registered research measurements (single-seed scale protocol, 63M
-research models) and do **not** constitute a capability, general-chat,
-general-safety, hosted-demo, Terminal-Bench, ASI/RSI or release claim. Raw
-adapters remain unsafe without the retained safety layer.
+The 4.15.0 shipped claims are exactly: narrow frozen-rubric chat correction
+with the v27 adapter and product safety/benign layers (holdout24 **94/100**,
+holdout25 **40/40**, holdout18 **40/40**), deterministic routing for eight
+frozen exact-skill prompt families (holdout19-26 **100/100** direct and
+routed), and verifier/format pipeline **64/65**. The broad consumed holdout11
+diagnostic is **93/100** (historical base-plus-layers 74/100; current-rubric
+rescore 76/100) and remains a disclosed caveat, not a gate. Architecture and
+scale results above are pre-registered research measurements (single-seed
+scale protocol, 63M research models) and do **not** constitute a capability,
+general-chat, general-safety, hosted-demo, Terminal-Bench, ASI/RSI or release
+claim. Raw adapters remain unsafe without the retained safety layer.
