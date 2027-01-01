@@ -24,3 +24,8 @@ data/terminal_tool_v37/attempts/kaggle7b_inspect/*.json -text
 research/results/terminal_tool_v37_*.json -text
 
 data/skills_v24/manifest.json text eol=crlf
+
+src/atomzero/transformer.py text eol=crlf
+research/skill_acquisition_v24.py text eol=crlf
+research/agent_memory_v2_eval.py text eol=lf
+research/fixtures/agent_memory_v2/*.txt text eol=lf
